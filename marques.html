@@ -2,144 +2,205 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Nos Marques | Amour</title>
+  <title>Nos Marques | AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --rouge-principal: #b3001b;
-      --rouge-fonce: #7a0012;
+      --bordeaux: #5b0e1a;
+      --bordeaux-clair: #7d1424;
       --blanc: #ffffff;
-      --fond-clair: #fdf8f8;
+      --fond: #fcf9f9;
+      --fond-footer: #faf5f6;
       --texte: #2b2b2b;
-      --ombre: rgba(179, 0, 27, 0.15);
+      --gris: #666;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--fond-clair); color: var(--texte); font-family: 'Montserrat', sans-serif; }
-    h1, .logo { font-family: 'Cormorant Garamond', Georgia, serif; }
+    body { background: var(--fond); color: var(--texte); font-family: 'Montserrat', sans-serif; }
 
-    /* HEADER */
-    header {
+    .top-bar { background: var(--bordeaux); color: var(--blanc); font-size: 11px; padding: 9px 70px; display: flex; justify-content: center; letter-spacing: 1px; }
+    header { background: var(--blanc); padding: 0 70px; border-bottom: 1px solid #f3ebeb; position: sticky; top: 0; z-index: 1000; }
+    .header-main { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 12px; gap: 20px; }
+    .header-search { display: flex; align-items: center; gap: 8px; border: 1px solid #eadcdc; background: #faf6f6; padding: 9px 14px; border-radius: 3px; width: 280px; }
+    .header-search input { border: none; background: transparent; outline: none; font-family: 'Montserrat', sans-serif; font-size: 12px; width: 100%; }
+    .header-search svg { width: 15px; height: 15px; color: #888; }
+    .logo-box { text-decoration: none; text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+    .logo-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 600; letter-spacing: 6px; color: var(--bordeaux); }
+    .logo-sub { font-size: 8px; letter-spacing: 4px; color: var(--bordeaux); margin-top: 4px; font-weight: 500; }
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    .insta-link { color: var(--bordeaux); }
+    .insta-link svg { width: 20px; height: 20px; }
+    .btn-header { background: var(--bordeaux); color: var(--blanc); text-decoration: none; font-size: 12px; font-weight: 500; padding: 11px 20px; border-radius: 3px; }
+
+    nav { border-top: 1px solid #f7f0f0; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 30px; align-items: center; }
+    nav > ul > li > a { display: block; text-decoration: none; color: var(--texte); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 15px 0; position: relative; }
+    nav > ul > li > a:hover { color: var(--bordeaux); }
+    nav > ul > li > a.active { color: var(--bordeaux); font-weight: 600; }
+    nav > ul > li > a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--bordeaux); }
+
+    .has-megamenu { position: static; }
+    .megamenu { position: absolute; left: 0; right: 0; top: 100%; background: var(--blanc); border-top: 1px solid #efe6e6; border-bottom: 2px solid var(--bordeaux); box-shadow: 0 18px 35px rgba(0,0,0,0.08); display: none; padding: 38px 70px 42px; z-index: 999; }
+    .has-megamenu:hover .megamenu { display: block; }
+    .megamenu-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; gap: 50px; }
+    .mega-left h4, .mega-right h4 { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 14px; }
+    .mega-left a.mega-all { display: inline-block; text-decoration: none; color: var(--texte); font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1.5px solid var(--bordeaux); }
+    .olfactive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 30px; }
+    .olfactive-grid a { text-decoration: none; color: #444; font-size: 13px; }
+    .olfactive-grid a:hover { color: var(--bordeaux); }
+
+    .page-hero { background: #f7f1f1; text-align: center; padding: 55px 20px 60px; border-bottom: 1px solid #efe5e5; }
+    .hero-tag { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 12px; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 400; margin-bottom: 12px; }
+    .page-hero p { font-size: 13px; color: #555; line-height: 1.8; }
+
+    .content { max-width: 1300px; margin: 0 auto; padding: 50px 40px 80px; }
+    .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .brand-card {
       background: var(--blanc);
-      padding: 20px 50px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 3px solid var(--rouge-principal);
-    }
-    .logo {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--rouge-principal);
-      letter-spacing: 2px;
-      text-decoration: none;
-    }
-    nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
-    nav a {
-      text-decoration: none;
-      color: var(--texte);
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 1px;
-      transition: color 0.25s ease;
-    }
-    nav a:hover { color: var(--rouge-principal); }
-
-    /* PAGE TITLE */
-    h1 {
-      text-align: center;
-      color: var(--rouge-principal);
-      font-size: 46px;
-      margin: 50px 0 10px;
-      letter-spacing: 1px;
-    }
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 40px;
-      font-size: 15px;
-    }
-
-    /* BRANDS GRID */
-    .brands {
-      max-width: 1050px;
-      margin: 0 auto 80px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 25px;
-      padding: 0 40px;
-    }
-    .brand {
-      background: var(--blanc);
-      border-radius: 14px;
-      padding: 38px 20px;
-      text-align: center;
-      font-weight: 600;
-      color: var(--rouge-principal);
-      font-size: 22px;
-      font-family: 'Cormorant Garamond', serif;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
       border: 1px solid #f0e4e4;
-      cursor: pointer;
+      border-radius: 3px;
+      padding: 26px 16px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--bordeaux);
+      text-decoration: none;
+      transition: all 0.25s ease;
     }
-    .brand:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px var(--ombre);
-      background: var(--rouge-principal);
+    .brand-card:hover {
+      background: var(--bordeaux);
       color: var(--blanc);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(91,14,26,0.18);
     }
 
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: var(--rouge-principal);
-      color: var(--blanc);
-      font-size: 14px;
-      letter-spacing: 1px;
+    footer { text-align: center; padding: 24px; background: var(--bordeaux); color: var(--blanc); font-size: 12px; letter-spacing: 1px; }
+    .floating-btn { position: fixed; bottom: 24px; right: 24px; background: var(--bordeaux); color: var(--blanc); text-decoration: none; padding: 13px 22px; border-radius: 50px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; box-shadow: 0 8px 25px rgba(91,14,26,0.35); z-index: 999; }
+
+    @media (max-width: 900px) {
+      header, .top-bar { padding-left: 25px; padding-right: 25px; }
+      .header-search { display: none; }
+      nav ul { flex-wrap: wrap; gap: 14px; padding: 10px 0; }
+      .brands-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <div class="top-bar"><span>Une attention, une émotion, un parfum.</span></div>
+
   <header>
-    <a href="index.html" class="logo">Amour</a>
+    <div class="header-main">
+      <div class="header-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Rechercher une marque...">
+      </div>
+      <a href="index.html" class="logo-box"><span class="logo-title">AMOUR</span><span class="logo-sub">PARFUMERIE</span></a>
+      <div class="header-right">
+        <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="insta-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://wa.me/22789004343?text=Bonjour%20AMOUR%2C%20je%20souhaite%20un%20conseil%20pour%20choisir%20un%20parfum." target="_blank" class="btn-header">Parlons parfum</a>
+      </div>
+    </div>
     <nav>
       <ul>
-        <li><a href="index.html">ACCUEIL</a></li>
-        <li><a href="homme.html">HOMME</a></li>
-        <li><a href="femme.html">FEMME</a></li>
-        <li><a href="coffrets.html">COFFRETS</a></li>
-        <li><a href="promotions.html">PROMOTIONS</a></li>
-        <li><a href="marques.html">MARQUES</a></li>
+        <li><a href="index.html">Accueil</a></li>
+        <li class="has-megamenu">
+          <a href="parfums.html">Parfums ▾</a>
+          <div class="megamenu"><div class="megamenu-inner">
+            <div class="mega-left"><h4>Trouvez votre parfum</h4><a href="parfums.html" class="mega-all">Tous les parfums</a></div>
+            <div class="mega-right"><h4>Familles Olfactives</h4><div class="olfactive-grid">
+              <a href="parfums.html">Parfums Ambrés</a><a href="parfums.html">Parfums Fruités</a><a href="parfums.html">Parfums Aquatiques</a>
+              <a href="parfums.html">Parfums Gourmands</a><a href="parfums.html">Parfums Aromatiques</a><a href="parfums.html">Parfums Hespéridés</a>
+              <a href="parfums.html">Parfums Boisés</a><a href="parfums.html">Parfums Musqués</a><a href="parfums.html">Parfums Cuirés</a>
+              <a href="parfums.html">Parfums Orientaux</a><a href="parfums.html">Parfums Fleuris</a><a href="parfums.html">Parfums Oud</a>
+            </div></div>
+          </div></div>
+        </li>
+        <li><a href="homme.html">Homme</a></li>
+        <li><a href="femme.html">Femme</a></li>
+        <li><a href="coffrets.html">Coffrets</a></li>
+        <li><a href="promotions.html">Promotions</a></li>
+        <li class="has-megamenu">
+          <a href="marques.html" class="active">Marques ▾</a>
+          <div class="megamenu"><div class="megamenu-inner">
+            <div class="mega-left"><h4>Nos maisons</h4><a href="marques.html" class="mega-all">Toutes les marques</a></div>
+            <div class="mega-right"><h4>Maisons de Parfums</h4><div class="olfactive-grid">
+              <a href="marques.html">Paco Rabanne</a><a href="marques.html">Xerjoff</a><a href="marques.html">Amouage</a>
+              <a href="marques.html">Nishane</a><a href="marques.html">Hugo Boss</a><a href="marques.html">Guerlain</a>
+              <a href="marques.html">Chanel</a><a href="marques.html">Dior</a><a href="marques.html">Yves Saint Laurent</a>
+              <a href="marques.html">Clive Christian</a><a href="marques.html">Parfums de Marly</a><a href="marques.html">Assaf</a>
+            </div></div>
+          </div></div>
+        </li>
       </ul>
     </nav>
   </header>
 
-  <h1>Nos Maisons de Parfums</h1>
-  <p class="subtitle">Les plus grandes maisons réunies chez Amour</p>
+  <section class="page-hero">
+    <div class="hero-tag">LES PLUS GRANDES MAISONS</div>
+    <h1>Nos Marques</h1>
+    <p>Toutes les maisons de parfums disponibles chez AMOUR.<br>Cliquez sur une marque pour découvrir ses parfums.</p>
+  </section>
 
-  <div class="brands">
-    <div class="brand">Chanel</div>
-    <div class="brand">Dior</div>
-    <div class="brand">Yves Saint Laurent</div>
-    <div class="brand">Hugo Boss</div>
-    <div class="brand">Guerlain</div>
-    <div class="brand">Versace</div>
-    <div class="brand">Lancôme</div>
-    <div class="brand">Calvin Klein</div>
-    <div class="brand">Giorgio Armani</div>
-    <div class="brand">Tom Ford</div>
-    <div class="brand">Paco Rabanne</div>
-    <div class="brand">Jean Paul Gaultier</div>
+  <div class="content">
+    <div class="brands-grid">
+      <a href="parfums.html" class="brand-card">Paco Rabanne</a>
+      <a href="parfums.html" class="brand-card">Xerjoff</a>
+      <a href="parfums.html" class="brand-card">Amouage</a>
+      <a href="parfums.html" class="brand-card">Nishane</a>
+      <a href="parfums.html" class="brand-card">Hugo Boss</a>
+      <a href="parfums.html" class="brand-card">Guerlain</a>
+      <a href="parfums.html" class="brand-card">Chanel</a>
+      <a href="parfums.html" class="brand-card">Dior</a>
+      <a href="parfums.html" class="brand-card">Yves Saint Laurent</a>
+      <a href="parfums.html" class="brand-card">Clive Christian</a>
+      <a href="parfums.html" class="brand-card">Parfums de Marly</a>
+      <a href="parfums.html" class="brand-card">Assaf</a>
+      <a href="parfums.html" class="brand-card">Viktor & Rolf</a>
+      <a href="parfums.html" class="brand-card">Azzaro</a>
+      <a href="parfums.html" class="brand-card">Al Majed Oud</a>
+      <a href="parfums.html" class="brand-card">Memo Paris</a>
+      <a href="parfums.html" class="brand-card">Montale</a>
+      <a href="parfums.html" class="brand-card">Matière Première</a>
+      <a href="parfums.html" class="brand-card">Atelier des Ors</a>
+      <a href="parfums.html" class="brand-card">Essential Parfums</a>
+      <a href="parfums.html" class="brand-card">Montblanc</a>
+      <a href="parfums.html" class="brand-card">Giorgio Armani</a>
+      <a href="parfums.html" class="brand-card">Emporio Armani</a>
+      <a href="parfums.html" class="brand-card">Jean Paul Gaultier</a>
+      <a href="parfums.html" class="brand-card">Dolce & Gabbana</a>
+      <a href="parfums.html" class="brand-card">Versace</a>
+      <a href="parfums.html" class="brand-card">Bvlgari</a>
+      <a href="parfums.html" class="brand-card">Gucci</a>
+      <a href="parfums.html" class="brand-card">Lancôme</a>
+      <a href="parfums.html" class="brand-card">Carolina Herrera</a>
+      <a href="parfums.html" class="brand-card">Mugler</a>
+      <a href="parfums.html" class="brand-card">Burberry</a>
+      <a href="parfums.html" class="brand-card">Chloé</a>
+      <a href="parfums.html" class="brand-card">Boucheron</a>
+      <a href="parfums.html" class="brand-card">Roja Parfums</a>
+      <a href="parfums.html" class="brand-card">Lacoste</a>
+      <a href="parfums.html" class="brand-card">Thomas Kosmala</a>
+      <a href="parfums.html" class="brand-card">Thameen</a>
+      <a href="parfums.html" class="brand-card">Arabian Oud</a>
+      <a href="parfums.html" class="brand-card">Reef Perfumes</a>
+      <a href="parfums.html" class="brand-card">French Avenue</a>
+      <a href="parfums.html" class="brand-card">Maison Match</a>
+      <a href="parfums.html" class="brand-card">Ibraq Collection</a>
+    </div>
   </div>
 
-  <footer>© 2025 Amour | The Essence of Elegance</footer>
+  <footer>© 2025 AMOUR | PARFUMERIE</footer>
+
+  <a href="https://wa.me/22789004343?text=Bonjour%20AMOUR%2C%20je%20souhaite%20un%20conseil%20pour%20choisir%20un%20parfum." target="_blank" class="floating-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Un conseil ?
+  </a>
+
 </body>
 </html>
