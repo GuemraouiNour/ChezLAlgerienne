@@ -1,128 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chez L'Algérienne - Perfume Catalog</title>
-    <style>
-        body {
-            font-family: 'Playfair Display', serif;
-            text-align: center;
-            background: linear-gradient(to right, #f7f1e3, #d1ccc0);
-            margin: 0;
-            padding: 0;
-        }
-        header {
-            background: linear-gradient(to right, #8e44ad, #c0392b);
-            color: white;
-            padding: 20px 0;
-            font-size: 32px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        main {
-            padding: 30px;
-        }
-        h2 {
-            color: #2c3e50;
-            font-size: 26px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-        .catalog {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-        .perfume {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-            width: 280px;
-            transition: transform 0.3s ease-in-out;
-            position: relative;
-        }
-        .perfume:hover {
-            transform: scale(1.08);
-        }
-        .perfume img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-        .perfume h3 {
-            font-size: 22px;
-            margin: 12px 0;
-            color: #8e44ad;
-            font-weight: bold;
-        }
-        .perfume p {
-            font-size: 18px;
-            font-weight: bold;
-            color: #c0392b;
-            background: #f7f1e3;
-            padding: 5px;
-            border-radius: 5px;
-            display: inline-block;
-        }
-        .perfume .details {
-            font-size: 16px;
-            color: #2c3e50;
-            margin-top: 10px;
-            text-align: left;
-        }
-        footer {
-            background: linear-gradient(to right, #8e44ad, #c0392b);
-            color: white;
-            padding: 15px 0;
-            font-size: 16px;
-            margin-top: 30px;
-            font-weight: bold;
-        }
-        @media (max-width: 768px) {
-            .catalog {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Chez L'Algérienne | Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, serif; }
+    body { background-color: #f5efe0; color: #333; }
+
+    /* HEADER / NAVBAR */
+    header {
+      background: #fff;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 100;
+    }
+    .logo { font-size: 22px; font-weight: bold; color: #7a3f9d; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #7a3f9d; }
+
+    /* MARQUES HOVER DROPDOWN */
+    .marques-item { position: relative; }
+    .marques-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #fff;
+      border: 1px solid #e0d6c8;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      padding: 18px 22px;
+      width: 260px;
+      display: none;
+      margin-top: 8px;
+    }
+    .marques-item:hover .marques-dropdown { display: block; }
+    .marques-dropdown h4 {
+      color: #7a3f9d;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .marques-dropdown p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .marques-dropdown a.voir-tout {
+      display: inline-block;
+      background: #7a3f9d;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .marques-dropdown a.voir-tout:hover { background: #5d2e7a; }
+
+    /* HERO / HOME SECTION */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(135deg, #f5efe0 0%, #e8d9c5 100%);
+    }
+    .hero h1 {
+      font-size: 42px;
+      color: #5d2e7a;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 35px;
+    }
+    .btn-decouvrir {
+      display: inline-block;
+      background: linear-gradient(135deg, #7a3f9d, #9b4dca);
+      color: #fff;
+      padding: 16px 38px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 20px rgba(122,63,157,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-decouvrir:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(122,63,157,0.45);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(90deg, #7a3f9d, #b34a4a);
+      color: #fff;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        Chez L'Algérienne
-    </header>
-    <main>
-        <h2>Discover Our Exclusive Perfume Collection</h2>
-        <div class="catalog">
-            <div class="perfume">
-                <img src="image1.jpg" alt="Bleu de Chanel Le Parfum">
-                <h3>Bleu de Chanel Le Parfum (100ml)</h3>
-                <p>Price: $150</p>
-                <div class="details">
-                    <strong>Fragrance:</strong> Aromatique-boisé avec un sillage captivant.<br>
-                    <strong>Caractère:</strong> Intemporel, masculin, affirmé, incarnant confiance et plénitude.<br>
-                    <strong>Composition:</strong> Fraîcheur en ouverture, accord précieux, bois de santal de Nouvelle-Calédonie.<br>
-                    <strong>Sillage:</strong> Dense, raffiné, puissant.
-                </div>
-            </div>
-            <div class="perfume">
-                <img src="image2.jpg" alt="Hugo Boss Bottled Oud">
-                <h3>Hugo Boss Bottled Oud (100ml)</h3>
-                <p>Price: $130</p>
-            </div>
-            <div class="perfume">
-                <img src="image3.jpg" alt="Yves Saint Laurent Y">
-                <h3>Yves Saint Laurent Y (100ml)</h3>
-                <p>Price: $140</p>
-            </div>
-        </div>
-    </main>
-    <footer>
-        &copy; 2025 Chez L'Algérienne | The Essence of Elegance
-    </footer>
+
+  <header>
+    <div class="logo">Chez L'Algérienne</div>
+    <nav>
+      <ul>
+        <li><a href="homme.html">HOMME</a></li>
+        <li><a href="femme.html">FEMME</a></li>
+        <li><a href="coffret.html">COFFRET</a></li>
+        <li><a href="promotions.html">PROMOTIONS</a></li>
+        <li class="marques-item">
+          <a href="marques.html">MARQUES ▾</a>
+          <div class="marques-dropdown">
+            <h4>Maisons de Parfums</h4>
+            <p>Dior, Chanel, YSL, Hugo Boss, Guerlain, Versace…</p>
+            <a class="voir-tout" href="marques.html">Voir toutes les marques →</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Bienvenue Chez L'Algérienne</h1>
+    <p>Découvrez notre collection exclusive de parfums d'exception.</p>
+    <a href="parfums.html" class="btn-decouvrir">Découvrir nos parfums</a>
+  </section>
+
+  <footer>
+    © 2025 Chez L'Algérienne | The Essence of Elegance
+  </footer>
+
 </body>
 </html>
