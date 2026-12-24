@@ -306,7 +306,7 @@
     </div>
   </section>
 
-  <!-- BEST SELLERS : 3 PARFUMS POIVRÉS -->
+  <!-- BEST SELLERS -->
   <section class="signature-section">
     <div class="sig-header">
       <div>
@@ -319,7 +319,7 @@
 
     <div class="sig-grid">
       <!-- 1. PURE XS -->
-      <div class="sig-card" onclick="location.href='produit.html?nom=Pure%20XS&marque=Paco%20Rabanne&prix=65%20000%20FCFA&ancien=85%20000%20FCFA&img=purexshommepacorabanne.jpg&desc=L%27exc%C3%A8s%20%C3%A0%20l%27%C3%A9tat%20pur.&tete=Gingembre,%20Poivre&coeur=Vanille&fond=Myrrhe'">
+      <div class="sig-card" onclick="goToProduct('Pure XS','Paco Rabanne','65 000 FCFA','85 000 FCFA','purexshommepacorabanne.jpg','L\'excès à l\'état pur. Un parfum masculin aromatique épicé.','Gingembre, Poivre','Vanille','Myrrhe')">
         <div class="sig-card-top"><img src="purexshommepacorabanne.jpg" alt="Pure XS Paco Rabanne"></div>
         <div class="sig-card-body">
           <h3>Pure XS</h3>
@@ -334,7 +334,7 @@
       </div>
 
       <!-- 2. REEF 33 -->
-      <div class="sig-card" onclick="location.href='produit.html?nom=Reef%2033&marque=Reef%20Perfumes&prix=55%20000%20FCFA&img=reef33.jpg&desc=%C3%89l%C3%A9gance%20orientale%20et%20modernit%C3%A9.&tete=Safran,%20Poivre&coeur=Romarin&fond=Oud'">
+      <div class="sig-card" onclick="goToProduct('Reef 33','Reef Perfumes','55 000 FCFA','','reef33.jpg','Élégance orientale et modernité.','Safran, Poivre','Romarin','Oud')">
         <div class="sig-card-top"><img src="reef33.jpg" alt="Reef 33"></div>
         <div class="sig-card-body">
           <h3>Reef 33</h3>
@@ -349,7 +349,7 @@
       </div>
 
       <!-- 3. SPICEBOMB DARK LEATHER -->
-      <div class="sig-card" onclick="location.href='produit.html?nom=Spicebomb%20Dark%20Leather&marque=Viktor%20%26%20Rolf&prix=85%20000%20FCFA&ancien=105%20000%20FCFA&img=spicebomb.jpg&desc=Une%20pr%C3%A9sence%20puissante%20et%20une%20%C3%A9l%C3%A9gance%20sombre.&tete=Poivre%20noir&coeur=Cannelle,%20Cuir&fond=Tabac'">
+      <div class="sig-card" onclick="goToProduct('Spicebomb Dark Leather','Viktor & Rolf','85 000 FCFA','105 000 FCFA','spicebomb.jpg','Une présence puissante et une élégance sombre.','Poivre noir','Cannelle, Cuir','Tabac')">
         <div class="sig-card-top"><img src="spicebomb.jpg" alt="Spicebomb Dark Leather"></div>
         <div class="sig-card-body">
           <h3>Spicebomb Dark Leather</h3>
@@ -377,7 +377,7 @@
     </div>
 
     <div class="sig-grid">
-      <div class="sig-card" onclick="location.href='produit.html?nom=Reef%2033&marque=Reef%20Perfumes&prix=55%20000%20FCFA&img=reef33.jpg&desc=%C3%89l%C3%A9gance%20orientale%20et%20modernit%C3%A9.&tete=Safran,%20Poivre&coeur=Romarin&fond=Oud'">
+      <div class="sig-card" onclick="goToProduct('Reef 33','Reef Perfumes','55 000 FCFA','','reef33.jpg','Élégance orientale et modernité.','Safran, Poivre','Romarin','Oud')">
         <div class="sig-card-top"><img src="reef33.jpg" alt="Reef 33"></div>
         <div class="sig-card-body">
           <h3>Reef 33</h3>
@@ -391,7 +391,7 @@
         </div>
       </div>
 
-      <div class="sig-card" onclick="location.href='produit.html?nom=Erba%20Pura&marque=Xerjoff&prix=165%20000%20FCFA&ancien=185%20000%20FCFA&img=xerjoferbapura.jpg&desc=Un%20chef-d%27%C5%93uvre%20fruit%C3%A9%20et%20solaire.&tete=Agrumes&coeur=Fruits%20m%C3%A9diterran%C3%A9ens&fond=Vanille%20%26%20Musc'">
+      <div class="sig-card" onclick="goToProduct('Erba Pura','Xerjoff','165 000 FCFA','185 000 FCFA','xerjoferbapura.jpg','Un chef-d\'œuvre fruité et solaire.','Agrumes','Fruits méditerranéens','Vanille & Musc')">
         <div class="sig-card-top"><img src="xerjoferbapura.jpg" alt="Xerjoff Erba Pura"></div>
         <div class="sig-card-body">
           <h3>Erba Pura</h3>
@@ -405,7 +405,7 @@
         </div>
       </div>
 
-      <div class="sig-card" onclick="location.href='produit.html?nom=Pure%20XS&marque=Paco%20Rabanne&prix=65%20000%20FCFA&ancien=85%20000%20FCFA&img=purexshommepacorabanne.jpg&desc=L%27exc%C3%A8s%20%C3%A0%20l%27%C3%A9tat%20pur.&tete=Gingembre,%20Poivre&coeur=Vanille&fond=Myrrhe'">
+      <div class="sig-card" onclick="goToProduct('Pure XS','Paco Rabanne','65 000 FCFA','85 000 FCFA','purexshommepacorabanne.jpg','L\'excès à l\'état pur.','Gingembre, Poivre','Vanille','Myrrhe')">
         <div class="sig-card-top"><img src="purexshommepacorabanne.jpg" alt="Pure XS"></div>
         <div class="sig-card-body">
           <h3>Pure XS</h3>
@@ -501,6 +501,14 @@
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     Un conseil ?
   </a>
+
+  <script>
+    function goToProduct(nom, marque, prix, ancien, img, desc, tete, coeur, fond) {
+      const data = { nom, marque, prix, ancien, img, desc, tete, coeur, fond };
+      localStorage.setItem('amour_product', JSON.stringify(data));
+      window.location.href = 'produit.html';
+    }
+  </script>
 
 </body>
 </html>
