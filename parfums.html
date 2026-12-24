@@ -24,11 +24,37 @@
     .logo-box { text-decoration: none; text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1; }
     .logo-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; letter-spacing: 4px; color: var(--bordeaux); }
     .logo-sub { font-size: 8px; letter-spacing: 3px; color: var(--bordeaux); margin-top: 4px; font-weight: 600; }
-    nav ul { list-style: none; display: flex; gap: 24px; }
-    nav a { text-decoration: none; color: var(--texte); font-size: 13px; padding: 6px 0; position: relative; }
+
+    nav { position: static; }
+    nav ul { list-style: none; display: flex; gap: 24px; align-items: center; }
+    nav a { text-decoration: none; color: var(--texte); font-size: 13px; padding: 6px 0; position: relative; transition: color 0.2s; }
     nav a:hover { color: var(--bordeaux); }
     nav a.active { color: var(--bordeaux); font-weight: 600; }
     nav a.active::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px; background: var(--bordeaux); }
+
+    /* MEGA MENU AU SURVOL */
+    .has-megamenu { position: static; }
+    .megamenu {
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      background: var(--blanc);
+      border-top: 1px solid #efe6e6;
+      border-bottom: 2px solid var(--bordeaux);
+      box-shadow: 0 18px 35px rgba(91, 14, 26, 0.08);
+      display: none;
+      padding: 38px 70px 42px;
+      z-index: 999;
+      text-align: left;
+    }
+    .has-megamenu:hover .megamenu { display: block; }
+    .megamenu-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; gap: 50px; }
+    .mega-left h4, .mega-right h4 { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 14px; }
+    .mega-left a.mega-all { display: inline-block; text-decoration: none; color: var(--texte); font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1.5px solid var(--bordeaux); }
+    .mega-left a.mega-all:hover { color: var(--bordeaux); }
+    .olfactive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 30px; }
+    .olfactive-grid a { text-decoration: none; color: #444; font-size: 13px; text-transform: none; letter-spacing: 0; padding: 0; }
+    .olfactive-grid a:hover { color: var(--bordeaux); padding-left: 4px; }
+
     .header-right { display: flex; align-items: center; gap: 18px; }
     .insta-link { color: var(--bordeaux); }
     .insta-link svg { width: 20px; height: 20px; }
@@ -82,7 +108,34 @@
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="parfums.html" class="active">Nos parfums</a></li>
+        <li class="has-megamenu">
+          <a href="parfums.html" class="active">Nos parfums ▾</a>
+          <div class="megamenu">
+            <div class="megamenu-inner">
+              <div class="mega-left">
+                <h4>Trouvez votre parfum</h4>
+                <a href="parfums.html" class="mega-all">Tous les parfums</a>
+              </div>
+              <div class="mega-right">
+                <h4>Familles Olfactives</h4>
+                <div class="olfactive-grid">
+                  <a href="parfums.html">Parfums Ambrés</a>
+                  <a href="parfums.html">Parfums Fruités</a>
+                  <a href="parfums.html">Parfums Aquatiques</a>
+                  <a href="parfums.html">Parfums Gourmands</a>
+                  <a href="parfums.html">Parfums Aromatiques</a>
+                  <a href="parfums.html">Parfums Hespéridés</a>
+                  <a href="parfums.html">Parfums Boisés</a>
+                  <a href="parfums.html">Parfums Musqués</a>
+                  <a href="parfums.html">Parfums Cuirés</a>
+                  <a href="parfums.html">Parfums Orientaux</a>
+                  <a href="parfums.html">Parfums Fleuris</a>
+                  <a href="parfums.html">Parfums Oud</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
         <li><a href="homme.html">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
         <li><a href="coffrets.html">Coffrets</a></li>
@@ -158,9 +211,4 @@
       <!-- 19 -->
       <div class="card"><div class="card-top"><div class="badges"><span class="badge">-10%</span></div><img src="image1.jpg" alt="Miss Dior"><span class="card-scent-family">Parfum Floral, Rose</span></div><div class="card-info"><div class="card-header-row"><div><div class="card-name">MISS DIOR</div><div class="card-brand">DIOR</div></div><div class="card-prices"><span class="old-price">91 000 FCFA</span><span class="new-price">82 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Mandarine</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc blanc</p></div></div></div></div>
       <!-- 20 -->
-      <div class="card"><div class="card-top"><div class="badges"><span class="badge">-10%</span></div><img src="image1.jpg" alt="La Vie Est Belle"><span class="card-scent-family">Parfum Gourmand, Iris</span></div><div class="card-info"><div class="card-header-row"><div><div class="card-name">LA VIE EST BELLE</div><div class="card-brand">LANCÔME</div></div><div class="card-prices"><span class="old-price">78 000 FCFA</span><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Cassis</p></div><div class="note-col"><span>Cœur</span><p>Iris</p></div><div class="note-col"><span>Fond</span><p>Praline</p></div></div></div></div>
-    </div>
-  </div>
-  <footer>© 2025 AMOUR | PARFUMERIE</footer>
-</body>
-</html>
+      <div class="card"><div class="card-top"><div class="badges"><span class="badge">-10%</span></div><img src="image1.jpg" alt="La Vie Est Belle"><span class="card-scent-family">Parfum Gourmand, Iris</span></div><div class="card-info"><div class="card-header
