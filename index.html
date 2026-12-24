@@ -1,3 +1,8 @@
+Here is the complete **`index.html`** with that exact middle section added below your hero banner—keeping the 4 feature blocks (**L'art du parfum · Commande sur WhatsApp · À votre écoute**) and **"Votre prochaine signature"** showcase, while **removing "De l'Algérie au Niger"** as requested.
+
+Copy and paste this into **`index.html`**:
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,9 +13,12 @@
   <style>
     :root {
       --bordeaux: #5b0e1a;
+      --bordeaux-clair: #7d1424;
       --blanc: #ffffff;
       --fond: #fcf9f9;
+      --fond-footer: #faf5f6;
       --texte: #2b2b2b;
+      --gris: #666;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--fond); color: var(--texte); font-family: 'Montserrat', sans-serif; }
@@ -22,7 +30,9 @@
       font-size: 11px;
       padding: 9px 70px;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
+      align-items: center;
+      letter-spacing: 0.5px;
     }
 
     /* HEADER */
@@ -127,123 +137,298 @@
     .olfactive-grid a { text-decoration: none; color: #444; font-size: 13px; }
     .olfactive-grid a:hover { color: var(--bordeaux); }
 
-    /* ====== FULL-WIDTH TRUE BLACK & WHITE BANNER ====== */
+    /* ====== FULL-WIDTH BALANCED BANNER ====== */
     .hero-full {
       position: relative;
       width: 100%;
-      height: 68vh;
-      min-height: 460px;
+      height: 72vh;
+      min-height: 480px;
       background-color: #111;
       overflow: hidden;
       display: flex;
       align-items: center;
     }
-
-    /* The photo covers full width without zooming into the ear/cheek */
     .hero-full img.bg-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      /* Top center keeps both faces visible */
-      object-position: center 18%;
-      filter: grayscale(100%) contrast(1.05);
+      object-position: center 12%;
+      filter: grayscale(100%) brightness(1.12) contrast(1.02);
       z-index: 1;
     }
-
-    /* Pure black/grey fade on the left ONLY (NO RED TINT) */
     .hero-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 0.82) 0%,
-        rgba(0, 0, 0, 0.55) 42%,
-        rgba(0, 0, 0, 0.05) 100%
+        rgba(0, 0, 0, 0.52) 0%,
+        rgba(0, 0, 0, 0.28) 38%,
+        rgba(0, 0, 0, 0.00) 68%
       );
       z-index: 2;
     }
-
     .hero-content {
       position: relative;
       z-index: 3;
-      max-width: 650px;
+      max-width: 620px;
       padding: 0 70px;
       color: var(--blanc);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #f0f0f0; text-transform: uppercase; margin-bottom: 14px; }
+    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 80px; font-weight: 400; color: var(--blanc); letter-spacing: 8px; line-height: 1; margin-bottom: 16px; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 400; color: var(--blanc); line-height: 1.15; margin-bottom: 18px; }
+    .hero-title em { font-style: italic; }
+    .hero-text { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.92); line-height: 1.8; margin-bottom: 26px; }
+    .btn-decouvrir {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--blanc); color: var(--bordeaux); text-decoration: none;
+      font-size: 13px; font-weight: 600; padding: 14px 26px; border-radius: 3px;
+      transition: all 0.2s; text-shadow: none;
+    }
+    .btn-decouvrir:hover { background: #f0e4e6; transform: translateY(-2px); }
+
+    /* ====== NEW MIDDLE SECTION (MATCHING SCREENSHOT) ====== */
+    .elegance-line {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 22px 40px 0;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--bordeaux);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .elegance-line::before {
+      content: '';
+      width: 28px;
+      height: 1.5px;
+      background: var(--bordeaux);
     }
 
-    .hero-tag {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: #dcdcdc;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    .features-bar {
+      background: var(--blanc);
+      border-top: 1px solid #f3ebeb;
+      border-bottom: 1px solid #f3ebeb;
+      margin-top: 18px;
+      padding: 28px 70px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
     }
-    .hero-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 80px;
-      font-weight: 400;
-      color: var(--blanc);
-      letter-spacing: 8px;
-      line-height: 1;
-      margin-bottom: 16px;
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 20px;
+      border-right: 1px solid #eee5e5;
     }
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 38px;
-      font-weight: 400;
-      color: var(--blanc);
-      line-height: 1.15;
-      margin-bottom: 18px;
+    .feature-item:last-child { border-right: none; }
+    .feature-icon {
+      color: var(--bordeaux);
+      flex-shrink: 0;
     }
-    .hero-title em { font-style: italic; }
-    .hero-text {
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature-text h4 {
       font-size: 13px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.88);
-      line-height: 1.8;
-      margin-bottom: 26px;
+      font-weight: 600;
+      color: var(--texte);
+      margin-bottom: 3px;
     }
-    .btn-decouvrir {
+    .feature-text p {
+      font-size: 11px;
+      color: #777;
+    }
+
+    /* SIGNATURE SHOWCASE SECTION */
+    .signature-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 60px 40px 70px;
+    }
+    .sig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+    .sig-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      color: var(--bordeaux);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .sig-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 400;
+      color: var(--bordeaux);
+      margin-bottom: 8px;
+    }
+    .sig-subtitle {
+      font-size: 12px;
+      color: #777;
+    }
+    .sig-link {
+      text-decoration: none;
+      color: var(--bordeaux);
+      font-size: 12px;
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--bordeaux);
+      padding-bottom: 4px;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      background: var(--blanc);
-      color: var(--bordeaux);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 14px 26px;
-      border-radius: 3px;
-      transition: all 0.2s;
+      gap: 6px;
     }
-    .btn-decouvrir:hover {
-      background: #f0e4e6;
-      transform: translateY(-2px);
+    .sig-notice {
+      background: #f5ecec;
+      border-left: 3px solid var(--bordeaux);
+      padding: 12px 16px;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 28px;
+    }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .sig-card {
+      background: var(--blanc);
+      border: 1px solid #f0e8e8;
+      overflow: hidden;
+    }
+    .sig-card-top {
+      background: #f6f2f2;
+      height: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sig-card-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sig-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #fff;
+      color: var(--bordeaux);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 8px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .sig-card-body {
+      padding: 16px;
+    }
+    .sig-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--bordeaux);
+      margin-bottom: 4px;
+    }
+    .sig-card-body p {
+      font-size: 11px;
+      color: #777;
     }
 
-    footer {
+    /* ====== LUXURY FOOTER ====== */
+    .footer-top-note {
       text-align: center;
-      padding: 24px;
+      font-size: 10px;
+      color: #888;
+      padding: 18px 20px;
+      background: var(--blanc);
+      border-bottom: 1px solid #f3ebeb;
+    }
+
+    .footer-banner {
       background: var(--bordeaux);
       color: var(--blanc);
+      padding: 42px 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-banner-left h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+    .footer-banner-left p {
       font-size: 12px;
-      letter-spacing: 1px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 300;
+    }
+    .footer-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blanc);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .footer-banner-right svg { width: 18px; height: 18px; }
+
+    .footer-main {
+      background: var(--fond-footer);
+      padding: 55px 70px 45px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .footer-col-brand .logo-title { font-size: 32px; letter-spacing: 4px; display: inline-block; }
+    .footer-col-brand .logo-sub { font-size: 7px; letter-spacing: 2.5px; margin-top: 2px; margin-bottom: 18px; }
+    .footer-col-brand p { font-size: 12px; color: var(--gris); line-height: 1.8; }
+    .footer-col h4 { font-size: 13px; font-weight: 600; color: var(--texte); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      text-decoration: none; color: #555; font-size: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .footer-col a:hover { color: var(--bordeaux); }
+    .footer-col p { font-size: 12px; color: #555; line-height: 1.8; }
+
+    .floating-btn {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--bordeaux); color: var(--blanc); text-decoration: none;
+      padding: 13px 22px; border-radius: 50px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500;
+      box-shadow: 0 8px 25px rgba(91, 14, 26, 0.3);
+      z-index: 999;
     }
 
-    @media (max-width: 768px) {
-      .hero-content { padding: 0 25px; }
-      .hero-brand { font-size: 52px; }
-      .hero-title { font-size: 28px; }
+    @media (max-width: 900px) {
+      .features-bar { grid-template-columns: 1fr; }
+      .feature-item { border-right: none; border-bottom: 1px solid #eee5e5; padding-bottom: 14px; }
+      .feature-item:last-child { border-bottom: none; }
+      .sig-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; padding: 40px 30px; }
     }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
-    <span>De l'Algérie au Niger · Livraison estimée en une semaine</span>
     <span>Une attention, une émotion, un parfum.</span>
   </div>
 
@@ -301,10 +486,10 @@
     </nav>
   </header>
 
+  <!-- HERO BANNER -->
   <section class="hero-full">
     <img src="couple.jpg" alt="Amour" class="bg-photo">
     <div class="hero-overlay"></div>
-
     <div class="hero-content">
       <p class="hero-tag">UNE SIGNATURE. UNE ÉMOTION.</p>
       <h1 class="hero-brand">AMOUR</h1>
@@ -318,7 +503,148 @@
     </div>
   </section>
 
-  <footer>© 2025 AMOUR | PARFUMERIE</footer>
+  <!-- SMALL TAG LINE -->
+  <div class="elegance-line">L'ÉLÉGANCE SE RESSENT. L'AMOUR SE PORTE.</div>
+
+  <!-- 3 FEATURE BAR (WITHOUT "De l'Algérie au Niger") -->
+  <div class="features-bar">
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>L'art du parfum</h4>
+        <p>Une invitation à vous découvrir</p>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>Commande sur WhatsApp</h4>
+        <p>Un échange simple et personnel</p>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="feature-text">
+        <h4>À votre écoute</h4>
+        <p>Des conseils pour bien choisir</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- "VOTRE PROCHAINE SIGNATURE" SECTION -->
+  <section class="signature-section">
+    <div class="sig-header">
+      <div>
+        <p class="sig-tag">DES RENCONTRES OLFACTIVES</p>
+        <h2 class="sig-title">Votre prochaine signature</h2>
+        <p class="sig-subtitle">Une fragrance, une émotion. Laissez-vous inspirer.</p>
+      </div>
+      <a href="parfums.html" class="sig-link">Toute la collection ↗</a>
+    </div>
+
+    <div class="sig-notice">
+      Les éditions de démonstration sont des illustrations et ne sont pas à vendre.
+    </div>
+
+    <div class="sig-grid">
+      <div class="sig-card">
+        <div class="sig-card-top">
+          <span class="sig-badge">Visuel de démonstration</span>
+          <img src="image1.jpg" alt="Bleu de Chanel">
+        </div>
+        <div class="sig-card-body">
+          <h3>Bleu de Chanel</h3>
+          <p>Chanel · 85 000 F CFA</p>
+        </div>
+      </div>
+
+      <div class="sig-card">
+        <div class="sig-card-top">
+          <span class="sig-badge">Visuel de démonstration</span>
+          <img src="image1.jpg" alt="Enclave Amouage">
+        </div>
+        <div class="sig-card-body">
+          <h3>Enclave</h3>
+          <p>Amouage · 225 000 F CFA</p>
+        </div>
+      </div>
+
+      <div class="sig-card">
+        <div class="sig-card-top">
+          <span class="sig-badge">Visuel de démonstration</span>
+          <img src="image1.jpg" alt="Baccarat Rouge 540">
+        </div>
+        <div class="sig-card-body">
+          <h3>Baccarat Rouge 540</h3>
+          <p>MFK · 230 000 F CFA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer-top-note">* Délai indicatif, sans garantie de date de livraison.</div>
+
+  <div class="footer-banner">
+    <div class="footer-banner-left">
+      <h3>Un peu d'AMOUR, au quotidien.</h3>
+      <p>Les parfums, les inspirations et les nouvelles de la maison.</p>
+    </div>
+    <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="footer-banner-right">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @amour_niger ↗
+    </a>
+  </div>
+
+  <footer class="footer-main">
+    <div class="footer-col-brand">
+      <span class="logo-title">AMOUR</span><br>
+      <span class="logo-sub">LE PARFUM DE VOTRE HISTOIRE</span>
+      <p>Des émotions à porter.<br>Des histoires à partager.</p>
+    </div>
+    <div class="footer-col">
+      <h4>La maison</h4>
+      <ul>
+        <li><a href="index.html">À propos d'AMOUR</a></li>
+        <li><a href="parfums.html">Nos parfums</a></li>
+        <li><a href="marques.html">Nos services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>À votre écoute</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/amour_niger" target="_blank">Contact</a></li>
+        <li><a href="https://www.instagram.com/amour_niger" target="_blank">Questions fréquentes</a></li>
+        <li><a href="tel:+22789004343">+227 89 00 43 43 ↗</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Restons proches</h4>
+      <ul>
+        <li>
+          <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @amour_niger
+          </a>
+        </li>
+      </ul>
+      <p style="margin-top:12px;">Algérie → Niger<br>Environ une semaine, à titre indicatif.</p>
+    </div>
+  </footer>
+
+  <a href="https://www.instagram.com/amour_niger" target="_blank" class="floating-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Un conseil ?
+  </a>
 
 </body>
 </html>
+```
