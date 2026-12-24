@@ -4,40 +4,44 @@
   <meta charset="UTF-8">
   <title>AMOUR | Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bordeaux: #5b0e1a;       /* Rouge bordeaux profond du design */
+      --bordeaux: #5b0e1a;
       --bordeaux-clair: #7d1424;
       --blanc: #ffffff;
-      --fond: #fcf9f9;           /* Fond blanc rosé très doux */
+      --fond: #fcf9f9;
       --texte: #2b2b2b;
       --gris: #6e6e6e;
-      --bordure: #eadcdc;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--fond); color: var(--texte); font-family: 'Montserrat', sans-serif; }
 
-    body {
-      background: var(--fond);
-      color: var(--texte);
-      font-family: 'Montserrat', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ================= HEADER ================= */
-    header {
-      background: var(--blanc);
-      padding: 22px 70px;
+    /* TOP BAR */
+    .top-bar {
+      background: var(--bordeaux);
+      color: var(--blanc);
+      font-size: 11px;
+      padding: 9px 70px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--blanc);
+      padding: 0 70px;
       border-bottom: 1px solid #f3ebeb;
       position: sticky;
       top: 0;
       z-index: 1000;
     }
-
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0 12px;
+    }
     .logo-box {
       text-decoration: none;
       text-align: center;
@@ -48,279 +52,225 @@
     }
     .logo-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 500;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
       color: var(--bordeaux);
     }
     .logo-sub {
-      font-family: 'Montserrat', sans-serif;
       font-size: 8px;
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       color: var(--bordeaux);
       margin-top: 4px;
       font-weight: 500;
     }
 
-    /* NAVIGATION */
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 32px;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--texte);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-      padding: 6px 0;
-      position: relative;
-      transition: color 0.25s ease;
-    }
-    nav a:hover { color: var(--bordeaux); }
-    nav a.active {
-      color: var(--bordeaux);
-      font-weight: 500;
-    }
-    nav a.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 100%;
-      height: 1.5px;
-      background: var(--bordeaux);
-    }
-
-    /* DROPDOWN MARQUES AU SURVOL */
-    .marques-item { position: relative; }
-    .marques-dropdown {
-      position: absolute;
-      top: 100%;
-      right: -20px;
-      margin-top: 14px;
-      background: var(--blanc);
-      border-radius: 4px;
-      box-shadow: 0 15px 40px rgba(91, 14, 26, 0.12);
-      padding: 22px;
-      width: 270px;
-      display: none;
-      border-top: 2px solid var(--bordeaux);
-      animation: fadeIn 0.25s ease;
-    }
-    .marques-item:hover .marques-dropdown { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .marques-dropdown h4 {
-      color: var(--bordeaux);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .marques-dropdown p {
-      font-size: 12px;
-      color: var(--gris);
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-    .marques-dropdown a.voir-tout {
-      display: inline-block;
-      color: var(--bordeaux);
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: underline;
-      letter-spacing: 0.5px;
-    }
-
-    /* HEADER RIGHT (INSTAGRAM + BUTTON) */
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-    .insta-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--bordeaux);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .insta-link:hover { transform: scale(1.1); opacity: 0.8; }
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    .insta-link { color: var(--bordeaux); }
     .insta-link svg { width: 20px; height: 20px; }
-
     .btn-header {
       background: var(--bordeaux);
       color: var(--blanc);
       text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 500;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 3px;
+    }
+
+    /* NAVIGATION ROW */
+    nav { border-top: 1px solid #f7f0f0; }
+    nav ul {
+      list-style: none;
       display: flex;
+      justify-content: center;
+      gap: 36px;
       align-items: center;
-      gap: 8px;
-      transition: background 0.25s ease;
     }
-    .btn-header:hover { background: var(--bordeaux-clair); }
+    nav > ul > li > a {
+      display: block;
+      text-decoration: none;
+      color: var(--texte);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 15px 0;
+      position: relative;
+      transition: color 0.2s;
+    }
+    nav > ul > li > a:hover { color: var(--bordeaux); }
+    nav > ul > li > a.active::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 2px;
+      background: var(--bordeaux);
+    }
 
-    /* ================= HERO SECTION ================= */
-    .hero {
-      padding: 70px 70px 90px;
+    /* ====== MEGA MENU PARFUMS (HOVER) ====== */
+    .has-megamenu { position: static; }
+    .megamenu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: var(--blanc);
+      border-top: 1px solid #efe6e6;
+      border-bottom: 2px solid var(--bordeaux);
+      box-shadow: 0 18px 35px rgba(91, 14, 26, 0.08);
+      display: none;
+      padding: 38px 70px 42px;
+      z-index: 999;
+    }
+    .has-megamenu:hover .megamenu { display: block; }
+
+    .megamenu-inner {
       max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 50px;
     }
 
-    .hero-tag {
-      font-family: 'Montserrat', sans-serif;
+    .mega-left h4 {
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       color: var(--bordeaux);
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
-
-    .hero-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 96px;
-      font-weight: 400;
-      color: var(--bordeaux);
-      letter-spacing: 6px;
-      line-height: 1;
-      margin-bottom: 24px;
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 46px;
-      font-weight: 400;
-      color: var(--bordeaux);
-      line-height: 1.15;
-      margin-bottom: 28px;
-    }
-    .hero-title em {
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    .hero-text {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 300;
-      color: #555;
-      line-height: 2;
-      margin-bottom: 36px;
-    }
-
-    .btn-decouvrir {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--bordeaux);
-      color: var(--blanc);
+    .mega-left a.mega-all {
+      display: inline-block;
       text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 16px 28px;
-      border-radius: 3px;
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-    .btn-decouvrir:hover {
-      background: var(--bordeaux-clair);
-      transform: translateY(-2px);
-    }
-    .btn-decouvrir span { font-size: 16px; }
-
-    /* ================= FOOTER ================= */
-    footer {
-      text-align: center;
-      padding: 24px;
-      background: var(--bordeaux);
-      color: var(--blanc);
+      color: var(--texte);
       font-size: 12px;
-      letter-spacing: 1px;
-      font-weight: 300;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--bordeaux);
+      transition: color 0.2s;
     }
+    .mega-left a.mega-all:hover { color: var(--bordeaux); }
+
+    .mega-right h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--bordeaux);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .olfactive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 30px;
+    }
+    .olfactive-grid a {
+      text-decoration: none;
+      color: #444;
+      font-size: 13px;
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .olfactive-grid a:hover {
+      color: var(--bordeaux);
+      padding-left: 4px;
+    }
+
+    /* HERO */
+    .hero { padding: 75px 70px 95px; max-width: 1200px; }
+    .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 22px; }
+    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 96px; font-weight: 400; color: var(--bordeaux); letter-spacing: 6px; line-height: 1; margin-bottom: 24px; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 400; color: var(--bordeaux); line-height: 1.15; margin-bottom: 28px; }
+    .hero-title em { font-style: italic; }
+    .hero-text { font-size: 14px; font-weight: 300; color: #555; line-height: 2; margin-bottom: 36px; }
+    .btn-decouvrir {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--bordeaux); color: var(--blanc); text-decoration: none;
+      font-size: 13px; font-weight: 500; padding: 16px 28px; border-radius: 3px;
+    }
+
+    footer { text-align: center; padding: 24px; background: var(--bordeaux); color: var(--blanc); font-size: 12px; letter-spacing: 1px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <!-- LOGO -->
-    <a href="index.html" class="logo-box">
-      <span class="logo-title">AMOUR</span>
-      <span class="logo-sub">PARFUMERIE</span>
-    </a>
+  <div class="top-bar">
+    <span>De l'Algérie au Niger · Livraison estimée en une semaine</span>
+    <span>Une attention, une émotion, un parfum.</span>
+  </div>
 
-    <!-- NAVIGATION -->
+  <header>
+    <div class="header-main">
+      <a href="index.html" class="logo-box">
+        <span class="logo-title">AMOUR</span>
+        <span class="logo-sub">PARFUMERIE</span>
+      </a>
+      <div class="header-right">
+        <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="insta-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.instagram.com/amour_niger" target="_blank" class="btn-header">Parlons parfum</a>
+      </div>
+    </div>
+
     <nav>
       <ul>
+        <li><a href="index.html" class="active">Accueil</a></li>
+
+        <!-- PARFUMS WITH MEGA MENU ON HOVER -->
+        <li class="has-megamenu">
+          <a href="parfums.html">Parfums ▾</a>
+          <div class="megamenu">
+            <div class="megamenu-inner">
+              <div class="mega-left">
+                <h4>Trouvez votre parfum</h4>
+                <a href="parfums.html" class="mega-all">Tous les parfums</a>
+              </div>
+              <div class="mega-right">
+                <h4>Familles Olfactives</h4>
+                <div class="olfactive-grid">
+                  <a href="parfums.html">Parfums Ambrés</a>
+                  <a href="parfums.html">Parfums Fruités</a>
+                  <a href="parfums.html">Parfums Aquatiques</a>
+                  <a href="parfums.html">Parfums Gourmands</a>
+                  <a href="parfums.html">Parfums Aromatiques</a>
+                  <a href="parfums.html">Parfums Hespéridés</a>
+                  <a href="parfums.html">Parfums Boisés</a>
+                  <a href="parfums.html">Parfums Musqués</a>
+                  <a href="parfums.html">Parfums Cuirés</a>
+                  <a href="parfums.html">Parfums Orientaux</a>
+                  <a href="parfums.html">Parfums Fleuris</a>
+                  <a href="parfums.html">Parfums Oud</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li><a href="homme.html">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
         <li><a href="coffrets.html">Coffrets</a></li>
         <li><a href="promotions.html">Promotions</a></li>
-        <li class="marques-item">
-          <a href="marques.html">Marques ▾</a>
-          <div class="marques-dropdown">
-            <h4>Maisons de Parfums</h4>
-            <p>Dior, Chanel, YSL, Hugo Boss, Guerlain, Versace…</p>
-            <a class="voir-tout" href="marques.html">Voir toutes les marques →</a>
-          </div>
-        </li>
+        <li><a href="marques.html">Marques</a></li>
       </ul>
     </nav>
-
-    <!-- RIGHT: INSTAGRAM + BUTTON -->
-    <div class="header-right">
-      <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="insta-link" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
-      </a>
-
-      <a href="parfums.html" class="btn-header">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        Parlons parfum
-      </a>
-    </div>
   </header>
 
-  <!-- HERO -->
   <section class="hero">
     <p class="hero-tag">UNE SIGNATURE. UNE ÉMOTION.</p>
-
     <h1 class="hero-brand">AMOUR</h1>
-
-    <h2 class="hero-title">
-      Le parfum de<br>
-      <em>votre histoire.</em>
-    </h2>
-
+    <h2 class="hero-title">Le parfum de<br><em>votre histoire.</em></h2>
     <p class="hero-text">
       Il y a des parfums que l'on porte.<br>
       Et ceux qui font partie de nous.<br>
       Trouvez celui qui vous ressemble.
     </p>
-
-    <a href="parfums.html" class="btn-decouvrir">
-      Découvrir nos parfums <span>→</span>
-    </a>
+    <a href="parfums.html" class="btn-decouvrir">Découvrir nos parfums →</a>
   </section>
 
-  <footer>
-    © 2025 AMOUR | PARFUMERIE
-  </footer>
-
+  <footer>© 2025 AMOUR | PARFUMERIE</footer>
 </body>
 </html>
