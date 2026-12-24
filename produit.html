@@ -36,7 +36,6 @@
 
     .breadcrumb { max-width: 1250px; margin: 0 auto; padding: 20px 40px 10px; font-size: 11px; color: #888; }
     .breadcrumb a { color: #888; text-decoration: none; }
-    .breadcrumb a:hover { color: var(--bordeaux); }
 
     .product-page { max-width: 1250px; margin: 0 auto; padding: 15px 40px 80px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 55px; align-items: start; }
 
@@ -113,13 +112,13 @@
 
   <main class="product-page">
     <div class="product-left">
-      <span class="badge-new" id="pBadge">PARFUM</span>
+      <span class="badge-new">PARFUM</span>
       <img id="pImg" src="image1.jpg" alt="Parfum">
     </div>
 
     <div class="product-right">
-      <h1 class="product-title" id="pName">NOM DU PARFUM</h1>
-      <div class="product-brand" id="pBrand">MARQUE</div>
+      <h1 class="product-title" id="pName">Nom du parfum</h1>
+      <div class="product-brand" id="pBrand">Marque</div>
       <div class="price-line" id="pPrice">0 FCFA</div>
 
       <div class="stock-status"><span class="stock-dot"></span> En stock · Disponible immédiatement</div>
@@ -156,31 +155,45 @@
   </a>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const name = params.get('nom') || 'Nom du parfum';
-    const brand = params.get('marque') || 'Marque';
-    const price = params.get('prix') || 'Prix non défini';
-    const oldPrice = params.get('ancien') || '';
-    const img = params.get('img') || 'image1.jpg';
-    const desc = params.get('desc') || 'Description à venir.';
-    const top = params.get('tete') || '—';
-    const heart = params.get('coeur') || '—';
-    const base = params.get('fond') || '—';
+    let data = null;
+    try {
+      const saved = localStorage.getItem('amour_product');
+      if (saved) data = JSON.parse(saved);
+    } catch(e) {}
 
-    document.getElementById('pName').textContent = name;
-    document.getElementById('bcName').textContent = name;
-    document.getElementById('pBrand').textContent = brand.toUpperCase();
-    document.getElementById('bcBrand').textContent = brand;
-    document.getElementById('pImg').src = img;
-    document.getElementById('pDesc').textContent = desc;
-    document.getElementById('pTop').textContent = top;
-    document.getElementById('pHeart').textContent = heart;
-    document.getElementById('pBase').textContent = base;
+    if (!data || !data.nom) {
+      const p = new URLSearchParams(window.location.search);
+      data = {
+        nom: p.get('nom') || '',
+        marque: p.get('marque') || '',
+        prix: p.get('prix') || '',
+        ancien: p.get('ancien') || '',
+        img: p.get('img') || '',
+        desc: p.get('desc') || '',
+        tete: p.get('tete') || '',
+        coeur: p.get('coeur') || '',
+        fond: p.get('fond') || ''
+      };
+    }
 
-    if (oldPrice) {
-      document.getElementById('pPrice').innerHTML = '<span class="old-price">' + oldPrice + '</span>' + price;
-    } else {
-      document.getElementById('pPrice').textContent = price;
+    if (data && data.nom) {
+      document.getElementById('pName').textContent = data.nom;
+      document.getElementById('bcName').textContent = data.nom;
+      document.getElementById('pBrand').textContent = (data.marque || '').toUpperCase();
+      document.getElementById('bcBrand').textContent = data.marque || '';
+      if (data.img) document.getElementById('pImg').src = data.img;
+      document.getElementById('pDesc').textContent = data.desc || 'Description à venir.';
+      document.getElementById('pTop').textContent = data.tete || '—';
+      document.getElementById('pHeart').textContent = data.coeur || '—';
+      document.getElementById('pBase').textContent = data.fond || '—';
+
+      if (data.ancien) {
+        document.getElementById('pPrice').innerHTML = '<span class="old-price">' + data.ancien + '</span>' + data.prix;
+      } else {
+        document.getElementById('pPrice').textContent = data.prix || 'Prix non défini';
+      }
+
+      document.getElementById('waBtn').href = 'https://wa.me/22789004343?text=' + encodeURIComponent('Bonjour AMOUR, je souhaite commander ' + data.nom + ' (' + data.prix + ').');
     }
 
     let quantity = 1;
@@ -190,7 +203,9 @@
     }
 
     function orderWhatsApp() {
-      const msg = `Bonjour AMOUR, je souhaite commander ${quantity} x ${name} (${brand}) au prix de ${price}.`;
+      const nom = document.getElementById('pName').textContent;
+      const prix = document.getElementById('pPrice').textContent;
+      const msg = `Bonjour AMOUR, je souhaite commander ${quantity} x ${nom} (${prix}).`;
       window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
     }
   </script>
