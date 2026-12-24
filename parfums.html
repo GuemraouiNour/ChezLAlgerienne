@@ -6,363 +6,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bordeaux: #5b0e1a;
-      --bordeaux-clair: #7d1424;
-      --blanc: #ffffff;
-      --fond: #fcf9f9;
-      --fond-hero: #f7f0f0;
-      --texte: #2b2b2b;
-      --gris: #6e6e6e;
-      --bordure: #eadcdc;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--fond);
-      color: var(--texte);
-      font-family: 'Montserrat', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ====== TOP ANNOUNCEMENT BAR ====== */
-    .top-bar {
-      background: var(--bordeaux);
-      color: var(--blanc);
-      font-size: 11px;
-      font-weight: 300;
-      padding: 9px 70px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      letter-spacing: 0.4px;
-    }
-    .top-bar-center {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* ====== HEADER ====== */
-    header {
-      background: var(--blanc);
-      padding: 22px 70px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #f3ebeb;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .logo-box {
-      text-decoration: none;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1;
-    }
-    .logo-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: 4px;
-      color: var(--bordeaux);
-    }
-    .logo-sub {
-      font-size: 8px;
-      letter-spacing: 3px;
-      color: var(--bordeaux);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 32px;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--texte);
-      font-size: 13px;
-      font-weight: 400;
-      padding: 6px 0;
-      position: relative;
-      transition: color 0.25s ease;
-    }
-    nav a:hover { color: var(--bordeaux); }
-    nav a.active {
-      color: var(--bordeaux);
-      font-weight: 500;
-    }
-    nav a.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 100%;
-      height: 1.5px;
-      background: var(--bordeaux);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-    .insta-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--bordeaux);
-      transition: transform 0.2s ease;
-    }
-    .insta-link:hover { transform: scale(1.1); }
-    .insta-link svg { width: 20px; height: 20px; }
-
-    .btn-header {
-      background: var(--bordeaux);
-      color: var(--blanc);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 12px 22px;
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.25s ease;
-    }
-    .btn-header:hover { background: var(--bordeaux-clair); }
-
-    /* ====== HERO SECTION ====== */
-    .page-hero {
-      background: var(--fond-hero);
-      text-align: center;
-      padding: 75px 20px 85px;
-      border-bottom: 1px solid #f0e6e6;
-    }
-    .hero-tag {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      color: var(--bordeaux);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .page-hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 64px;
-      font-weight: 400;
-      color: var(--texte);
-      margin-bottom: 18px;
-      letter-spacing: 1px;
-    }
-    .page-hero p {
-      font-size: 14px;
-      font-weight: 300;
-      color: #555;
-      line-height: 1.8;
-    }
-
-    /* ====== MAIN CONTENT ====== */
-    .content {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 45px 40px 90px;
-    }
-
-    .notice {
-      background: #f5ecec;
-      border-left: 3px solid var(--bordeaux);
-      padding: 14px 20px;
-      font-size: 12px;
-      color: #555;
-      margin-bottom: 28px;
-    }
-
-    /* SEARCH + FILTERS */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-    .search-box {
-      width: 260px;
-      padding: 13px 16px;
-      border: 1px solid var(--bordure);
-      border-radius: 4px;
-      background: var(--blanc);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      color: var(--texte);
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--bordeaux); }
-
-    .filters {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      background: transparent;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 4px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--texte);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .filter-btn:hover { color: var(--bordeaux); }
-    .filter-btn.active {
-      background: var(--bordeaux);
-      color: var(--blanc);
-    }
-    .count {
-      font-size: 12px;
-      color: var(--gris);
-      margin-left: 8px;
-    }
-
-    /* ====== PRODUCT GRID ====== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 28px;
-    }
-    .card {
-      background: var(--blanc);
-      border: 1px solid #f0e4e4;
-      border-radius: 4px;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(91, 14, 26, 0.12);
-    }
-    .card-img-wrap {
-      position: relative;
-      background: #f7efef;
-      height: 230px;
-      overflow: hidden;
-    }
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(255,255,255,0.9);
-      color: var(--bordeaux);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      padding: 5px 9px;
-      border-radius: 2px;
-      text-transform: uppercase;
-    }
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    .card-brand {
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      color: var(--gris);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .card-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
-      font-weight: 500;
-      color: var(--bordeaux);
-      margin-bottom: 8px;
-    }
-    .card-desc {
-      font-size: 12px;
-      color: #666;
-      line-height: 1.6;
-      margin-bottom: 16px;
-      flex-grow: 1;
-    }
-    .card-price {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--bordeaux);
-    }
-
-    /* ====== FLOATING BOTTOM-RIGHT BUTTON ====== */
-    .floating-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--bordeaux);
-      color: var(--blanc);
-      text-decoration: none;
-      padding: 13px 22px;
-      border-radius: 50px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      box-shadow: 0 8px 25px rgba(91, 14, 26, 0.3);
-      z-index: 999;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .floating-btn:hover {
-      transform: translateY(-2px);
-      background: var(--bordeaux-clair);
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      background: var(--bordeaux);
-      color: var(--blanc);
-      font-size: 12px;
-      letter-spacing: 1px;
-      font-weight: 300;
-    }
+    :root { --bordeaux:#5b0e1a; --bordeaux-clair:#7d1424; --blanc:#fff; --fond:#fcf9f9; --fond-hero:#f7f0f0; --texte:#2b2b2b; --gris:#6e6e6e; --bordure:#eadcdc; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--fond); color:var(--texte); font-family:'Montserrat',sans-serif; }
+    .top-bar { background:var(--bordeaux); color:var(--blanc); font-size:11px; padding:9px 70px; display:flex; justify-content:space-between; }
+    header { background:var(--blanc); padding:22px 70px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3ebeb; position:sticky; top:0; z-index:1000; }
+    .logo-box { text-decoration:none; text-align:center; display:flex; flex-direction:column; align-items:center; line-height:1; }
+    .logo-title { font-family:'Cormorant Garamond',serif; font-size:32px; letter-spacing:4px; color:var(--bordeaux); }
+    .logo-sub { font-size:8px; letter-spacing:3px; color:var(--bordeaux); margin-top:4px; }
+    nav ul { list-style:none; display:flex; gap:28px; }
+    nav a { text-decoration:none; color:var(--texte); font-size:13px; padding:6px 0; position:relative; }
+    nav a:hover { color:var(--bordeaux); }
+    nav a.active { color:var(--bordeaux); font-weight:500; }
+    nav a.active::after { content:''; position:absolute; left:0; bottom:-4px; width:100%; height:1.5px; background:var(--bordeaux); }
+    .header-right { display:flex; align-items:center; gap:20px; }
+    .insta-link { color:var(--bordeaux); }
+    .insta-link svg { width:20px; height:20px; }
+    .btn-header { background:var(--bordeaux); color:var(--blanc); text-decoration:none; font-size:12px; padding:12px 20px; border-radius:3px; display:flex; align-items:center; gap:8px; }
+    .page-hero { background:var(--fond-hero); text-align:center; padding:65px 20px 70px; border-bottom:1px solid #f0e6e6; }
+    .hero-tag { font-size:11px; font-weight:600; letter-spacing:1.5px; color:var(--bordeaux); text-transform:uppercase; margin-bottom:14px; }
+    .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:60px; font-weight:400; margin-bottom:14px; }
+    .page-hero p { font-size:14px; color:#555; line-height:1.8; }
+    .content { max-width:1220px; margin:0 auto; padding:40px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:24px; }
+    .card { background:var(--blanc); border:1px solid #f0e4e4; border-radius:4px; overflow:hidden; transition:transform 0.25s, box-shadow 0.25s; display:flex; flex-direction:column; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(91,14,26,0.12); }
+    .card-img-wrap { background:#f7efef; height:200px; overflow:hidden; }
+    .card-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .card-body { padding:16px; display:flex; flex-direction:column; flex-grow:1; }
+    .card-brand { font-size:10px; letter-spacing:1.2px; color:var(--gris); text-transform:uppercase; margin-bottom:5px; }
+    .card-title { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--bordeaux); margin-bottom:6px; }
+    .card-price { font-size:14px; font-weight:600; color:var(--bordeaux); margin-top:auto; }
+    footer { text-align:center; padding:24px; background:var(--bordeaux); color:var(--blanc); font-size:12px; letter-spacing:1px; }
   </style>
 </head>
 <body>
-
-  <!-- TOP BAR -->
-  <div class="top-bar">
-    <span>De l'Algérie au Niger · Livraison estimée en une semaine</span>
-    <span class="top-bar-center">Une attention, une émotion, un parfum.</span>
-  </div>
-
-  <!-- HEADER -->
+  <div class="top-bar"><span>De l'Algérie au Niger · Livraison estimée en une semaine</span><span>Une attention, une émotion, un parfum.</span></div>
   <header>
-    <a href="index.html" class="logo-box">
-      <span class="logo-title">AMOUR</span>
-      <span class="logo-sub">PARFUMERIE</span>
-    </a>
-
+    <a href="index.html" class="logo-box"><span class="logo-title">AMOUR</span><span class="logo-sub">PARFUMERIE</span></a>
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
@@ -374,114 +55,45 @@
         <li><a href="marques.html">Marques</a></li>
       </ul>
     </nav>
-
     <div class="header-right">
-      <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="insta-link" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
+      <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="insta-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       </a>
-      <a href="https://www.instagram.com/amour_niger" target="_blank" class="btn-header">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        Parlons parfum
-      </a>
+      <a href="https://www.instagram.com/amour_niger" target="_blank" class="btn-header">Parlons parfum</a>
     </div>
   </header>
-
-  <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="hero-tag">LES RENCONTRES AMOUR</div>
     <h1>Nos parfums</h1>
-    <p>
-      Une signature intime. Une présence inoubliable.<br>
-      Trouvez le parfum qui racontera votre histoire.
-    </p>
+    <p>Une signature intime. Une présence inoubliable.<br>Trouvez le parfum qui racontera votre histoire.</p>
   </section>
-
-  <!-- MAIN CONTENT -->
   <div class="content">
-
-    <div class="notice">
-      Les éditions de démonstration en fin de catalogue sont des illustrations et ne sont pas à vendre.
-    </div>
-
-    <!-- TOOLBAR -->
-    <div class="toolbar">
-      <input type="text" class="search-box" placeholder="Rechercher un parfum...">
-
-      <div class="filters">
-        <button class="filter-btn active">Tous</button>
-        <a href="femme.html" class="filter-btn" style="text-decoration:none;">Femme</a>
-        <a href="homme.html" class="filter-btn" style="text-decoration:none;">Homme</a>
-        <a href="coffrets.html" class="filter-btn" style="text-decoration:none;">Coffrets</a>
-        <a href="promotions.html" class="filter-btn" style="text-decoration:none;">Promotions</a>
-        <span class="count">29 parfums</span>
-      </div>
-    </div>
-
-    <!-- PRODUCT GRID -->
     <div class="grid">
 
-      <!-- CARD 1 -->
-      <div class="card">
-        <div class="card-img-wrap">
-          <span class="badge">Visuel de démonstration</span>
-          <img src="image1.jpg" alt="Bleu de Chanel">
-        </div>
-        <div class="card-body">
-          <div class="card-brand">Chanel</div>
-          <h2 class="card-title">Bleu de Chanel Le Parfum</h2>
-          <p class="card-desc">Aromatique-boisé avec un sillage captivant. Intemporel, masculin, affirmé.</p>
-          <div class="card-price">$150</div>
-        </div>
-      </div>
-
-      <!-- CARD 2 -->
-      <div class="card">
-        <div class="card-img-wrap">
-          <span class="badge">Visuel de démonstration</span>
-          <img src="image1.jpg" alt="Hugo Boss Bottled Oud">
-        </div>
-        <div class="card-body">
-          <div class="card-brand">Hugo Boss</div>
-          <h2 class="card-title">Bottled Oud</h2>
-          <p class="card-desc">Boisé-épicé chaleureux. Élégant, sophistiqué et envoûtant.</p>
-          <div class="card-price">$130</div>
-        </div>
-      </div>
-
-      <!-- CARD 3 -->
-      <div class="card">
-        <div class="card-img-wrap">
-          <span class="badge">Visuel de démonstration</span>
-          <img src="image1.jpg" alt="Yves Saint Laurent Y">
-        </div>
-        <div class="card-body">
-          <div class="card-brand">Yves Saint Laurent</div>
-          <h2 class="card-title">Y</h2>
-          <p class="card-desc">Frais et aromatique. Moderne, audacieux et raffiné.</p>
-          <div class="card-price">$140</div>
-        </div>
-      </div>
+      <!-- 20 BESTSELLERS -->
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Dior Sauvage"></div><div class="card-body"><div class="card-brand">Dior</div><h2 class="card-title">Sauvage EDP</h2><div class="card-price">75 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Bleu de Chanel"></div><div class="card-body"><div class="card-brand">Chanel</div><h2 class="card-title">Bleu de Chanel</h2><div class="card-price">85 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Creed Aventus"></div><div class="card-body"><div class="card-brand">Creed</div><h2 class="card-title">Aventus</h2><div class="card-price">210 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="YSL Y"></div><div class="card-body"><div class="card-brand">Yves Saint Laurent</div><h2 class="card-title">Y EDP</h2><div class="card-price">80 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Baccarat Rouge 540"></div><div class="card-body"><div class="card-brand">Maison Francis Kurkdjian</div><h2 class="card-title">Baccarat Rouge 540</h2><div class="card-price">230 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Versace Eros"></div><div class="card-body"><div class="card-brand">Versace</div><h2 class="card-title">Eros</h2><div class="card-price">65 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Paco Rabanne 1 Million"></div><div class="card-body"><div class="card-brand">Paco Rabanne</div><h2 class="card-title">1 Million</h2><div class="card-price">60 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Jean Paul Gaultier Le Male"></div><div class="card-body"><div class="card-brand">Jean Paul Gaultier</div><h2 class="card-title">Le Male</h2><div class="card-price">62 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Dior Homme Intense"></div><div class="card-body"><div class="card-brand">Dior</div><h2 class="card-title">Homme Intense</h2><div class="card-price">88 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Tom Ford Oud Wood"></div><div class="card-body"><div class="card-brand">Tom Ford</div><h2 class="card-title">Oud Wood</h2><div class="card-price">195 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Acqua di Gio"></div><div class="card-body"><div class="card-brand">Giorgio Armani</div><h2 class="card-title">Acqua di Giò</h2><div class="card-price">68 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="La Nuit de L'Homme"></div><div class="card-body"><div class="card-brand">Yves Saint Laurent</div><h2 class="card-title">La Nuit de L'Homme</h2><div class="card-price">75 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Good Girl"></div><div class="card-body"><div class="card-brand">Carolina Herrera</div><h2 class="card-title">Good Girl</h2><div class="card-price">78 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Black Opium"></div><div class="card-body"><div class="card-brand">Yves Saint Laurent</div><h2 class="card-title">Black Opium</h2><div class="card-price">72 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Miss Dior"></div><div class="card-body"><div class="card-brand">Dior</div><h2 class="card-title">Miss Dior</h2><div class="card-price">82 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Chanel N5"></div><div class="card-body"><div class="card-brand">Chanel</div><h2 class="card-title">N°5</h2><div class="card-price">95 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="La Vie Est Belle"></div><div class="card-body"><div class="card-brand">Lancôme</div><h2 class="card-title">La Vie Est Belle</h2><div class="card-price">70 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Libre"></div><div class="card-body"><div class="card-brand">Yves Saint Laurent</div><h2 class="card-title">Libre</h2><div class="card-price">74 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Hugo Boss Bottled"></div><div class="card-body"><div class="card-brand">Hugo Boss</div><h2 class="card-title">Bottled Oud</h2><div class="card-price">70 000 F CFA</div></div></div>
+      <div class="card"><div class="card-img-wrap"><img src="image1.jpg" alt="Burberry Her"></div><div class="card-body"><div class="card-brand">Burberry</div><h2 class="card-title">Her</h2><div class="card-price">68 000 F CFA</div></div></div>
 
     </div>
   </div>
-
-  <!-- FLOATING BUTTON -->
-  <a href="https://www.instagram.com/amour_niger" target="_blank" class="floating-btn">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-    </svg>
-    Un conseil ?
-  </a>
-
-  <footer>
-    © 2025 AMOUR | PARFUMERIE
-  </footer>
-
+  <footer>© 2025 AMOUR | PARFUMERIE</footer>
 </body>
 </html>
