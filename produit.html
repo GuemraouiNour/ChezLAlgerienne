@@ -36,6 +36,7 @@
 
     .breadcrumb { max-width: 1250px; margin: 0 auto; padding: 20px 40px 10px; font-size: 11px; color: #888; }
     .breadcrumb a { color: #888; text-decoration: none; }
+    .breadcrumb a:hover { color: var(--bordeaux); }
 
     .product-page { max-width: 1250px; margin: 0 auto; padding: 15px 40px 80px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 55px; align-items: start; }
 
@@ -45,7 +46,9 @@
 
     .product-right { padding-top: 10px; }
     .product-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 600; color: var(--bordeaux); line-height: 1.1; margin-bottom: 6px; }
-    .product-brand { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #555; margin-bottom: 18px; }
+    .product-brand { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #555; margin-bottom: 8px; }
+
+    .product-size { display: inline-block; font-size: 12px; font-weight: 600; color: var(--bordeaux); background: #f7f0f0; padding: 5px 12px; border-radius: 3px; margin-bottom: 14px; }
 
     .price-line { font-size: 24px; font-weight: 700; color: var(--bordeaux); margin-bottom: 16px; }
     .price-line .old-price { font-size: 15px; color: #999; text-decoration: line-through; margin-right: 10px; font-weight: 400; }
@@ -119,6 +122,7 @@
     <div class="product-right">
       <h1 class="product-title" id="pName">Nom du parfum</h1>
       <div class="product-brand" id="pBrand">Marque</div>
+      <div class="product-size" id="pSize">100 ml</div>
       <div class="price-line" id="pPrice">0 FCFA</div>
 
       <div class="stock-status"><span class="stock-dot"></span> En stock · Disponible immédiatement</div>
@@ -172,7 +176,8 @@
         desc: p.get('desc') || '',
         tete: p.get('tete') || '',
         coeur: p.get('coeur') || '',
-        fond: p.get('fond') || ''
+        fond: p.get('fond') || '',
+        size: p.get('size') || '100 ml'
       };
     }
 
@@ -181,6 +186,7 @@
       document.getElementById('bcName').textContent = data.nom;
       document.getElementById('pBrand').textContent = (data.marque || '').toUpperCase();
       document.getElementById('bcBrand').textContent = data.marque || '';
+      document.getElementById('pSize').textContent = data.size || '100 ml';
       if (data.img) document.getElementById('pImg').src = data.img;
       document.getElementById('pDesc').textContent = data.desc || 'Description à venir.';
       document.getElementById('pTop').textContent = data.tete || '—';
@@ -193,7 +199,7 @@
         document.getElementById('pPrice').textContent = data.prix || 'Prix non défini';
       }
 
-      document.getElementById('waBtn').href = 'https://wa.me/22789004343?text=' + encodeURIComponent('Bonjour AMOUR, je souhaite commander ' + data.nom + ' (' + data.prix + ').');
+      document.getElementById('waBtn').href = 'https://wa.me/22789004343?text=' + encodeURIComponent('Bonjour AMOUR, je souhaite commander ' + data.nom + ' (' + data.size + ') au prix de ' + data.prix + '.');
     }
 
     let quantity = 1;
@@ -205,7 +211,8 @@
     function orderWhatsApp() {
       const nom = document.getElementById('pName').textContent;
       const prix = document.getElementById('pPrice').textContent;
-      const msg = `Bonjour AMOUR, je souhaite commander ${quantity} x ${nom} (${prix}).`;
+      const size = document.getElementById('pSize').textContent;
+      const msg = `Bonjour AMOUR, je souhaite commander ${quantity} x ${nom} (${size}) au prix de ${prix}.`;
       window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
     }
   </script>
