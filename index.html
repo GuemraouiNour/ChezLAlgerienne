@@ -78,7 +78,7 @@
       border-radius: 3px;
     }
 
-    /* NAVIGATION ROW */
+    /* NAV */
     nav { border-top: 1px solid #f7f0f0; }
     nav ul {
       list-style: none;
@@ -108,13 +108,11 @@
       background: var(--bordeaux);
     }
 
-    /* ====== MEGA MENU PARFUMS (HOVER) ====== */
+    /* MEGA MENU */
     .has-megamenu { position: static; }
     .megamenu {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 100%;
+      left: 0; right: 0; top: 100%;
       background: var(--blanc);
       border-top: 1px solid #efe6e6;
       border-bottom: 2px solid var(--bordeaux);
@@ -124,75 +122,83 @@
       z-index: 999;
     }
     .has-megamenu:hover .megamenu { display: block; }
+    .megamenu-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; gap: 50px; }
+    .mega-left h4, .mega-right h4 { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 14px; }
+    .mega-left a.mega-all { display: inline-block; text-decoration: none; color: var(--texte); font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1.5px solid var(--bordeaux); }
+    .olfactive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 30px; }
+    .olfactive-grid a { text-decoration: none; color: #444; font-size: 13px; }
+    .olfactive-grid a:hover { color: var(--bordeaux); }
 
-    .megamenu-inner {
-      max-width: 1200px;
+    /* ====== NEW SPLIT HERO (TEXT + PORTRAIT PHOTO) ====== */
+    .hero {
+      max-width: 1250px;
       margin: 0 auto;
+      padding: 70px 70px 90px;
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 50px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
     }
 
-    .mega-left h4 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--bordeaux);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .mega-left a.mega-all {
-      display: inline-block;
-      text-decoration: none;
-      color: var(--texte);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      padding-bottom: 5px;
-      border-bottom: 1.5px solid var(--bordeaux);
-      transition: color 0.2s;
-    }
-    .mega-left a.mega-all:hover { color: var(--bordeaux); }
-
-    .mega-right h4 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--bordeaux);
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .olfactive-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px 30px;
-    }
-    .olfactive-grid a {
-      text-decoration: none;
-      color: #444;
-      font-size: 13px;
-      transition: color 0.2s, padding-left 0.2s;
-    }
-    .olfactive-grid a:hover {
-      color: var(--bordeaux);
-      padding-left: 4px;
-    }
-
-    /* HERO */
-    .hero { padding: 75px 70px 95px; max-width: 1200px; }
-    .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 22px; }
-    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 96px; font-weight: 400; color: var(--bordeaux); letter-spacing: 6px; line-height: 1; margin-bottom: 24px; }
-    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 400; color: var(--bordeaux); line-height: 1.15; margin-bottom: 28px; }
+    .hero-left { padding-right: 20px; }
+    .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 20px; }
+    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 92px; font-weight: 400; color: var(--bordeaux); letter-spacing: 6px; line-height: 1; margin-bottom: 22px; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: var(--bordeaux); line-height: 1.15; margin-bottom: 26px; }
     .hero-title em { font-style: italic; }
-    .hero-text { font-size: 14px; font-weight: 300; color: #555; line-height: 2; margin-bottom: 36px; }
+    .hero-text { font-size: 14px; font-weight: 300; color: #555; line-height: 2; margin-bottom: 34px; }
     .btn-decouvrir {
       display: inline-flex; align-items: center; gap: 14px;
       background: var(--bordeaux); color: var(--blanc); text-decoration: none;
       font-size: 13px; font-weight: 500; padding: 16px 28px; border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .btn-decouvrir:hover { background: var(--bordeaux-clair); }
+
+    /* PHOTO FRAME */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      padding: 14px;
+      border: 1px solid #eadcdc;
+      box-shadow: 0 20px 45px rgba(91, 14, 26, 0.14);
+      border-radius: 4px;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 2px;
+      filter: grayscale(100%) contrast(1.05);
+    }
+    /* Subtle caption line under frame */
+    .photo-caption {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--bordeaux);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
     }
 
     footer { text-align: center; padding: 24px; background: var(--bordeaux); color: var(--blanc); font-size: 12px; letter-spacing: 1px; }
+
+    @media (max-width: 950px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 25px; text-align: center; }
+      .hero-left { padding-right: 0; }
+      .hero-brand { font-size: 68px; }
+      .hero-title { font-size: 34px; }
+      .photo-frame img { height: 420px; }
+    }
   </style>
 </head>
 <body>
@@ -219,8 +225,6 @@
     <nav>
       <ul>
         <li><a href="index.html" class="active">Accueil</a></li>
-
-        <!-- PARFUMS WITH MEGA MENU ON HOVER -->
         <li class="has-megamenu">
           <a href="parfums.html">Parfums ▾</a>
           <div class="megamenu">
@@ -249,7 +253,6 @@
             </div>
           </div>
         </li>
-
         <li><a href="homme.html">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
         <li><a href="coffrets.html">Coffrets</a></li>
@@ -260,15 +263,24 @@
   </header>
 
   <section class="hero">
-    <p class="hero-tag">UNE SIGNATURE. UNE ÉMOTION.</p>
-    <h1 class="hero-brand">AMOUR</h1>
-    <h2 class="hero-title">Le parfum de<br><em>votre histoire.</em></h2>
-    <p class="hero-text">
-      Il y a des parfums que l'on porte.<br>
-      Et ceux qui font partie de nous.<br>
-      Trouvez celui qui vous ressemble.
-    </p>
-    <a href="parfums.html" class="btn-decouvrir">Découvrir nos parfums →</a>
+    <div class="hero-left">
+      <p class="hero-tag">UNE SIGNATURE. UNE ÉMOTION.</p>
+      <h1 class="hero-brand">AMOUR</h1>
+      <h2 class="hero-title">Le parfum de<br><em>votre histoire.</em></h2>
+      <p class="hero-text">
+        Il y a des parfums que l'on porte.<br>
+        Et ceux qui font partie de nous.<br>
+        Trouvez celui qui vous ressemble.
+      </p>
+      <a href="parfums.html" class="btn-decouvrir">Découvrir nos parfums →</a>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-frame">
+        <img src="couple.jpg" alt="Amour - Un couple tendrement enlacé">
+        <div class="photo-caption">« Une émotion qui nous ressemble. »</div>
+      </div>
+    </div>
   </section>
 
   <footer>© 2025 AMOUR | PARFUMERIE</footer>
