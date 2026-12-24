@@ -14,7 +14,6 @@
       --texte: #2b2b2b;
       --ombre: rgba(179, 0, 27, 0.15);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--fond-clair); color: var(--texte); font-family: 'Montserrat', sans-serif; }
     h1, h2, .logo { font-family: 'Cormorant Garamond', Georgia, serif; }
@@ -36,78 +35,22 @@
     nav a { text-decoration: none; color: var(--texte); font-weight: 600; font-size: 14px; letter-spacing: 1px; transition: color 0.25s ease; }
     nav a:hover { color: var(--rouge-principal); }
 
-    h1 {
-      text-align: center;
-      color: var(--rouge-principal);
-      font-size: 46px;
-      margin: 50px 0 10px;
-      letter-spacing: 1px;
-    }
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 40px;
-      font-size: 15px;
-    }
+    h1 { text-align: center; color: var(--rouge-principal); font-size: 46px; margin: 50px 0 10px; letter-spacing: 1px; }
+    .subtitle { text-align: center; color: #777; margin-bottom: 40px; font-size: 15px; }
 
-    .grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 30px;
-      padding: 20px 50px 80px;
-    }
+    .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 20px 50px 80px; }
     .card {
-      background: var(--blanc);
-      border-radius: 14px;
-      padding: 22px;
-      width: 280px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.07);
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      border: 1px solid #f0e4e4;
+      background: var(--blanc); border-radius: 14px; padding: 22px; width: 280px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.07); text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #f0e4e4;
     }
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 35px var(--ombre);
-    }
-    .card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 15px;
-    }
-    .card h2 {
-      color: var(--rouge-principal);
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-    .price {
-      background: var(--rouge-principal);
-      color: var(--blanc);
-      font-weight: 600;
-      padding: 6px 16px;
-      border-radius: 50px;
-      display: inline-block;
-      margin-bottom: 14px;
-      font-size: 14px;
-    }
-    .card p {
-      font-size: 13px;
-      color: #555;
-      text-align: left;
-      margin-bottom: 6px;
-    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 35px var(--ombre); }
+    .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+    .card h2 { color: var(--rouge-principal); font-size: 22px; margin-bottom: 10px; }
+    .price { background: var(--rouge-principal); color: var(--blanc); font-weight: 600; padding: 6px 16px; border-radius: 50px; display: inline-block; margin-bottom: 14px; font-size: 14px; }
+    .card p { font-size: 13px; color: #555; text-align: left; margin-bottom: 6px; }
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: var(--rouge-principal);
-      color: var(--blanc);
-      font-size: 14px;
-      letter-spacing: 1px;
-    }
+    footer { text-align: center; padding: 25px; background: var(--rouge-principal); color: var(--blanc); font-size: 14px; letter-spacing: 1px; }
   </style>
 </head>
 <body>
@@ -127,24 +70,37 @@
   </header>
 
   <h1>Tous Nos Parfums</h1>
-  <p class="subtitle">Découvrez notre collection exclusive</p>
+  <p class="subtitle">Découvrez notre collection exclusive de parfums d'exception</p>
 
   <div class="grid">
-    <!-- ====== COPIE TES CARTES ICI ====== -->
+    <!-- ====== TOUS LES PARFUMS ====== -->
     <div class="card">
       <img src="image1.jpg" alt="Bleu de Chanel">
       <h2>Bleu de Chanel Le Parfum (100ml)</h2>
       <div class="price">$150</div>
       <p><strong>Fragrance :</strong> Aromatique-boisé avec un sillage captivant.</p>
-      <p><strong>Caractère :</strong> Intemporel, masculin, affirmé.</p>
-      <p><strong>Composition :</strong> Fraîcheur en ouverture, accord précieux, bois de santal.</p>
+      <p><strong>Caractère :</strong> Intemporel, masculin, affirmé, incarnant confiance et plénitude.</p>
+      <p><strong>Composition :</strong> Fraîcheur en ouverture, accord précieux, bois de santal de Nouvelle-Calédonie.</p>
       <p><strong>Sillage :</strong> Dense, raffiné, puissant.</p>
+    </div>
+
+    <div class="card">
+      <img src="image1.jpg" alt="Hugo Boss Bottled Oud">
+      <h2>Hugo Boss Bottled Oud (100ml)</h2>
+      <div class="price">$130</div>
+      <p><strong>Fragrance :</strong> Boisé-épicé chaleureux.</p>
+      <p><strong>Caractère :</strong> Élégant, sophistiqué et envoûtant.</p>
+    </div>
+
+    <div class="card">
+      <img src="image1.jpg" alt="Yves Saint Laurent Y">
+      <h2>Yves Saint Laurent Y (100ml)</h2>
+      <div class="price">$140</div>
+      <p><strong>Fragrance :</strong> Frais et aromatique.</p>
+      <p><strong>Caractère :</strong> Moderne, audacieux et raffiné.</p>
     </div>
   </div>
 
-  <footer>
-    © 2025 Amour | The Essence of Elegance
-  </footer>
-
+  <footer>© 2025 Amour | The Essence of Elegance</footer>
 </body>
 </html>
