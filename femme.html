@@ -68,35 +68,18 @@
     .card { background: #fff; border: 1px solid #f0e8e8; border-radius: 2px; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(91,14,26,0.08); }
 
-    /* IMAGE BOX FIXED SO ALL PICTURES FIT NICELY */
-    .card-top {
-      background: var(--img-bg);
-      height: 240px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      overflow: hidden;
-    }
-    .card-top img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      display: block;
-      transition: transform 0.3s;
-    }
-    .card:hover .card-top img { transform: scale(1.04); }
-
-    .badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 5px; z-index: 2; }
+    .card-top { background: var(--img-bg); height: 230px; position: relative; display: flex; align-items: center; justify-content: center; padding: 15px; overflow: hidden; }
+    .card-top img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s; }
+    .card:hover .card-top img { transform: scale(1.05); }
+    .badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 5px; }
     .badge { font-size: 10px; font-weight: 700; padding: 4px 8px; letter-spacing: 0.5px; color: #fff; background: var(--badge-bg); }
     .card-scent-family { position: absolute; bottom: 10px; left: 14px; font-size: 11px; font-style: italic; color: #555; }
 
     .card-info { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; }
-    .card-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+    .card-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .card-name { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #111; line-height: 1.2; }
     .card-brand { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 3px; }
+    .card-size { font-size: 10px; color: var(--bordeaux); font-weight: 600; margin-top: 4px; }
     .card-prices { text-align: right; white-space: nowrap; }
     .old-price { display: block; font-size: 11px; color: #999; text-decoration: line-through; }
     .new-price { font-size: 14px; font-weight: 700; color: var(--bordeaux); }
@@ -159,10 +142,10 @@
           <div class="megamenu"><div class="megamenu-inner">
             <div class="mega-left"><h4>Nos maisons</h4><a href="marques.html" class="mega-all">Toutes les marques</a></div>
             <div class="mega-right"><h4>Maisons de Parfums</h4><div class="olfactive-grid">
-              <a href="marques.html">Paco Rabanne</a><a href="marques.html">Xerjoff</a><a href="marques.html">Amouage</a>
-              <a href="marques.html">Nishane</a><a href="marques.html">Hugo Boss</a><a href="marques.html">Guerlain</a>
-              <a href="marques.html">Chanel</a><a href="marques.html">Dior</a><a href="marques.html">Yves Saint Laurent</a>
-              <a href="marques.html">Clive Christian</a><a href="marques.html">Parfums de Marly</a><a href="marques.html">Assaf</a>
+              <a href="parfums.html?marque=Paco%20Rabanne">Paco Rabanne</a><a href="parfums.html?marque=Xerjoff">Xerjoff</a><a href="parfums.html?marque=Amouage">Amouage</a>
+              <a href="parfums.html?marque=Nishane">Nishane</a><a href="parfums.html?marque=Hugo%20Boss">Hugo Boss</a><a href="parfums.html?marque=Guerlain">Guerlain</a>
+              <a href="parfums.html?marque=Chanel">Chanel</a><a href="parfums.html?marque=Dior">Dior</a><a href="parfums.html?marque=Yves%20Saint%20Laurent">Yves Saint Laurent</a>
+              <a href="parfums.html?marque=Clive%20Christian">Clive Christian</a><a href="parfums.html?marque=Parfums%20de%20Marly">Parfums de Marly</a><a href="parfums.html?marque=Assaf">Assaf</a>
             </div></div>
           </div></div>
         </li>
@@ -191,123 +174,123 @@
     <div class="grid" id="productGrid">
 
       <!-- 1. BOUCHERON ROSE D'ISPARTA -->
-      <div class="card" onclick="goToProduct(this)" data-name="ROSE D'ISPARTA" data-brand="Boucheron" data-price="75 000 FCFA" data-old="95 000 FCFA" data-img="boucheronrose.jpg" data-desc="Une rose précieuse, épicée et mystérieuse. Encens, safran et vanille, une sensualité orientale et une élégance qui ne passe pas inaperçue." data-top="Rose" data-heart="Safran, Encens" data-base="Vanille, Bois">
+      <div class="card" onclick="goToProduct(this)" data-name="ROSE D'ISPARTA" data-brand="Boucheron" data-price="75 000 FCFA" data-old="95 000 FCFA" data-size="100 ml" data-img="boucheronrose.jpg" data-desc="Une rose précieuse, épicée et mystérieuse. Encens, safran et vanille." data-top="Rose" data-heart="Safran, Encens" data-base="Vanille, Bois">
         <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="boucheronrose.jpg" alt="Rose d'Isparta"><span class="card-scent-family">Parfum Floral, Épicé</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">ROSE D'ISPARTA</div><div class="card-brand">BOUCHERON</div></div><div class="card-prices"><span class="old-price">95 000 FCFA</span><span class="new-price">75 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Rose</p></div><div class="note-col"><span>Cœur</span><p>Safran</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">ROSE D'ISPARTA</div><div class="card-brand">BOUCHERON</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="old-price">95 000 FCFA</span><span class="new-price">75 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Rose</p></div><div class="note-col"><span>Cœur</span><p>Safran</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
       </div>
 
       <!-- 2. VERSACE BRIGHT CRYSTAL ABSOLU -->
-      <div class="card" onclick="goToProduct(this)" data-name="BRIGHT CRYSTAL ABSOLU" data-brand="Versace" data-price="70 000 FCFA" data-old="85 000 FCFA" data-img="brightcrystal.jpg" data-desc="Un éclat fruité, un bouquet floral et une fraîcheur irrésistible. Pour une femme lumineuse, délicate et naturellement séduisante." data-top="Framboise" data-heart="Pivoine" data-base="Musc">
+      <div class="card" onclick="goToProduct(this)" data-name="BRIGHT CRYSTAL ABSOLU" data-brand="Versace" data-price="70 000 FCFA" data-old="85 000 FCFA" data-size="100 ml" data-img="brightcrystal.jpg" data-desc="Un éclat fruité, un bouquet floral et une fraîcheur irrésistible." data-top="Framboise" data-heart="Pivoine" data-base="Musc">
         <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="brightcrystal.jpg" alt="Bright Crystal Absolu"><span class="card-scent-family">Parfum Fruité, Floral</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">BRIGHT CRYSTAL ABSOLU</div><div class="card-brand">VERSACE</div></div><div class="card-prices"><span class="old-price">85 000 FCFA</span><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Framboise</p></div><div class="note-col"><span>Cœur</span><p>Pivoine</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">BRIGHT CRYSTAL ABSOLU</div><div class="card-brand">VERSACE</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="old-price">85 000 FCFA</span><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Framboise</p></div><div class="note-col"><span>Cœur</span><p>Pivoine</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
       </div>
 
       <!-- 3. LADY MILLION EMPIRE -->
-      <div class="card" onclick="goToProduct(this)" data-name="LADY MILLION EMPIRE" data-brand="Paco Rabanne" data-price="67 000 FCFA" data-old="" data-img="ladymillionempire.jpg" data-desc="Une féminité audacieuse, un cœur floral et un fond sensuel au cognac. Pour la femme qui connaît sa valeur et impose son élégance." data-top="Fleur" data-heart="Fruits" data-base="Cognac">
+      <div class="card" onclick="goToProduct(this)" data-name="LADY MILLION EMPIRE" data-brand="Paco Rabanne" data-price="67 000 FCFA" data-old="" data-size="80 ml" data-img="ladymillionempire.jpg" data-desc="Une féminité audacieuse, un cœur floral et un fond sensuel au cognac." data-top="Fleur" data-heart="Fruits" data-base="Cognac">
         <div class="card-top"><img src="ladymillionempire.jpg" alt="Lady Million Empire"><span class="card-scent-family">Parfum Floral, Gourmand</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">LADY MILLION EMPIRE</div><div class="card-brand">PACO RABANNE</div></div><div class="card-prices"><span class="new-price">67 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Fleur</p></div><div class="note-col"><span>Cœur</span><p>Fruits</p></div><div class="note-col"><span>Fond</span><p>Cognac</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">LADY MILLION EMPIRE</div><div class="card-brand">PACO RABANNE</div><div class="card-size">80 ml</div></div><div class="card-prices"><span class="new-price">67 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Fleur</p></div><div class="note-col"><span>Cœur</span><p>Fruits</p></div><div class="note-col"><span>Fond</span><p>Cognac</p></div></div></div>
       </div>
 
       <!-- 4. BVGLARI SPLENDIDA -->
-      <div class="card" onclick="goToProduct(this)" data-name="SPLENDIDA" data-brand="Bvlgari" data-price="70 000 FCFA" data-old="85 000 FCFA" data-img="bvlgari.jpg" data-desc="Une élégance poudrée, un patchouli sensuel et un charme irrésistible." data-top="Pêche blanche" data-heart="Iris" data-base="Patchouli, Musc blanc">
+      <div class="card" onclick="goToProduct(this)" data-name="SPLENDIDA" data-brand="Bvlgari" data-price="70 000 FCFA" data-old="85 000 FCFA" data-size="100 ml" data-img="bvlgari.jpg" data-desc="Une élégance poudrée, un patchouli sensuel et un charme irrésistible." data-top="Pêche blanche" data-heart="Iris" data-base="Patchouli, Musc blanc">
         <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="bvlgari.jpg" alt="Bvlgari Splendida"><span class="card-scent-family">Parfum Floral, Poudré</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">SPLENDIDA</div><div class="card-brand">BVLGARI</div></div><div class="card-prices"><span class="old-price">85 000 FCFA</span><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Pêche</p></div><div class="note-col"><span>Cœur</span><p>Iris</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">SPLENDIDA</div><div class="card-brand">BVLGARI</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="old-price">85 000 FCFA</span><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Pêche</p></div><div class="note-col"><span>Cœur</span><p>Iris</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
       </div>
 
       <!-- 5. YSL BLACK OPIUM -->
-      <div class="card" onclick="goToProduct(this)" data-name="BLACK OPIUM" data-brand="Yves Saint Laurent" data-price="75 000 FCFA" data-old="85 000 FCFA" data-img="blackopium.jpg" data-desc="Un café addictif, une fleur d'oranger lumineuse et une vanille envoûtante." data-top="Café" data-heart="Fleur d'oranger" data-base="Vanille">
+      <div class="card" onclick="goToProduct(this)" data-name="BLACK OPIUM" data-brand="Yves Saint Laurent" data-price="75 000 FCFA" data-old="85 000 FCFA" data-size="90 ml" data-img="blackopium.jpg" data-desc="Un café addictif, une fleur d'oranger lumineuse et une vanille envoûtante." data-top="Café" data-heart="Fleur d'oranger" data-base="Vanille">
         <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="blackopium.jpg" alt="Black Opium"><span class="card-scent-family">Parfum Gourmand, Oriental</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">BLACK OPIUM</div><div class="card-brand">YVES SAINT LAURENT</div></div><div class="card-prices"><span class="old-price">85 000 FCFA</span><span class="new-price">75 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Café</p></div><div class="note-col"><span>Cœur</span><p>Fleur</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">BLACK OPIUM</div><div class="card-brand">YVES SAINT LAURENT</div><div class="card-size">90 ml</div></div><div class="card-prices"><span class="old-price">85 000 FCFA</span><span class="new-price">75 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Café</p></div><div class="note-col"><span>Cœur</span><p>Fleur</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
       </div>
 
       <!-- 6. CHANEL N°5 -->
-      <div class="card" onclick="goToProduct(this)" data-name="N°5" data-brand="Chanel" data-price="90 000 FCFA" data-old="" data-img="chanel5.jpg" data-desc="Le classique absolu, floral, aldéhydé et intemporel." data-top="Aldéhydes" data-heart="Rose, Jasmin" data-base="Santal, Musc">
+      <div class="card" onclick="goToProduct(this)" data-name="N°5" data-brand="Chanel" data-price="90 000 FCFA" data-old="" data-size="100 ml" data-img="chanel5.jpg" data-desc="Le classique absolu, floral, aldéhydé et intemporel." data-top="Aldéhydes" data-heart="Rose, Jasmin" data-base="Santal, Musc">
         <div class="card-top"><img src="chanel5.jpg" alt="Chanel N°5"><span class="card-scent-family">Parfum Floral, Aldéhydé</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">N°5</div><div class="card-brand">CHANEL</div></div><div class="card-prices"><span class="new-price">90 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Aldéhydes</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Santal</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">N°5</div><div class="card-brand">CHANEL</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">90 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Aldéhydes</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Santal</p></div></div></div>
       </div>
 
       <!-- 7. DIOR J'ADORE -->
-      <div class="card" onclick="goToProduct(this)" data-name="J'ADORE" data-brand="Dior" data-price="88 000 FCFA" data-old="" data-img="jadore.jpg" data-desc="Un bouquet floral somptueux, lumineux et féminin." data-top="Magnolia" data-heart="Rose, Jasmin" data-base="Musc">
+      <div class="card" onclick="goToProduct(this)" data-name="J'ADORE" data-brand="Dior" data-price="88 000 FCFA" data-old="" data-size="100 ml" data-img="jadore.jpg" data-desc="Un bouquet floral somptueux, lumineux et féminin." data-top="Magnolia" data-heart="Rose, Jasmin" data-base="Musc">
         <div class="card-top"><img src="jadore.jpg" alt="J'adore"><span class="card-scent-family">Parfum Floral, Fruité</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">J'ADORE</div><div class="card-brand">DIOR</div></div><div class="card-prices"><span class="new-price">88 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Magnolia</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">J'ADORE</div><div class="card-brand">DIOR</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">88 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Magnolia</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
       </div>
 
       <!-- 8. CHANEL COCO MADEMOISELLE -->
-      <div class="card" onclick="goToProduct(this)" data-name="COCO MADEMOISELLE" data-brand="Chanel" data-price="92 000 FCFA" data-old="" data-img="cocomademoiselle.jpg" data-desc="L'élégance parisienne dans un flacon, entre fraîcheur d'agrumes et sensualité orientale." data-top="Orange" data-heart="Rose, Litchi" data-base="Patchouli, Vanille">
+      <div class="card" onclick="goToProduct(this)" data-name="COCO MADEMOISELLE" data-brand="Chanel" data-price="92 000 FCFA" data-old="" data-size="100 ml" data-img="cocomademoiselle.jpg" data-desc="L'élégance parisienne dans un flacon." data-top="Orange" data-heart="Rose, Litchi" data-base="Patchouli, Vanille">
         <div class="card-top"><img src="cocomademoiselle.jpg" alt="Coco Mademoiselle"><span class="card-scent-family">Parfum Oriental, Frais</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">COCO MADEMOISELLE</div><div class="card-brand">CHANEL</div></div><div class="card-prices"><span class="new-price">92 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Orange</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">COCO MADEMOISELLE</div><div class="card-brand">CHANEL</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">92 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Orange</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
       </div>
 
       <!-- 9. GUCCI BLOOM -->
-      <div class="card" onclick="goToProduct(this)" data-name="BLOOM" data-brand="Gucci" data-price="76 000 FCFA" data-old="" data-img="guccibloom.jpg" data-desc="Un jardin de fleurs blanches, naturel, élégant et envoûtant." data-top="Tubéreuse" data-heart="Jasmin" data-base="Rangoon Creeper">
+      <div class="card" onclick="goToProduct(this)" data-name="BLOOM" data-brand="Gucci" data-price="76 000 FCFA" data-old="" data-size="100 ml" data-img="guccibloom.jpg" data-desc="Un jardin de fleurs blanches, naturel, élégant et envoûtant." data-top="Tubéreuse" data-heart="Jasmin" data-base="Rangoon Creeper">
         <div class="card-top"><img src="guccibloom.jpg" alt="Gucci Bloom"><span class="card-scent-family">Parfum Floral, Blanc</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">BLOOM</div><div class="card-brand">GUCCI</div></div><div class="card-prices"><span class="new-price">76 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Tubéreuse</p></div><div class="note-col"><span>Cœur</span><p>Jasmin</p></div><div class="note-col"><span>Fond</span><p>Rangoon</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">BLOOM</div><div class="card-brand">GUCCI</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">76 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Tubéreuse</p></div><div class="note-col"><span>Cœur</span><p>Jasmin</p></div><div class="note-col"><span>Fond</span><p>Rangoon</p></div></div></div>
       </div>
 
       <!-- 10. LANCÔME LA VIE EST BELLE -->
-      <div class="card" onclick="goToProduct(this)" data-name="LA VIE EST BELLE" data-brand="Lancôme" data-price="70 000 FCFA" data-old="" data-img="lavieestbelle.jpg" data-desc="Le bonheur incarné : iris, praline et vanille pour une gourmandise raffinée." data-top="Cassis" data-heart="Iris" data-base="Praline, Vanille">
+      <div class="card" onclick="goToProduct(this)" data-name="LA VIE EST BELLE" data-brand="Lancôme" data-price="70 000 FCFA" data-old="" data-size="100 ml" data-img="lavieestbelle.jpg" data-desc="Le bonheur incarné : iris, praline et vanille." data-top="Cassis" data-heart="Iris" data-base="Praline, Vanille">
         <div class="card-top"><img src="lavieestbelle.jpg" alt="La Vie Est Belle"><span class="card-scent-family">Parfum Gourmand, Floral</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">LA VIE EST BELLE</div><div class="card-brand">LANCÔME</div></div><div class="card-prices"><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Cassis</p></div><div class="note-col"><span>Cœur</span><p>Iris</p></div><div class="note-col"><span>Fond</span><p>Praline</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">LA VIE EST BELLE</div><div class="card-brand">LANCÔME</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Cassis</p></div><div class="note-col"><span>Cœur</span><p>Iris</p></div><div class="note-col"><span>Fond</span><p>Praline</p></div></div></div>
       </div>
 
       <!-- 11. CAROLINA HERRERA GOOD GIRL -->
-      <div class="card" onclick="goToProduct(this)" data-name="GOOD GIRL" data-brand="Carolina Herrera" data-price="78 000 FCFA" data-old="" data-img="goodgirl.jpg" data-desc="Un contraste fascinant entre amande sucrée, tubéreuse et cacao." data-top="Amande" data-heart="Tubéreuse" data-base="Cacao">
+      <div class="card" onclick="goToProduct(this)" data-name="GOOD GIRL" data-brand="Carolina Herrera" data-price="78 000 FCFA" data-old="" data-size="80 ml" data-img="goodgirl.jpg" data-desc="Un contraste fascinant entre amande sucrée, tubéreuse et cacao." data-top="Amande" data-heart="Tubéreuse" data-base="Cacao">
         <div class="card-top"><img src="goodgirl.jpg" alt="Good Girl"><span class="card-scent-family">Parfum Gourmand, Floral</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">GOOD GIRL</div><div class="card-brand">CAROLINA HERRERA</div></div><div class="card-prices"><span class="new-price">78 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Amande</p></div><div class="note-col"><span>Cœur</span><p>Tubéreuse</p></div><div class="note-col"><span>Fond</span><p>Cacao</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">GOOD GIRL</div><div class="card-brand">CAROLINA HERRERA</div><div class="card-size">80 ml</div></div><div class="card-prices"><span class="new-price">78 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Amande</p></div><div class="note-col"><span>Cœur</span><p>Tubéreuse</p></div><div class="note-col"><span>Fond</span><p>Cacao</p></div></div></div>
       </div>
 
       <!-- 12. JPG SCANDAL FEMME -->
-      <div class="card" onclick="goToProduct(this)" data-name="SCANDAL" data-brand="Jean Paul Gaultier" data-price="72 000 FCFA" data-old="" data-img="scandalfemme.jpg" data-desc="Miel, patchouli et gardénia : audacieux, sucré et irrésistiblement féminin." data-top="Miel" data-heart="Gardénia" data-base="Patchouli">
+      <div class="card" onclick="goToProduct(this)" data-name="SCANDAL" data-brand="Jean Paul Gaultier" data-price="72 000 FCFA" data-old="" data-size="80 ml" data-img="scandalfemme.jpg" data-desc="Miel, patchouli et gardénia." data-top="Miel" data-heart="Gardénia" data-base="Patchouli">
         <div class="card-top"><img src="scandalfemme.jpg" alt="Scandal Femme"><span class="card-scent-family">Parfum Gourmand, Chypré</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">SCANDAL</div><div class="card-brand">JPG</div></div><div class="card-prices"><span class="new-price">72 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Miel</p></div><div class="note-col"><span>Cœur</span><p>Gardénia</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">SCANDAL</div><div class="card-brand">JPG</div><div class="card-size">80 ml</div></div><div class="card-prices"><span class="new-price">72 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Miel</p></div><div class="note-col"><span>Cœur</span><p>Gardénia</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
       </div>
 
       <!-- 13. LANCÔME TRÉSOR -->
-      <div class="card" onclick="goToProduct(this)" data-name="TRÉSOR" data-brand="Lancôme" data-price="82 000 FCFA" data-old="" data-img="tresor.jpg" data-desc="Un parfum poudré, fruité et romantique, autour de la rose et de la pêche." data-top="Pêche" data-heart="Rose" data-base="Musc, Iris">
+      <div class="card" onclick="goToProduct(this)" data-name="TRÉSOR" data-brand="Lancôme" data-price="82 000 FCFA" data-old="" data-size="100 ml" data-img="tresor.jpg" data-desc="Un parfum poudré, fruité et romantique." data-top="Pêche" data-heart="Rose" data-base="Musc, Iris">
         <div class="card-top"><img src="tresor.jpg" alt="Trésor"><span class="card-scent-family">Parfum Poudré, Fruité</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">TRÉSOR</div><div class="card-brand">LANCÔME</div></div><div class="card-prices"><span class="new-price">82 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Pêche</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">TRÉSOR</div><div class="card-brand">LANCÔME</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">82 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Pêche</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
       </div>
 
       <!-- 14. ARMANI SÌ -->
-      <div class="card" onclick="goToProduct(this)" data-name="SÌ" data-brand="Giorgio Armani" data-price="74 000 FCFA" data-old="" data-img="armani_si.jpg" data-desc="Un chypré moderne, entre cassis, rose et vanille patchoulée." data-top="Cassis" data-heart="Rose" data-base="Vanille, Patchouli">
+      <div class="card" onclick="goToProduct(this)" data-name="SÌ" data-brand="Giorgio Armani" data-price="74 000 FCFA" data-old="" data-size="100 ml" data-img="armani_si.jpg" data-desc="Un chypré moderne, entre cassis, rose et vanille patchoulée." data-top="Cassis" data-heart="Rose" data-base="Vanille, Patchouli">
         <div class="card-top"><img src="armani_si.jpg" alt="Sì"><span class="card-scent-family">Parfum Chypré, Fruité</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">SÌ</div><div class="card-brand">GIORGIO ARMANI</div></div><div class="card-prices"><span class="new-price">74 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Cassis</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">SÌ</div><div class="card-brand">GIORGIO ARMANI</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">74 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Cassis</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
       </div>
 
       <!-- 15. MUGLER ALIEN -->
-      <div class="card" onclick="goToProduct(this)" data-name="ALIEN" data-brand="Mugler" data-price="70 000 FCFA" data-old="" data-img="alien.jpg" data-desc="Une signature solaire et mystérieuse au jasmin et bois blanc." data-top="Jasmin" data-heart="Bois blanc" data-base="Ambre">
+      <div class="card" onclick="goToProduct(this)" data-name="ALIEN" data-brand="Mugler" data-price="70 000 FCFA" data-old="" data-size="90 ml" data-img="alien.jpg" data-desc="Une signature solaire et mystérieuse au jasmin et bois blanc." data-top="Jasmin" data-heart="Bois blanc" data-base="Ambre">
         <div class="card-top"><img src="alien.jpg" alt="Alien"><span class="card-scent-family">Parfum Floral, Ambré</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">ALIEN</div><div class="card-brand">MUGLER</div></div><div class="card-prices"><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Jasmin</p></div><div class="note-col"><span>Cœur</span><p>Bois blanc</p></div><div class="note-col"><span>Fond</span><p>Ambre</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">ALIEN</div><div class="card-brand">MUGLER</div><div class="card-size">90 ml</div></div><div class="card-prices"><span class="new-price">70 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Jasmin</p></div><div class="note-col"><span>Cœur</span><p>Bois blanc</p></div><div class="note-col"><span>Fond</span><p>Ambre</p></div></div></div>
       </div>
 
       <!-- 16. YSL LIBRE -->
-      <div class="card" onclick="goToProduct(this)" data-name="LIBRE" data-brand="Yves Saint Laurent" data-price="74 000 FCFA" data-old="" data-img="libre.jpg" data-desc="Lavande, fleur d'oranger et vanille : la liberté au féminin." data-top="Lavande" data-heart="Fleur d'oranger" data-base="Vanille, Musc">
+      <div class="card" onclick="goToProduct(this)" data-name="LIBRE" data-brand="Yves Saint Laurent" data-price="74 000 FCFA" data-old="" data-size="90 ml" data-img="libre.jpg" data-desc="Lavande, fleur d'oranger et vanille : la liberté au féminin." data-top="Lavande" data-heart="Fleur d'oranger" data-base="Vanille, Musc">
         <div class="card-top"><img src="libre.jpg" alt="Libre"><span class="card-scent-family">Parfum Floral, Aromatique</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">LIBRE</div><div class="card-brand">YVES SAINT LAURENT</div></div><div class="card-prices"><span class="new-price">74 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Lavande</p></div><div class="note-col"><span>Cœur</span><p>Fleur d'oranger</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">LIBRE</div><div class="card-brand">YVES SAINT LAURENT</div><div class="card-size">90 ml</div></div><div class="card-prices"><span class="new-price">74 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Lavande</p></div><div class="note-col"><span>Cœur</span><p>Fleur d'oranger</p></div><div class="note-col"><span>Fond</span><p>Vanille</p></div></div></div>
       </div>
 
       <!-- 17. MISS DIOR -->
-      <div class="card" onclick="goToProduct(this)" data-name="MISS DIOR" data-brand="Dior" data-price="82 000 FCFA" data-old="" data-img="missdior.jpg" data-desc="Un bouquet floral délicat et moderne, signature du chic parisien." data-top="Mandarine" data-heart="Rose" data-base="Musc blanc">
+      <div class="card" onclick="goToProduct(this)" data-name="MISS DIOR" data-brand="Dior" data-price="82 000 FCFA" data-old="" data-size="100 ml" data-img="missdior.jpg" data-desc="Un bouquet floral délicat et moderne." data-top="Mandarine" data-heart="Rose" data-base="Musc blanc">
         <div class="card-top"><img src="missdior.jpg" alt="Miss Dior"><span class="card-scent-family">Parfum Floral, Frais</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">MISS DIOR</div><div class="card-brand">DIOR</div></div><div class="card-prices"><span class="new-price">82 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Mandarine</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">MISS DIOR</div><div class="card-brand">DIOR</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">82 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Mandarine</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
       </div>
 
       <!-- 18. BURBERRY HER -->
-      <div class="card" onclick="goToProduct(this)" data-name="HER" data-brand="Burberry" data-price="68 000 FCFA" data-old="" data-img="burberryher.jpg" data-desc="Un fruité gourmand, pétillant et lumineux." data-top="Fraise" data-heart="Pivoine" data-base="Musc, Ambre">
+      <div class="card" onclick="goToProduct(this)" data-name="HER" data-brand="Burberry" data-price="68 000 FCFA" data-old="" data-size="100 ml" data-img="burberryher.jpg" data-desc="Un fruité gourmand, pétillant et lumineux." data-top="Fraise" data-heart="Pivoine" data-base="Musc, Ambre">
         <div class="card-top"><img src="burberryher.jpg" alt="Burberry Her"><span class="card-scent-family">Parfum Fruité, Gourmand</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">HER</div><div class="card-brand">BURBERRY</div></div><div class="card-prices"><span class="new-price">68 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Fraise</p></div><div class="note-col"><span>Cœur</span><p>Pivoine</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">HER</div><div class="card-brand">BURBERRY</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="new-price">68 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Fraise</p></div><div class="note-col"><span>Cœur</span><p>Pivoine</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
       </div>
 
-      <!-- 19. XERJOFF CASAMORATI 1888 -->
-      <div class="card" onclick="goToProduct(this)" data-name="CASAMORATI 1888" data-brand="Xerjoff" data-price="110 000 FCFA" data-old="150 000 FCFA" data-img="casamorati1888femme.jpg" data-desc="Épices précieuses, bouquet floral et fond boisé ambré, une signature mixte précieuse." data-top="Épices" data-heart="Floral" data-base="Boisé ambré">
+      <!-- 19. XERJOFF CASAMORATI 1888 FEMME -->
+      <div class="card" onclick="goToProduct(this)" data-name="CASAMORATI 1888" data-brand="Xerjoff" data-price="110 000 FCFA" data-old="150 000 FCFA" data-size="100 ml" data-img="casamorati1888femme.jpg" data-desc="Épices précieuses, bouquet floral et fond boisé ambré." data-top="Épices" data-heart="Floral" data-base="Boisé ambré">
         <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="casamorati1888femme.jpg" alt="Casamorati 1888"><span class="card-scent-family">Parfum Ambré, Épicé</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">CASAMORATI 1888</div><div class="card-brand">XERJOFF</div></div><div class="card-prices"><span class="old-price">150 000 FCFA</span><span class="new-price">110 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Épices</p></div><div class="note-col"><span>Cœur</span><p>Floral</p></div><div class="note-col"><span>Fond</span><p>Ambré</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">CASAMORATI 1888</div><div class="card-brand">XERJOFF</div><div class="card-size">100 ml</div></div><div class="card-prices"><span class="old-price">150 000 FCFA</span><span class="new-price">110 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Épices</p></div><div class="note-col"><span>Cœur</span><p>Floral</p></div><div class="note-col"><span>Fond</span><p>Ambré</p></div></div></div>
       </div>
 
       <!-- 20. CHLOÉ -->
-      <div class="card" onclick="goToProduct(this)" data-name="CHLOÉ" data-brand="Chloé" data-price="72 000 FCFA" data-old="" data-img="chloe.jpg" data-desc="Une rose poudrée, élégante et naturelle." data-top="Pivoine" data-heart="Rose" data-base="Cèdre">
+      <div class="card" onclick="goToProduct(this)" data-name="CHLOÉ" data-brand="Chloé" data-price="72 000 FCFA" data-old="" data-size="75 ml" data-img="chloe.jpg" data-desc="Une rose poudrée, élégante et naturelle." data-top="Pivoine" data-heart="Rose" data-base="Cèdre">
         <div class="card-top"><img src="chloe.jpg" alt="Chloé"><span class="card-scent-family">Parfum Floral, Poudré</span></div>
-        <div class="card-info"><div class="card-header-row"><div><div class="card-name">CHLOÉ</div><div class="card-brand">CHLOÉ</div></div><div class="card-prices"><span class="new-price">72 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Pivoine</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Cèdre</p></div></div></div>
+        <div class="card-info"><div class="card-header-row"><div><div class="card-name">CHLOÉ</div><div class="card-brand">CHLOÉ</div><div class="card-size">75 ml</div></div><div class="card-prices"><span class="new-price">72 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Pivoine</p></div><div class="note-col"><span>Cœur</span><p>Rose</p></div><div class="note-col"><span>Fond</span><p>Cèdre</p></div></div></div>
       </div>
 
     </div>
@@ -332,7 +315,8 @@
         desc: d.desc || '',
         tete: d.top || '',
         coeur: d.heart || '',
-        fond: d.base || ''
+        fond: d.base || '',
+        size: d.size || '100 ml'
       };
       localStorage.setItem('amour_product', JSON.stringify(data));
       window.location.href = 'produit.html';
@@ -345,7 +329,7 @@
     function filterCards(q) {
       let visible = 0;
       cards.forEach(c => {
-        const text = (c.dataset.name + ' ' + c.dataset.brand).toLowerCase();
+        const text = (c.dataset.name + ' ' + c.dataset.brand + ' ' + (c.dataset.size || '')).toLowerCase();
         if (text.includes(q.toLowerCase())) { c.style.display = ''; visible++; }
         else { c.style.display = 'none'; }
       });
