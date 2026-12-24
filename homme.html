@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -436,7 +437,7 @@
         <div class="card-info"><div class="card-header-row"><div><div class="card-name">PATCHOULI MANIA</div><div class="card-brand">ESSENTIAL PARFUMS</div></div><div class="card-prices"><span class="old-price">125 000 FCFA</span><span class="new-price">105 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Noisette</p></div><div class="note-col"><span>Cœur</span><p>Cacao</p></div><div class="note-col"><span>Fond</span><p>Patchouli</p></div></div></div>
       </div>
 
-      <!-- 45. MUSK MUBakhar -->
+      <!-- 45. MUSK MUBAKHAR -->
       <div class="card" onclick="goToProduct(this)" data-name="MUSK MUBAKHAR" data-brand="Arabian Oud" data-price="110 000 FCFA" data-old="135 000 FCFA" data-img="muskmubakhar.jpg" data-desc="Encens, bois fumés et musc velouté. Une signature orientale mixte qui ne passe pas inaperçue." data-top="Encens" data-heart="Bois fumés" data-base="Musc velouté">
         <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="muskmubakhar.jpg" alt="Musk Mubakhar"><span class="card-scent-family">Parfum Oriental, Musqué</span></div>
         <div class="card-info"><div class="card-header-row"><div><div class="card-name">MUSK MUBAKHAR</div><div class="card-brand">ARABIAN OUD</div></div><div class="card-prices"><span class="old-price">135 000 FCFA</span><span class="new-price">110 000 FCFA</span></div></div><div class="notes"><div class="note-col"><span>Tête</span><p>Encens</p></div><div class="note-col"><span>Cœur</span><p>Bois</p></div><div class="note-col"><span>Fond</span><p>Musc</p></div></div></div>
@@ -545,7 +546,7 @@
   <script>
     function goToProduct(card) {
       const d = card.dataset;
-      const params = new URLSearchParams({
+      const data = {
         nom: d.name || '',
         marque: d.brand || '',
         prix: d.price || '',
@@ -555,8 +556,9 @@
         tete: d.top || '',
         coeur: d.heart || '',
         fond: d.base || ''
-      });
-      window.location.href = 'produit.html?' + params.toString();
+      };
+      localStorage.setItem('amour_product', JSON.stringify(data));
+      window.location.href = 'produit.html';
     }
 
     const searchBox = document.getElementById('searchBox');
@@ -579,3 +581,4 @@
 
 </body>
 </html>
+```
