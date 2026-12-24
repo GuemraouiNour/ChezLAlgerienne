@@ -2,105 +2,37 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Parfums Homme | Amour</title>
+  <title>Parfums Homme | AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --rouge-principal: #b3001b;
-      --rouge-fonce: #7a0012;
-      --blanc: #ffffff;
-      --fond-clair: #fdf8f8;
-      --texte: #2b2b2b;
-      --ombre: rgba(179, 0, 27, 0.15);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--fond-clair); color: var(--texte); font-family: 'Montserrat', sans-serif; }
-    h1, h2, .logo { font-family: 'Cormorant Garamond', Georgia, serif; }
-
-    header {
-      background: var(--blanc);
-      padding: 20px 50px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 3px solid var(--rouge-principal);
-    }
-    .logo { font-size: 32px; font-weight: 700; color: var(--rouge-principal); letter-spacing: 2px; text-decoration: none; }
-    nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
-    nav a { text-decoration: none; color: var(--texte); font-weight: 600; font-size: 14px; letter-spacing: 1px; transition: color 0.25s ease; }
-    nav a:hover { color: var(--rouge-principal); }
-
-    h1 { text-align: center; color: var(--rouge-principal); font-size: 46px; margin: 50px 0 10px; letter-spacing: 1px; }
-    .subtitle { text-align: center; color: #777; margin-bottom: 40px; font-size: 15px; }
-
-    .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 20px 50px 80px; }
-    .card {
-      background: var(--blanc); border-radius: 14px; padding: 22px; width: 280px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.07); text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #f0e4e4;
-    }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 35px var(--ombre); }
-    .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
-    .card h2 { color: var(--rouge-principal); font-size: 22px; margin-bottom: 10px; }
-    .price { background: var(--rouge-principal); color: var(--blanc); font-weight: 600; padding: 6px 16px; border-radius: 50px; display: inline-block; margin-bottom: 14px; font-size: 14px; }
-    .card p { font-size: 13px; color: #555; text-align: left; margin-bottom: 6px; }
-
-    footer { text-align: center; padding: 25px; background: var(--rouge-principal); color: var(--blanc); font-size: 14px; letter-spacing: 1px; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <a href="index.html" class="logo">Amour</a>
-    <nav>
-      <ul>
-        <li><a href="index.html">ACCUEIL</a></li>
-        <li><a href="homme.html">HOMME</a></li>
-        <li><a href="femme.html">FEMME</a></li>
-        <li><a href="coffrets.html">COFFRETS</a></li>
-        <li><a href="promotions.html">PROMOTIONS</a></li>
-        <li><a href="marques.html">MARQUES</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <h1>Parfums Homme</h1>
-  <p class="subtitle">Des senteurs masculines intemporelles et affirmées</p>
-
-  <div class="grid">
-    <!-- ====== PARFUMS HOMME ====== -->
-    <div class="card">
-      <img src="image1.jpg" alt="Bleu de Chanel">
-      <h2>Bleu de Chanel Le Parfum (100ml)</h2>
-      <div class="price">$150</div>
-      <p><strong>Fragrance :</strong> Aromatique-boisé avec un sillage captivant.</p>
-      <p><strong>Caractère :</strong> Intemporel, masculin, affirmé, incarnant confiance et plénitude.</p>
-      <p><strong>Composition :</strong> Fraîcheur en ouverture, accord précieux, bois de santal de Nouvelle-Calédonie.</p>
-      <p><strong>Sillage :</strong> Dense, raffiné, puissant.</p>
-    </div>
-
-    <div class="card">
-      <img src="image1.jpg" alt="Hugo Boss Bottled Oud">
-      <h2>Hugo Boss Bottled Oud (100ml)</h2>
-      <div class="price">$130</div>
-      <p><strong>Fragrance :</strong> Boisé-épicé chaleureux.</p>
-      <p><strong>Caractère :</strong> Élégant, sophistiqué et envoûtant.</p>
-    </div>
-
-    <div class="card">
-      <img src="image1.jpg" alt="Yves Saint Laurent Y">
-      <h2>Yves Saint Laurent Y (100ml)</h2>
-      <div class="price">$140</div>
-      <p><strong>Fragrance :</strong> Frais et aromatique.</p>
-      <p><strong>Caractère :</strong> Moderne, audacieux et raffiné.</p>
-    </div>
-  </div>
-
-  <footer>© 2025 Amour | The Essence of Elegance</footer>
-</body>
-</html>
+    :root { --bordeaux:#5b0e1a; --bordeaux-clair:#7d1424; --blanc:#fff; --fond:#fcf9f9; --fond-hero:#f7f0f0; --texte:#2b2b2b; --gris:#6e6e6e; --bordure:#eadcdc; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--fond); color:var(--texte); font-family:'Montserrat',sans-serif; }
+    .top-bar { background:var(--bordeaux); color:var(--blanc); font-size:11px; padding:9px 70px; display:flex; justify-content:space-between; }
+    header { background:var(--blanc); padding:22px 70px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3ebeb; position:sticky; top:0; z-index:1000; }
+    .logo-box { text-decoration:none; text-align:center; display:flex; flex-direction:column; align-items:center; line-height:1; }
+    .logo-title { font-family:'Cormorant Garamond',serif; font-size:32px; letter-spacing:4px; color:var(--bordeaux); }
+    .logo-sub { font-size:8px; letter-spacing:3px; color:var(--bordeaux); margin-top:4px; }
+    nav ul { list-style:none; display:flex; gap:28px; }
+    nav a { text-decoration:none; color:var(--texte); font-size:13px; padding:6px 0; position:relative; }
+    nav a:hover { color:var(--bordeaux); }
+    nav a.active { color:var(--bordeaux); font-weight:500; }
+    nav a.active::after { content:''; position:absolute; left:0; bottom:-4px; width:100%; height:1.5px; background:var(--bordeaux); }
+    .header-right { display:flex; align-items:center; gap:20px; }
+    .insta-link { color:var(--bordeaux); }
+    .insta-link svg { width:20px; height:20px; }
+    .btn-header { background:var(--bordeaux); color:var(--blanc); text-decoration:none; font-size:12px; padding:12px 20px; border-radius:3px; }
+    .page-hero { background:var(--fond-hero); text-align:center; padding:65px 20px 70px; border-bottom:1px solid #f0e6e6; }
+    .hero-tag { font-size:11px; font-weight:600; letter-spacing:1.5px; color:var(--bordeaux); text-transform:uppercase; margin-bottom:14px; }
+    .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:60px; font-weight:400; margin-bottom:14px; }
+    .page-hero p { font-size:14px; color:#555; line-height:1.8; }
+    .content { max-width:1220px; margin:0 auto; padding:40px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:24px; }
+    .card { background:var(--blanc); border:1px solid #f0e4e4; border-radius:4px; overflow:hidden; transition:transform 0.25s, box-shadow 0.25s; display:flex; flex-direction:column; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(91,14,26,0.12); }
+    .card-img-wrap { background:#f7efef; height:200px; overflow:hidden; }
+    .card-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .card-body { padding:16px; display:flex; flex-direction:column; flex-grow:1; }
+    .card-brand { font-size:10px; letter-spacing:1.2px; color:var(--gris); text-transform:uppercase; margin-bottom:5px; }
+    .card-title { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--bordeaux); margin-bottom:6
