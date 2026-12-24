@@ -12,7 +12,6 @@
       --blanc: #ffffff;
       --fond: #fcf9f9;
       --texte: #2b2b2b;
-      --gris: #6e6e6e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--fond); color: var(--texte); font-family: 'Montserrat', sans-serif; }
@@ -129,75 +128,104 @@
     .olfactive-grid a { text-decoration: none; color: #444; font-size: 13px; }
     .olfactive-grid a:hover { color: var(--bordeaux); }
 
-    /* ====== NEW SPLIT HERO (TEXT + PORTRAIT PHOTO) ====== */
-    .hero {
-      max-width: 1250px;
-      margin: 0 auto;
-      padding: 70px 70px 90px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .hero-left { padding-right: 20px; }
-    .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 20px; }
-    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 92px; font-weight: 400; color: var(--bordeaux); letter-spacing: 6px; line-height: 1; margin-bottom: 22px; }
-    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: var(--bordeaux); line-height: 1.15; margin-bottom: 26px; }
-    .hero-title em { font-style: italic; }
-    .hero-text { font-size: 14px; font-weight: 300; color: #555; line-height: 2; margin-bottom: 34px; }
-    .btn-decouvrir {
-      display: inline-flex; align-items: center; gap: 14px;
-      background: var(--bordeaux); color: var(--blanc); text-decoration: none;
-      font-size: 13px; font-weight: 500; padding: 16px 28px; border-radius: 3px;
-      transition: background 0.2s;
-    }
-    .btn-decouvrir:hover { background: var(--bordeaux-clair); }
-
-    /* PHOTO FRAME */
-    .hero-right {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .photo-frame {
+    /* ====== FULL-WIDTH TOP HERO (LEFT TO RIGHT) ====== */
+    .hero-full {
       position: relative;
       width: 100%;
-      max-width: 430px;
-      background: #fff;
-      padding: 14px;
-      border: 1px solid #eadcdc;
-      box-shadow: 0 20px 45px rgba(91, 14, 26, 0.14);
-      border-radius: 4px;
+      min-height: 78vh;
+      background-image: url('couple.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 60px 70px;
     }
-    .photo-frame img {
-      width: 100%;
-      height: 500px;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      border-radius: 2px;
-      filter: grayscale(100%) contrast(1.05);
+
+    /* Dark burgundy overlay so text is super clear */
+    .hero-full::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(45, 5, 12, 0.85) 0%,
+        rgba(91, 14, 26, 0.65) 45%,
+        rgba(0, 0, 0, 0.25) 100%
+      );
     }
-    /* Subtle caption line under frame */
-    .photo-caption {
-      text-align: center;
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      color: var(--blanc);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #f3d6d9;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-brand {
       font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 16px;
+      font-size: 92px;
+      font-weight: 400;
+      color: var(--blanc);
+      letter-spacing: 8px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--blanc);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; }
+    .hero-text {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.9;
+      margin-bottom: 34px;
+    }
+    .btn-decouvrir {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--blanc);
       color: var(--bordeaux);
-      margin-top: 10px;
-      letter-spacing: 0.5px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 16px 30px;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .btn-decouvrir:hover {
+      background: #f3e6e8;
+      transform: translateY(-2px);
     }
 
-    footer { text-align: center; padding: 24px; background: var(--bordeaux); color: var(--blanc); font-size: 12px; letter-spacing: 1px; }
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: var(--bordeaux);
+      color: var(--blanc);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
 
-    @media (max-width: 950px) {
-      .hero { grid-template-columns: 1fr; padding: 40px 25px; text-align: center; }
-      .hero-left { padding-right: 0; }
-      .hero-brand { font-size: 68px; }
-      .hero-title { font-size: 34px; }
-      .photo-frame img { height: 420px; }
+    @media (max-width: 768px) {
+      .hero-full { padding: 40px 25px; min-height: 70vh; }
+      .hero-brand { font-size: 60px; }
+      .hero-title { font-size: 32px; }
     }
   </style>
 </head>
@@ -262,8 +290,9 @@
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-left">
+  <!-- FULL WIDTH BANNER -->
+  <section class="hero-full">
+    <div class="hero-content">
       <p class="hero-tag">UNE SIGNATURE. UNE ÉMOTION.</p>
       <h1 class="hero-brand">AMOUR</h1>
       <h2 class="hero-title">Le parfum de<br><em>votre histoire.</em></h2>
@@ -274,15 +303,9 @@
       </p>
       <a href="parfums.html" class="btn-decouvrir">Découvrir nos parfums →</a>
     </div>
-
-    <div class="hero-right">
-      <div class="photo-frame">
-        <img src="couple.jpg" alt="Amour - Un couple tendrement enlacé">
-        <div class="photo-caption">« Une émotion qui nous ressemble. »</div>
-      </div>
-    </div>
   </section>
 
   <footer>© 2025 AMOUR | PARFUMERIE</footer>
+
 </body>
 </html>
