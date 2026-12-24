@@ -90,10 +90,23 @@
     .cat-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; margin-bottom: 6px; }
     .cat-card p { font-size: 11px; opacity: 0.8; }
 
-    .brands-section { background: var(--blanc); border-top: 1px solid #f3ebeb; border-bottom: 1px solid #f3ebeb; padding: 55px 70px; text-align: center; }
-    .brands-row { max-width: 1200px; margin: 30px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 42px; align-items: center; }
+    .brands-section { background: var(--blanc); border-top: 1px solid #f3ebeb; border-bottom: 1px solid #f3ebeb; padding: 55px 70px 40px; text-align: center; }
+    .brands-row { max-width: 1200px; margin: 30px auto 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 42px; align-items: center; }
     .brand-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; letter-spacing: 2.5px; color: #555; text-transform: uppercase; transition: color 0.2s, transform 0.2s; text-decoration: none; }
     .brand-logo-text:hover { color: var(--bordeaux); transform: scale(1.05); }
+    .brands-more-wrap { margin-top: 18px; }
+    .brands-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bordeaux);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--bordeaux);
+      padding-bottom: 4px;
+    }
+    .brands-more-link:hover { color: var(--bordeaux-clair); }
 
     /* PRODUCT GRID */
     .signature-section { max-width: 1300px; margin: 0 auto; padding: 65px 40px; }
@@ -171,7 +184,7 @@
     <div class="header-main">
       <div class="header-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" placeholder="Rechercher un parfum, une marque...">
+        <input type="text" id="searchInput" placeholder="Rechercher un parfum, une marque...">
       </div>
       <a href="index.html" class="logo-box"><span class="logo-title">AMOUR</span><span class="logo-sub">PARFUMERIE</span></a>
       <div class="header-right">
@@ -213,18 +226,18 @@
           <div class="megamenu"><div class="megamenu-inner">
             <div class="mega-left"><h4>Nos maisons</h4><a href="marques.html" class="mega-all">Toutes les marques</a></div>
             <div class="mega-right"><h4>Maisons de Parfums</h4><div class="olfactive-grid">
-              <a href="marques.html">Paco Rabanne</a>
-              <a href="marques.html">Xerjoff</a>
-              <a href="marques.html">Amouage</a>
-              <a href="marques.html">Nishane</a>
-              <a href="marques.html">Hugo Boss</a>
-              <a href="marques.html">Guerlain</a>
-              <a href="marques.html">Chanel</a>
-              <a href="marques.html">Dior</a>
-              <a href="marques.html">Yves Saint Laurent</a>
-              <a href="marques.html">Clive Christian</a>
-              <a href="marques.html">Parfums de Marly</a>
-              <a href="marques.html">Assaf</a>
+              <a href="parfums.html?marque=Paco%20Rabanne">Paco Rabanne</a>
+              <a href="parfums.html?marque=Xerjoff">Xerjoff</a>
+              <a href="parfums.html?marque=Amouage">Amouage</a>
+              <a href="parfums.html?marque=Nishane">Nishane</a>
+              <a href="parfums.html?marque=Hugo%20Boss">Hugo Boss</a>
+              <a href="parfums.html?marque=Guerlain">Guerlain</a>
+              <a href="parfums.html?marque=Chanel">Chanel</a>
+              <a href="parfums.html?marque=Dior">Dior</a>
+              <a href="parfums.html?marque=Yves%20Saint%20Laurent">Yves Saint Laurent</a>
+              <a href="parfums.html?marque=Clive%20Christian">Clive Christian</a>
+              <a href="parfums.html?marque=Parfums%20de%20Marly">Parfums de Marly</a>
+              <a href="parfums.html?marque=Assaf">Assaf</a>
             </div></div>
           </div></div>
         </li>
@@ -286,23 +299,26 @@
     </div>
   </section>
 
-  <!-- MARQUES -->
+  <!-- MARQUES : CLIC = FILTRER LES PARFUMS DE LA MARQUE -->
   <section class="brands-section">
     <p class="section-tag">LES PLUS GRANDES MAISONS</p>
     <h2 class="section-title">Nos marques</h2>
     <div class="brands-row">
-      <a href="marques.html" class="brand-logo-text">Paco Rabanne</a>
-      <a href="marques.html" class="brand-logo-text">Xerjoff</a>
-      <a href="marques.html" class="brand-logo-text">Amouage</a>
-      <a href="marques.html" class="brand-logo-text">Nishane</a>
-      <a href="marques.html" class="brand-logo-text">Chanel</a>
-      <a href="marques.html" class="brand-logo-text">Dior</a>
-      <a href="marques.html" class="brand-logo-text">Yves Saint Laurent</a>
-      <a href="marques.html" class="brand-logo-text">Hugo Boss</a>
-      <a href="marques.html" class="brand-logo-text">Guerlain</a>
-      <a href="marques.html" class="brand-logo-text">Clive Christian</a>
-      <a href="marques.html" class="brand-logo-text">Parfums de Marly</a>
-      <a href="marques.html" class="brand-logo-text">Assaf</a>
+      <a href="parfums.html?marque=Paco%20Rabanne" class="brand-logo-text">Paco Rabanne</a>
+      <a href="parfums.html?marque=Xerjoff" class="brand-logo-text">Xerjoff</a>
+      <a href="parfums.html?marque=Amouage" class="brand-logo-text">Amouage</a>
+      <a href="parfums.html?marque=Nishane" class="brand-logo-text">Nishane</a>
+      <a href="parfums.html?marque=Chanel" class="brand-logo-text">Chanel</a>
+      <a href="parfums.html?marque=Dior" class="brand-logo-text">Dior</a>
+      <a href="parfums.html?marque=Yves%20Saint%20Laurent" class="brand-logo-text">Yves Saint Laurent</a>
+      <a href="parfums.html?marque=Hugo%20Boss" class="brand-logo-text">Hugo Boss</a>
+      <a href="parfums.html?marque=Guerlain" class="brand-logo-text">Guerlain</a>
+      <a href="parfums.html?marque=Clive%20Christian" class="brand-logo-text">Clive Christian</a>
+      <a href="parfums.html?marque=Parfums%20de%20Marly" class="brand-logo-text">Parfums de Marly</a>
+      <a href="parfums.html?marque=Assaf" class="brand-logo-text">Assaf</a>
+    </div>
+    <div class="brands-more-wrap">
+      <a href="marques.html" class="brands-more-link">Toutes nos marques ↗</a>
     </div>
   </section>
 
@@ -507,6 +523,18 @@
       const data = { nom, marque, prix, ancien, img, desc, tete, coeur, fond };
       localStorage.setItem('amour_product', JSON.stringify(data));
       window.location.href = 'produit.html';
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          const q = searchInput.value.trim();
+          if (q) {
+            window.location.href = 'parfums.html?q=' + encodeURIComponent(q);
+          }
+        }
+      });
     }
   </script>
 
