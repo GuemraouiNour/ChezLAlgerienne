@@ -275,8 +275,20 @@
       color: #555;
       margin-bottom: 28px;
     }
+
+    /* PRODUCT GRID */
     .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .sig-card { background: var(--blanc); border: 1px solid #f0e8e8; overflow: hidden; }
+    .sig-card {
+      background: var(--blanc);
+      border: 1px solid #f0e8e8;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .sig-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(91, 14, 26, 0.12);
+    }
     .sig-card-top {
       background: #f6f2f2;
       height: 240px;
@@ -284,54 +296,140 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    .sig-card-top img { width: 100%; height: 100%; object-fit: cover; }
-    .sig-badge {
-      position: absolute;
-      top: 12px; left: 12px;
-      background: #fff; color: var(--bordeaux);
-      font-size: 9px; font-weight: 700;
-      padding: 4px 8px; letter-spacing: 0.6px;
-      text-transform: uppercase;
+    .sig-card-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 16px;
     }
     .sig-card-body { padding: 16px; }
-    .sig-card-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--bordeaux); margin-bottom: 4px; }
-    .sig-card-body p { font-size: 11px; color: #777; }
-
-    /* ====== FOOTER ====== */
-    .footer-top-note {
-      text-align: center;
+    .sig-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--bordeaux);
+      margin-bottom: 4px;
+    }
+    .sig-card-body .brand-line {
       font-size: 10px;
-      color: #888;
-      padding: 18px 20px;
-      background: var(--blanc);
-      border-bottom: 1px solid #f3ebeb;
+      letter-spacing: 1px;
+      color: var(--gris);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sig-card-body .price-line {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bordeaux);
+      margin-bottom: 12px;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: #999;
+      font-weight: 400;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .sig-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      border-top: 1px solid #f2eaea;
+      padding-top: 10px;
+      text-align: center;
+    }
+    .sig-note-col span {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .sig-note-col p {
+      font-size: 10px;
+      color: #777;
+      line-height: 1.3;
     }
 
-    .footer-banner {
-      background: var(--bordeaux);
-      color: var(--blanc);
-      padding: 42px 70px;
-      display: flex;
-      justify-content: space-between;
+    /* ====== PRODUCT MODAL (DESCRIPTION) ====== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
     }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--blanc);
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 4px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 0;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--bordeaux);
+      cursor: pointer;
+      z-index: 5;
+      line-height: 1;
+    }
+    .modal-img {
+      background: #f6f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .modal-img img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+    }
+    .modal-info { padding: 36px 32px 32px; }
+    .modal-info .modal-brand { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gris); margin-bottom: 6px; }
+    .modal-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; color: var(--bordeaux); margin-bottom: 6px; line-height: 1.1; }
+    .modal-info .modal-price { font-size: 18px; font-weight: 700; color: var(--bordeaux); margin-bottom: 18px; }
+    .modal-info .modal-desc { font-size: 12px; color: #555; line-height: 1.8; margin-bottom: 20px; }
+    .modal-pyramid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid #f0e4e4;
+      padding-top: 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .modal-pyramid .mp-col span { display: block; font-size: 10px; font-weight: 700; color: #444; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+    .modal-pyramid .mp-col p { font-size: 11px; color: #666; line-height: 1.4; }
+    .modal-meta { font-size: 11px; color: #777; line-height: 1.9; border-top: 1px solid #f0e4e4; padding-top: 14px; }
+    .modal-meta strong { color: var(--texte); }
+
+    /* FOOTER */
+    .footer-top-note { text-align: center; font-size: 10px; color: #888; padding: 18px 20px; background: var(--blanc); border-bottom: 1px solid #f3ebeb; }
+    .footer-banner { background: var(--bordeaux); color: var(--blanc); padding: 42px 70px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
     .footer-banner-left h3 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; margin-bottom: 6px; }
     .footer-banner-left p { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 300; }
     .footer-banner-right { display: flex; align-items: center; gap: 10px; color: var(--blanc); text-decoration: none; font-size: 13px; font-weight: 500; }
     .footer-banner-right svg { width: 18px; height: 18px; }
-
-    .footer-main {
-      background: var(--fond-footer);
-      padding: 55px 70px 45px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 40px;
-      max-width: 1300px;
-      margin: 0 auto;
-    }
+    .footer-main { background: var(--fond-footer); padding: 55px 70px 45px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; max-width: 1300px; margin: 0 auto; }
     .footer-col-brand .logo-title { font-size: 32px; letter-spacing: 4px; display: inline-block; }
     .footer-col-brand .logo-sub { font-size: 7px; letter-spacing: 2.5px; margin-top: 2px; margin-bottom: 18px; }
     .footer-col-brand p { font-size: 12px; color: var(--gris); line-height: 1.8; }
@@ -340,7 +438,6 @@
     .footer-col li { margin-bottom: 10px; }
     .footer-col a { text-decoration: none; color: #555; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
     .footer-col a:hover { color: var(--bordeaux); }
-    .footer-col p { font-size: 12px; color: #555; line-height: 1.8; }
 
     .floating-btn {
       position: fixed; bottom: 24px; right: 24px;
@@ -358,6 +455,7 @@
       .feature-item:last-child { border-bottom: none; }
       .sig-grid { grid-template-columns: 1fr; }
       .footer-main { grid-template-columns: 1fr 1fr; padding: 40px 30px; }
+      .modal-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -441,7 +539,7 @@
   <!-- SMALL TAG LINE -->
   <div class="elegance-line">L'ÉLÉGANCE SE RESSENT. L'AMOUR SE PORTE.</div>
 
-  <!-- 3 FEATURE BAR (NO ALGÉRIE / NIGER) -->
+  <!-- 3 FEATURE BAR -->
   <div class="features-bar">
     <div class="feature-item">
       <div class="feature-icon">
@@ -490,40 +588,112 @@
     </div>
 
     <div class="sig-grid">
-      <div class="sig-card">
+
+      <!-- 1. PURE XS PACO RABANNE -->
+      <div class="sig-card" onclick="openModal()">
         <div class="sig-card-top">
-          <span class="sig-badge">Visuel de démonstration</span>
-          <img src="image1.jpg" alt="Bleu de Chanel">
+          <img src="purexshommepacorabanne.jpeg" alt="Pure XS Paco Rabanne">
         </div>
         <div class="sig-card-body">
-          <h3>Bleu de Chanel</h3>
-          <p>Chanel · 85 000 F CFA</p>
+          <h3>Pure XS</h3>
+          <div class="brand-line">Paco Rabanne</div>
+          <div class="price-line">
+            <span class="old-price">85 000 FCFA</span>65 000 FCFA
+          </div>
+          <div class="sig-notes">
+            <div class="sig-note-col"><span>Tête</span><p>Gingembre</p></div>
+            <div class="sig-note-col"><span>Cœur</span><p>Vanille</p></div>
+            <div class="sig-note-col"><span>Fond</span><p>Myrrhe</p></div>
+          </div>
         </div>
       </div>
 
+      <!-- 2. REEF 33 -->
       <div class="sig-card">
         <div class="sig-card-top">
-          <span class="sig-badge">Visuel de démonstration</span>
-          <img src="image1.jpg" alt="Enclave Amouage">
+          <img src="reef33.jpeg" alt="Reef 33">
         </div>
         <div class="sig-card-body">
-          <h3>Enclave</h3>
-          <p>Amouage · 225 000 F CFA</p>
+          <h3>Reef 33</h3>
+          <div class="brand-line">Reef Perfumes</div>
+          <div class="price-line">55 000 FCFA</div>
+          <div class="sig-notes">
+            <div class="sig-note-col"><span>Tête</span><p>Safran</p></div>
+            <div class="sig-note-col"><span>Cœur</span><p>Romarin</p></div>
+            <div class="sig-note-col"><span>Fond</span><p>Oud</p></div>
+          </div>
         </div>
       </div>
 
+      <!-- 3. XERJOFF ERBA PURA -->
       <div class="sig-card">
         <div class="sig-card-top">
-          <span class="sig-badge">Visuel de démonstration</span>
-          <img src="image1.jpg" alt="Baccarat Rouge 540">
+          <img src="xerjoferbapura.jpeg" alt="Xerjoff Erba Pura">
         </div>
         <div class="sig-card-body">
-          <h3>Baccarat Rouge 540</h3>
-          <p>MFK · 230 000 F CFA</p>
+          <h3>Erba Pura</h3>
+          <div class="brand-line">Xerjoff</div>
+          <div class="price-line">
+            <span class="old-price">185 000 FCFA</span>165 000 FCFA
+          </div>
+          <div class="sig-notes">
+            <div class="sig-note-col"><span>Tête</span><p>Agrumes</p></div>
+            <div class="sig-note-col"><span>Cœur</span><p>Fruits méditerranéens</p></div>
+            <div class="sig-note-col"><span>Fond</span><p>Vanille & Musc</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== MODAL DESCRIPTION PURE XS ====== -->
+  <div class="modal-overlay" id="pureXsModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-img">
+        <img src="purexshommepacorabanne.jpeg" alt="Pure XS Paco Rabanne">
+      </div>
+      <div class="modal-info">
+        <div class="modal-brand">Paco Rabanne</div>
+        <h2>Pure XS</h2>
+        <div class="modal-price">
+          <span class="old-price">85 000 FCFA</span> 65 000 FCFA
+        </div>
+
+        <p class="modal-desc">
+          <strong>L'excès à l'état pur.</strong> Pure XS est un parfum masculin
+          aromatique épicé qui incarne la dualité entre fraîcheur explosive et
+          sensualité brûlante. Une ouverture pétillante de gingembre et de thym
+          laisse place à un cœur envoûtant de vanille chaude et de cannelle,
+          avant de se poser sur un fond profond de myrrhe et de bois de cèdre.
+          Un sillage magnétique et addictif, pensé pour ceux qui osent.
+        </p>
+
+        <div class="modal-pyramid">
+          <div class="mp-col">
+            <span>Notes de tête</span>
+            <p>Gingembre, Thym, Pamplemousse, Bergamote</p>
+          </div>
+          <div class="mp-col">
+            <span>Notes de cœur</span>
+            <p>Vanille, Cannelle, Cuir, Pomme, Liqueur</p>
+          </div>
+          <div class="mp-col">
+            <span>Notes de fond</span>
+            <p>Myrrhe, Sucre, Cèdre, Patchouli, Cashmeran</p>
+          </div>
+        </div>
+
+        <div class="modal-meta">
+          <strong>Famille olfactive :</strong> Épicé aromatique<br>
+          <strong>Année de création :</strong> 2017<br>
+          <strong>Parfumeurs :</strong> Anne Flipo, Caroline Dumur, Bruno Jovanovic<br>
+          <strong>Tenue :</strong> Environ 7 heures · <strong>Sillage :</strong> Puissant
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- FOOTER -->
   <div class="footer-top-note">* Délai indicatif, sans garantie de date de livraison.</div>
@@ -533,51 +703,4 @@
       <h3>Un peu d'AMOUR, au quotidien.</h3>
       <p>Les parfums, les inspirations et les nouvelles de la maison.</p>
     </div>
-    <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="footer-banner-right">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-      @amour_niger ↗
-    </a>
-  </div>
-
-  <footer class="footer-main">
-    <div class="footer-col-brand">
-      <span class="logo-title">AMOUR</span><br>
-      <span class="logo-sub">LE PARFUM DE VOTRE HISTOIRE</span>
-      <p>Des émotions à porter.<br>Des histoires à partager.</p>
-    </div>
-    <div class="footer-col">
-      <h4>La maison</h4>
-      <ul>
-        <li><a href="index.html">À propos d'AMOUR</a></li>
-        <li><a href="parfums.html">Nos parfums</a></li>
-        <li><a href="marques.html">Nos services</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>À votre écoute</h4>
-      <ul>
-        <li><a href="https://www.instagram.com/amour_niger" target="_blank">Contact</a></li>
-        <li><a href="https://www.instagram.com/amour_niger" target="_blank">Questions fréquentes</a></li>
-        <li><a href="tel:+22789004343">+227 89 00 43 43 ↗</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Restons proches</h4>
-      <ul>
-        <li>
-          <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            @amour_niger
-          </a>
-        </li>
-      </ul>
-    </div>
-  </footer>
-
-  <a href="https://www.instagram.com/amour_niger" target="_blank" class="floating-btn">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Un conseil ?
-  </a>
-
-</body>
-</html>
+   
