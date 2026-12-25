@@ -60,4 +60,149 @@ window.ALL_PRODUCTS = [
   // ===== FEMME =====
   { nom:"Rose d'Isparta", marque:"Boucheron", prix:"75 000 FCFA", numprice:75000, ancien:"95 000 FCFA", img:"boucheronrose.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Rose","Spicy","Vanilla"], rating:"4.5", votes:"140", desc:"Une rose précieuse, épicée et mystérieuse.", tete:"Rose", coeur:"Safran, Encens", fond:"Vanille, Bois", isNew:false, isCoffret:false },
   { nom:"Bright Crystal Absolu", marque:"Versace", prix:"70 000 FCFA", numprice:70000, ancien:"85 000 FCFA", img:"brightcrystal.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Fruity","Floral","Musky"], rating:"4.4", votes:"320", desc:"Un éclat fruité et un bouquet floral.", tete:"Framboise", coeur:"Pivoine", fond:"Musc", isNew:false, isCoffret:false },
-  { nom:"Lady Million Empire", marque:"Paco Rabanne", prix:"67 000 FCFA", numprice:67000, ancien:"", img:"ladymillionempire.jpg", size:"80 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","F
+  { nom:"Lady Million Empire", marque:"Paco Rabanne", prix:"67 000 FCFA", numprice:67000, ancien:"", img:"ladymillionempire.jpg", size:"80 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Fruity","Gourmand"], rating:"4.3", votes:"210", desc:"Une féminité audacieuse.", tete:"Fleur", coeur:"Fruits", fond:"Cognac", isNew:false, isCoffret:false },
+  { nom:"Splendida", marque:"Bvlgari", prix:"70 000 FCFA", numprice:70000, ancien:"85 000 FCFA", img:"bvlgari.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Patchouli","Musky"], rating:"4.2", votes:"160", desc:"Une élégance poudrée.", tete:"Pêche blanche", coeur:"Iris", fond:"Patchouli, Musc blanc", isNew:false, isCoffret:false },
+  { nom:"Black Opium", marque:"Yves Saint Laurent", prix:"75 000 FCFA", numprice:75000, ancien:"85 000 FCFA", img:"blackopium.jpg", size:"90 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Gourmand","Vanilla","Coffee"], rating:"4.6", votes:"1 500", desc:"Un café addictif et une vanille envoûtante.", tete:"Café", coeur:"Fleur d'oranger", fond:"Vanille", isNew:false, isCoffret:false },
+  { nom:"Chanel N°5", marque:"Chanel", prix:"90 000 FCFA", numprice:90000, ancien:"", img:"chanel5.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Aldehydé","Musky"], rating:"4.5", votes:"2 100", desc:"Le classique absolu.", tete:"Aldéhydes", coeur:"Rose, Jasmin", fond:"Santal, Musc", isNew:false, isCoffret:false },
+  { nom:"J'adore", marque:"Dior", prix:"88 000 FCFA", numprice:88000, ancien:"", img:"jadore.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Fruity","Musky"], rating:"4.6", votes:"1 800", desc:"Un bouquet floral somptueux.", tete:"Magnolia", coeur:"Rose, Jasmin", fond:"Musc", isNew:false, isCoffret:false },
+  { nom:"Coco Mademoiselle", marque:"Chanel", prix:"92 000 FCFA", numprice:92000, ancien:"", img:"cocomademoiselle.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Oriental","Fresh","Patchouli"], rating:"4.7", votes:"2 400", desc:"L'élégance parisienne.", tete:"Orange", coeur:"Rose, Litchi", fond:"Patchouli, Vanille", isNew:false, isCoffret:false },
+  { nom:"Gucci Bloom", marque:"Gucci", prix:"76 000 FCFA", numprice:76000, ancien:"", img:"guccibloom.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","White floral"], rating:"4.4", votes:"780", desc:"Un jardin de fleurs blanches.", tete:"Tubéreuse", coeur:"Jasmin", fond:"Rangoon Creeper", isNew:false, isCoffret:false },
+  { nom:"La Vie Est Belle", marque:"Lancôme", prix:"70 000 FCFA", numprice:70000, ancien:"", img:"lavieestbelle.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Gourmand","Floral","Vanilla"], rating:"4.5", votes:"1 900", desc:"Le bonheur incarné.", tete:"Cassis", coeur:"Iris", fond:"Praline, Vanille", isNew:false, isCoffret:false },
+  { nom:"Good Girl", marque:"Carolina Herrera", prix:"78 000 FCFA", numprice:78000, ancien:"", img:"goodgirl.jpg", size:"80 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Gourmand","Floral","Cocoa"], rating:"4.5", votes:"1 200", desc:"Un contraste amande et cacao.", tete:"Amande", coeur:"Tubéreuse", fond:"Cacao", isNew:false, isCoffret:false },
+  { nom:"Scandal Femme", marque:"Jean Paul Gaultier", prix:"72 000 FCFA", numprice:72000, ancien:"", img:"scandalfemme.jpg", size:"80 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Gourmand","Honey","Patchouli"], rating:"4.3", votes:"450", desc:"Miel, patchouli et gardénia.", tete:"Miel", coeur:"Gardénia", fond:"Patchouli", isNew:false, isCoffret:false },
+  { nom:"Trésor", marque:"Lancôme", prix:"82 000 FCFA", numprice:82000, ancien:"", img:"tresor.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Powdery","Fruity","Floral"], rating:"4.3", votes:"520", desc:"Un parfum poudré et romantique.", tete:"Pêche", coeur:"Rose", fond:"Musc, Iris", isNew:false, isCoffret:false },
+  { nom:"Sì", marque:"Giorgio Armani", prix:"74 000 FCFA", numprice:74000, ancien:"", img:"armani_si.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Chypré","Fruity","Vanilla"], rating:"4.4", votes:"680", desc:"Un chypré moderne.", tete:"Cassis", coeur:"Rose", fond:"Vanille, Patchouli", isNew:false, isCoffret:false },
+  { nom:"Alien", marque:"Mugler", prix:"70 000 FCFA", numprice:70000, ancien:"", img:"alien.jpg", size:"90 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Amber","Woody"], rating:"4.4", votes:"590", desc:"Une signature solaire et mystérieuse.", tete:"Jasmin", coeur:"Bois blanc", fond:"Ambre", isNew:false, isCoffret:false },
+  { nom:"Libre", marque:"Yves Saint Laurent", prix:"74 000 FCFA", numprice:74000, ancien:"", img:"libre.jpg", size:"90 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Aromatic","Vanilla"], rating:"4.5", votes:"720", desc:"La liberté au féminin.", tete:"Lavande", coeur:"Fleur d'oranger", fond:"Vanille, Musc", isNew:false, isCoffret:false },
+  { nom:"Miss Dior", marque:"Dior", prix:"82 000 FCFA", numprice:82000, ancien:"", img:"missdior.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Fresh","Musky"], rating:"4.5", votes:"980", desc:"Un bouquet floral délicat.", tete:"Mandarine", coeur:"Rose", fond:"Musc blanc", isNew:false, isCoffret:false },
+  { nom:"Burberry Her", marque:"Burberry", prix:"68 000 FCFA", numprice:68000, ancien:"", img:"burberryher.jpg", size:"100 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Fruity","Gourmand","Musky"], rating:"4.3", votes:"410", desc:"Un fruité gourmand et pétillant.", tete:"Fraise", coeur:"Pivoine", fond:"Musc, Ambre", isNew:false, isCoffret:false },
+  { nom:"Chloé", marque:"Chloé", prix:"72 000 FCFA", numprice:72000, ancien:"", img:"chloe.jpg", size:"75 ml", gender:"Femmes", type:"Eau De Parfum", notes:["Floral","Powdery","Cedar"], rating:"4.3", votes:"380", desc:"Une rose poudrée et élégante.", tete:"Pivoine", coeur:"Rose", fond:"Cèdre", isNew:false, isCoffret:false },
+
+  // ===== COFFRETS =====
+  { nom:"Match Pink Collective", marque:"Maison Match", prix:"75 000 FCFA", numprice:75000, ancien:"95 000 FCFA", img:"matchpink.jpg", size:"5 pièces", gender:"Femmes", type:"Gift Sets", notes:["Gourmand","Floral"], rating:"4.3", votes:"95", desc:"Un coffret de douceur et de féminité.", tete:"Coco", coeur:"Fleurs", fond:"Musc", isNew:false, isCoffret:true },
+  { nom:"Coffret The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzarocoffret.jpg", size:"3 pièces", gender:"Hommes", type:"Gift Sets", notes:["Spicy","Vanilla","Woody"], rating:"4.5", votes:"180", desc:"Coffret 3 pièces Azzaro.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré", isNew:false, isCoffret:true },
+  { nom:"Ibraq Earth 300 ml", marque:"Ibraq Collection", prix:"95 000 FCFA", numprice:95000, ancien:"145 000 FCFA", img:"ibraqearth.jpg", size:"300 ml", gender:"Unisexe", type:"Gift Sets", notes:["Woody","Spicy","Amber"], rating:"4.5", votes:"140", desc:"Trois parfums inspirés d'Arabie saoudite.", tete:"Oud", coeur:"Épices", fond:"Ambre", isNew:false, isCoffret:true },
+  { nom:"Coffret Boss Bottled", marque:"Hugo Boss", prix:"75 000 FCFA", numprice:75000, ancien:"95 000 FCFA", img:"bosscoffret.jpg", size:"3 pièces", gender:"Hommes", type:"Gift Sets", notes:["Fruity","Spicy","Vanilla"], rating:"4.2", votes:"320", desc:"Boss Bottled EDT + Déodorant + Gel douche.", tete:"Pomme", coeur:"Cannelle", fond:"Vanille", isNew:false, isCoffret:true }
+];
+
+window.AMOUR = window.AMOUR || {};
+
+AMOUR.formatPrice = n => (n || 0).toLocaleString('fr-FR') + ' FCFA';
+
+AMOUR.discountPercent = p => {
+  if (!p.ancien) return 0;
+  const old = parseInt((p.ancien || '').replace(/\D/g, ''));
+  const nw = p.numprice || 0;
+  if (!old || old <= nw) return 0;
+  return Math.round((old - nw) / old * 100);
+};
+
+AMOUR.starsHTML = rating => {
+  const r = parseFloat(rating) || 4;
+  const full = Math.floor(r);
+  const half = (r - full) >= 0.5;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
+};
+
+AMOUR.familyText = p => {
+  const map = { Woody:'Boisé', Gourmand:'Gourmand', Amber:'Ambré', Floral:'Floral', Fresh:'Frais', Spicy:'Épicé', Vanilla:'Vanillé', Musky:'Musqué', Citrus:'Hespéridé', Fruity:'Fruité', Leather:'Cuiré', Oud:'Oud', Aromatic:'Aromatique', Powdery:'Poudré', 'Chypré':'Chypré', Coffee:'Gourmand' };
+  const n = (p.notes || []).slice(0, 2).map(x => map[x] || x);
+  return 'Parfum ' + (n.length ? n.join(', ') : 'Signature');
+};
+
+AMOUR.renderCard = p => {
+  const disc = AMOUR.discountPercent(p);
+  let badges = '';
+  if (disc > 0) badges += `<span class="sg-badge">-${disc} %</span>`;
+  if (p.isNew) badges += `<span class="sg-badge sg-badge-new">NOUVEAUTÉ</span>`;
+  const isFav = (JSON.parse(localStorage.getItem('amour_favs') || '[]')).includes(p.nom + '|' + p.marque);
+  const url = `produit.html?nom=${encodeURIComponent(p.nom)}&marque=${encodeURIComponent(p.marque)}`;
+  return `
+  <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-size="${p.size}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-rating="${p.rating}" data-votes="${p.votes}">
+    <div class="sg-media" onclick="location.href='${url}'">
+      <div class="sg-badges">${badges}</div>
+      <img src="${p.img}" alt="${p.nom}" loading="lazy">
+      <div class="sg-media-bottom">
+        <span class="sg-family">${AMOUR.familyText(p)}</span>
+        <button class="sg-fav ${isFav ? 'active' : ''}" onclick="event.stopPropagation();toggleFav(this,'${p.nom}','${p.marque}')" aria-label="Favori">♡</button>
+      </div>
+    </div>
+    <div class="sg-body">
+      <div class="sg-topline" onclick="location.href='${url}'">
+        <div class="sg-titles">
+          <div class="sg-name">${p.nom.toUpperCase()}</div>
+          <div class="sg-brand">${p.marque.toUpperCase()}</div>
+        </div>
+        <div class="sg-prices">
+          ${p.ancien ? `<span class="sg-old">${p.ancien}</span>` : ''}
+          <span class="sg-now">${p.prix}</span>
+        </div>
+      </div>
+      <div class="sg-pyramid">
+        <div class="sg-py-col"><span>Tête</span><p>${p.tete || '—'}</p></div>
+        <div class="sg-py-col"><span>Cœur</span><p>${p.coeur || '—'}</p></div>
+        <div class="sg-py-col"><span>Fond</span><p>${p.fond || '—'}</p></div>
+      </div>
+      <button class="sg-cart" onclick="addToCart(this)" title="Ajouter au panier">🛒 Ajouter au panier</button>
+    </div>
+  </article>`;
+};
+
+window.toggleFav = function(btn, nom, marque) {
+  let favs = JSON.parse(localStorage.getItem('amour_favs') || '[]');
+  const key = nom + '|' + marque;
+  if (favs.includes(key)) { favs = favs.filter(x => x !== key); btn.classList.remove('active'); }
+  else { favs.push(key); btn.classList.add('active'); }
+  localStorage.setItem('amour_favs', JSON.stringify(favs));
+};
+
+window.CART = {
+  KEY: 'amour_cart',
+  get: () => { try { return JSON.parse(localStorage.getItem(CART.KEY) || '[]'); } catch { return []; } },
+  save: items => { localStorage.setItem(CART.KEY, JSON.stringify(items)); CART.updateBadge(); },
+  add: (product, qty = 1) => {
+    const items = CART.get();
+    const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque);
+    if (idx > -1) items[idx].qty += qty; else items.push({ ...product, qty });
+    CART.save(items); CART.openDrawer(); CART.renderDrawer();
+    if (typeof CART.showToast === 'function') CART.showToast(product.nom + ' ajouté au panier');
+  },
+  remove: idx => { const items = CART.get(); items.splice(idx, 1); CART.save(items); CART.renderDrawer(); },
+  clear: () => { CART.save([]); CART.renderDrawer(); },
+  total: () => CART.get().reduce((sum, i) => sum + (i.numprice || 0) * i.qty, 0),
+  count: () => CART.get().reduce((sum, i) => sum + i.qty, 0),
+  updateBadge: () => {
+    const c = CART.count();
+    document.querySelectorAll('.cart-count').forEach(el => { el.textContent = c; el.style.display = c > 0 ? 'inline-flex' : 'none'; });
+  },
+  openDrawer: () => document.getElementById('cartDrawer')?.classList.add('open'),
+  closeDrawer: () => document.getElementById('cartDrawer')?.classList.remove('open'),
+  renderDrawer: () => {
+    const grid = document.getElementById('cartItems');
+    if (!grid) return;
+    const items = CART.get();
+    if (!items.length) { grid.innerHTML = '<p style="text-align:center;color:#777;padding:30px;">Votre panier est vide.</p>'; document.getElementById('cartTotal').textContent = '0 FCFA'; return; }
+    grid.innerHTML = items.map((i, idx) => `
+      <div class="cart-item">
+        <img src="${i.img}" alt="${i.nom}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.nom}</div>
+          <div class="cart-item-brand">${i.marque}</div>
+          <div class="cart-item-price">${i.prix} × ${i.qty}</div>
+        </div>
+        <button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button>
+      </div>`).join('');
+    document.getElementById('cartTotal').textContent = AMOUR.formatPrice(CART.total());
+  },
+  checkout: () => {
+    const items = CART.get();
+    if (!items.length) { alert('Votre panier est vide.'); return; }
+    const payment = document.querySelector('input[name="payment"]:checked')?.value || 'WhatsApp';
+    let msg = 'Bonjour AMOUR, je souhaite commander :\n\n';
+    items.forEach((i, idx) => { msg += `${idx + 1}. ${i.nom} (${i.marque}) — ${i.size} × ${i.qty} = ${AMOUR.formatPrice((i.numprice || 0) * i.qty)}\n`; });
+    msg += `\n*Total : ${AMOUR.formatPrice(CART.total())}*\nMode de paiement souhaité : ${payment}\nMerci de me confirmer la disponibilité.`;
+    window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => { CART.updateBadge(); CART.renderDrawer(); });
