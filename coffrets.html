@@ -4,68 +4,79 @@
   <meta charset="UTF-8">
   <title>Coffrets | AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="panier.css">
   <style>
-    :root { --bordeaux:#5b0e1a; --badge-bg:#420a13; --blanc:#fff; --fond:#fdfbfb; --img-bg:#f6f2f2; --texte:#1f1f1f; --gris:#777; --bordure:#eee5e5; --or:#c9972b; }
+    :root { --bordeaux:#5b0e1a; --bordeaux-clair:#7d1424; --blanc:#fff; --fond:#fdfbfb; --texte:#1f1f1f; --gris:#777; --bordure:#eee5e5; --or:#c9972b; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--fond); color:var(--texte); font-family:'Montserrat',sans-serif; }
-    .top-bar { background:var(--bordeaux); color:var(--blanc); font-size:11px; padding:9px 70px; display:flex; justify-content:center; letter-spacing:1px; }
-    header { background:var(--blanc); padding:0 70px; border-bottom:1px solid #f3ebeb; position:sticky; top:0; z-index:1000; }
+    .top-bar { background:linear-gradient(135deg,#3d0810 0%,#5b0e1a 40%,#7d1424 70%,#8b1a2e 100%); color:#fff; font-size:12px; padding:14px 70px; display:flex; justify-content:center; letter-spacing:1px; text-shadow:0 1px 2px rgba(0,0,0,0.3); }
+    header { background:#fff; padding:0 70px; border-bottom:1px solid #f3ebeb; position:sticky; top:0; z-index:1000; }
     .header-main { display:flex; justify-content:space-between; align-items:center; padding:16px 0 12px; gap:20px; }
+    .header-search { display:flex; align-items:center; gap:8px; border:1px solid #eadcdc; background:#faf6f6; padding:12px 18px; border-radius:4px; width:380px; }
+    .header-search input { border:none; background:transparent; outline:none; font-family:'Montserrat',sans-serif; font-size:14px; width:100%; }
+    .header-search svg { width:16px; height:16px; color:#888; }
     .logo-box { text-decoration:none; text-align:center; display:flex; flex-direction:column; align-items:center; line-height:1; }
-    .logo-title { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:600; letter-spacing:6px; color:var(--bordeaux); }
-    .logo-sub { font-size:8px; letter-spacing:4px; color:var(--bordeaux); margin-top:4px; font-weight:500; }
-    .header-right { display:flex; align-items:center; gap:20px; }
-    .btn-header { background:var(--bordeaux); color:var(--blanc); text-decoration:none; font-size:12px; font-weight:500; padding:11px 20px; border-radius:3px; }
+    .logo-title { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:600; letter-spacing:6px; color:var(--bordeaux); }
+    .logo-sub { font-size:9px; letter-spacing:4px; color:var(--bordeaux); margin-top:4px; font-weight:500; }
+    .header-right { display:flex; align-items:center; gap:16px; }
+    .insta-link { color:var(--bordeaux); }
+    .insta-link svg { width:20px; height:20px; }
+    .btn-header { background:var(--bordeaux); color:#fff; text-decoration:none; font-size:12px; font-weight:500; padding:11px 18px; border-radius:3px; }
     nav { border-top:1px solid #f7f0f0; }
-    nav ul { list-style:none; display:flex; justify-content:center; gap:30px; align-items:center; }
-    nav > ul > li > a { display:block; text-decoration:none; color:var(--texte); font-size:12px; font-weight:500; letter-spacing:1px; text-transform:uppercase; padding:15px 0; position:relative; }
+    nav ul { list-style:none; display:flex; justify-content:center; gap:28px; align-items:center; }
+    nav > ul > li > a { display:block; text-decoration:none; color:var(--texte); font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:15px 0; position:relative; }
     nav > ul > li > a:hover { color:var(--bordeaux); }
-    nav > ul > li > a.active { color:var(--bordeaux); font-weight:600; }
+    nav > ul > li > a.active { color:var(--bordeaux); }
     nav > ul > li > a.active::after { content:''; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--bordeaux); }
+    .has-megamenu { position:static; }
+    .megamenu { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid #efe6e6; border-bottom:2px solid var(--bordeaux); box-shadow:0 18px 35px rgba(0,0,0,0.08); display:none; padding:38px 70px 42px; z-index:999; }
+    .has-megamenu:hover .megamenu { display:block; }
+    .megamenu-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:240px 1fr; gap:50px; }
+    .mega-left h4, .mega-right h4 { font-size:11px; font-weight:700; letter-spacing:1.2px; color:var(--bordeaux); text-transform:uppercase; margin-bottom:14px; }
+    .mega-left a.mega-all { display:inline-block; text-decoration:none; color:var(--texte); font-size:12px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; padding-bottom:5px; border-bottom:1.5px solid var(--bordeaux); }
+    .olfactive-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 30px; }
+    .olfactive-grid a { text-decoration:none; color:#444; font-size:13px; }
+    .olfactive-grid a:hover { color:var(--bordeaux); }
     .page-hero { background:#f7f1f1; text-align:center; padding:55px 20px 60px; border-bottom:1px solid #efe5e5; }
     .hero-tag { font-size:10px; font-weight:600; letter-spacing:1.5px; color:var(--bordeaux); text-transform:uppercase; margin-bottom:12px; }
-    .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:54px; font-weight:400; margin-bottom:12px; }
-    .page-hero p { font-size:13px; color:#555; line-height:1.8; }
-    .content { max-width:1300px; margin:0 auto; padding:35px 40px 80px; }
-    .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; flex-wrap:wrap; gap:15px; }
-    .search-box { width:280px; padding:12px 16px; border:1px solid var(--bordure); background:#fff; font-family:'Montserrat',sans-serif; font-size:13px; }
-    .count { font-size:12px; color:var(--gris); margin-left:8px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:26px; }
-    .card { background:#fff; border:1px solid #f0e8e8; border-radius:2px; display:flex; flex-direction:column; overflow:hidden; cursor:pointer; transition:transform 0.2s, box-shadow 0.2s; }
-    .card:hover { transform:translateY(-3px); box-shadow:0 10px 25px rgba(91,14,26,0.08); }
-    .card-top { background:var(--img-bg); height:230px; position:relative; display:flex; align-items:center; justify-content:center; padding:15px; overflow:hidden; }
-    .card-top img { width:100%; height:100%; object-fit:contain; }
-    .badges { position:absolute; top:12px; left:12px; }
-    .badge { font-size:10px; font-weight:700; padding:4px 8px; color:#fff; background:var(--badge-bg); }
-    .card-info { padding:14px; display:flex; flex-direction:column; flex-grow:1; }
-    .card-name { font-size:13px; font-weight:700; text-transform:uppercase; color:#111; }
-    .card-brand { font-size:10px; color:#555; text-transform:uppercase; margin-top:3px; }
-    .card-stars { font-size:11px; color:var(--or); margin-top:4px; letter-spacing:1px; }
-    .card-stars span { color:#777; font-size:10px; margin-left:4px; }
-    .card-size { font-size:10px; color:var(--bordeaux); font-weight:600; margin-top:4px; }
-    .old-price { display:block; font-size:11px; color:#999; text-decoration:line-through; }
-    .new-price { font-size:14px; font-weight:700; color:var(--bordeaux); }
-    footer { text-align:center; padding:24px; background:var(--bordeaux); color:var(--blanc); font-size:12px; }
-    @media (max-width:900px) { header, .top-bar { padding-left:25px; padding-right:25px; } nav ul { flex-wrap:wrap; gap:14px; padding:10px 0; } .grid { grid-template-columns:1fr 1fr; padding:0 15px; } }
+    .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:500; margin-bottom:12px; color:var(--bordeaux); }
+    .page-hero p { font-size:14px; color:#444; line-height:1.8; }
+    .content { max-width:1400px; margin:0 auto; padding:35px 40px 80px; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:26px; flex-wrap:wrap; gap:15px; }
+    .search-box { width:300px; padding:12px 16px; border:1px solid var(--bordure); background:#fff; font-family:'Montserrat',sans-serif; font-size:13px; }
+    .count { font-size:13px; color:var(--gris); margin-left:8px; }
+    footer { text-align:center; padding:24px; background:var(--bordeaux); color:#fff; font-size:12px; letter-spacing:1px; }
+    .floating-btn { position:fixed; bottom:24px; right:24px; background:var(--bordeaux); color:#fff; text-decoration:none; padding:13px 22px; border-radius:50px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; box-shadow:0 8px 25px rgba(91,14,26,0.35); z-index:999; }
+    @media (max-width:900px) { header, .top-bar { padding-left:20px; padding-right:20px; } .header-search { display:none; } nav ul { flex-wrap:wrap; gap:14px; padding:10px 0; } .content { padding:25px 20px 60px; } }
   </style>
 </head>
 <body>
-  <div class="top-bar"><span>Une attention, une émotion, un parfum.</span></div>
+  <div class="top-bar"><span>✦ Une attention, une émotion, un parfum ✦</span></div>
+
   <header>
     <div class="header-main">
+      <div class="header-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="searchInput" placeholder="Rechercher un coffret..."></div>
       <a href="index.html" class="logo-box"><span class="logo-title">AMOUR</span><span class="logo-sub">PARFUMERIE</span></a>
-      <div class="header-right"><a href="https://wa.me/22789004343" target="_blank" class="btn-header">Parlons parfum</a></div>
+      <div class="header-right">
+        <a href="https://www.instagram.com/amour_niger" target="_blank" class="insta-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <button class="cart-btn-header" onclick="CART.openDrawer()" aria-label="Panier">🛒 <span class="cart-count">0</span></button>
+        <a href="https://wa.me/22789004343?text=Bonjour%20AMOUR" target="_blank" class="btn-header">Parlons parfum 💬</a>
+      </div>
     </div>
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="parfums.html">Parfums</a></li>
+        <li class="has-megamenu"><a href="parfums.html">Parfums ▾</a><div class="megamenu"><div class="megamenu-inner"><div class="mega-left"><h4>Trouvez votre parfum</h4><a href="parfums.html" class="mega-all">Tous les parfums</a></div><div class="mega-right"><h4>Familles Olfactives</h4><div class="olfactive-grid"><a href="parfums.html?note=Amber">Parfums Ambrés</a><a href="parfums.html?note=Fruity">Parfums Fruités</a><a href="parfums.html?note=Fresh">Parfums Frais</a><a href="parfums.html?note=Gourmand">Parfums Gourmands</a><a href="parfums.html?note=Aromatic">Parfums Aromatiques</a><a href="parfums.html?note=Woody">Parfums Boisés</a><a href="parfums.html?note=Leather">Parfums Cuirés</a><a href="parfums.html?note=Spicy">Parfums Épicés</a><a href="parfums.html?note=Floral">Parfums Floraux</a><a href="parfums.html?note=Musky">Parfums Musqués</a><a href="parfums.html?note=Oud">Parfums Oud</a><a href="parfums.html?note=Vanilla">Parfums Vanillés</a></div></div></div></div>
+        </li>
         <li><a href="homme.html">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
+        <li><a href="unisexe.html">Unisexe</a></li>
         <li><a href="coffrets.html" class="active">Coffrets</a></li>
+        <li><a href="guide-cadeaux.html">Guide cadeaux 🎁</a></li>
         <li><a href="promotions.html">Promotions</a></li>
-        <li><a href="marques.html">Marques</a></li>
+        <li class="has-megamenu"><a href="marques.html">Marques ▾</a><div class="megamenu"><div class="megamenu-inner"><div class="mega-left"><h4>Nos maisons</h4><a href="marques.html" class="mega-all">Toutes les marques</a></div><div class="mega-right"><h4>Maisons de Parfums</h4><div class="olfactive-grid"><a href="parfums.html?marque=Paco%20Rabanne">Paco Rabanne</a><a href="parfums.html?marque=Xerjoff">Xerjoff</a><a href="parfums.html?marque=Amouage">Amouage</a><a href="parfums.html?marque=Nishane">Nishane</a><a href="parfums.html?marque=Hugo%20Boss">Hugo Boss</a><a href="parfums.html?marque=Guerlain">Guerlain</a><a href="parfums.html?marque=Chanel">Chanel</a><a href="parfums.html?marque=Dior">Dior</a><a href="parfums.html?marque=Yves%20Saint%20Laurent">Yves Saint Laurent</a><a href="parfums.html?marque=Clive%20Christian">Clive Christian</a><a href="parfums.html?marque=Parfums%20de%20Marly">Parfums de Marly</a><a href="parfums.html?marque=Assaf">Assaf</a></div></div></div></div>
+        </li>
       </ul>
     </nav>
   </header>
@@ -78,49 +89,43 @@
 
   <div class="content">
     <div class="toolbar"><input type="text" class="search-box" id="searchBox" placeholder="Rechercher un coffret..."><span class="count" id="productCount"></span></div>
-    <div class="grid" id="productGrid">
-      <div class="card" onclick="goToProduct(this)" data-name="MATCH PINK COLLECTIVE" data-brand="Maison Match" data-price="75 000 FCFA" data-old="95 000 FCFA" data-size="Coffret" data-img="matchpink.jpg" data-desc="Un coffret de douceur et de féminité : 5 pièces." data-top="Coco" data-heart="Fleurs" data-base="Musc">
-        <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="matchpink.jpg" alt="Match Pink"></div>
-        <div class="card-info"><div class="card-name">MATCH PINK COLLECTIVE</div><div class="card-brand">MAISON MATCH</div><div class="card-stars">★★★★☆ <span>(95)</span></div><div class="card-size">5 pièces</div><span class="old-price">95 000 FCFA</span><span class="new-price">75 000 FCFA</span></div>
-      </div>
-      <div class="card" onclick="goToProduct(this)" data-name="COFFRET THE MOST WANTED" data-brand="Azzaro" data-price="75 000 FCFA" data-old="105 000 FCFA" data-size="Coffret" data-img="azzarocoffret.jpg" data-desc="Coffret 3 pièces Azzaro The Most Wanted." data-top="Cardamome" data-heart="Toffee, Vanille" data-base="Bois ambré">
-        <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="azzarocoffret.jpg" alt="Azzaro Coffret"></div>
-        <div class="card-info"><div class="card-name">COFFRET THE MOST WANTED</div><div class="card-brand">AZZARO</div><div class="card-stars">★★★★½ <span>(180)</span></div><div class="card-size">3 pièces</div><span class="old-price">105 000 FCFA</span><span class="new-price">75 000 FCFA</span></div>
-      </div>
-      <div class="card" onclick="goToProduct(this)" data-name="IBRAQ EARTH 300 ML" data-brand="Ibraq Collection" data-price="95 000 FCFA" data-old="145 000 FCFA" data-size="300 ml" data-img="ibraqearth.jpg" data-desc="Trois parfums inspirés d'Arabie saoudite." data-top="Oud" data-heart="Épices" data-base="Ambre">
-        <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="ibraqearth.jpg" alt="Ibraq Earth"></div>
-        <div class="card-info"><div class="card-name">IBRAQ EARTH 300 ML</div><div class="card-brand">IBRAQ COLLECTION</div><div class="card-stars">★★★★½ <span>(140)</span></div><div class="card-size">300 ml</div><span class="old-price">145 000 FCFA</span><span class="new-price">95 000 FCFA</span></div>
-      </div>
-      <div class="card" onclick="goToProduct(this)" data-name="COFFRET BOSS BOTTLED" data-brand="Hugo Boss" data-price="75 000 FCFA" data-old="95 000 FCFA" data-size="Coffret" data-img="bosscoffret.jpg" data-desc="Boss Bottled EDT 100 ml, Déodorant 75 ml et Gel douche 100 ml." data-top="Pomme" data-heart="Cannelle" data-base="Vanille">
-        <div class="card-top"><div class="badges"><span class="badge">PROMO</span></div><img src="bosscoffret.jpg" alt="Boss Coffret"></div>
-        <div class="card-info"><div class="card-name">COFFRET BOSS BOTTLED</div><div class="card-brand">HUGO BOSS</div><div class="card-stars">★★★★☆ <span>(320)</span></div><div class="card-size">3 pièces</div><span class="old-price">95 000 FCFA</span><span class="new-price">75 000 FCFA</span></div>
-      </div>
-    </div>
+    <div class="grid" id="productGrid"></div>
   </div>
 
   <footer>© 2025 AMOUR | PARFUMERIE</footer>
+  <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Parlons Parfum</a>
+
+  <div id="cartDrawer">
+    <div class="cart-header"><h3>🛒 Mon panier</h3><button class="cart-close" onclick="CART.closeDrawer()">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total-line"><span>Total</span><strong id="cartTotal">0 FCFA</strong></div>
+      <div class="cart-payment"><label><input type="radio" name="payment" value="WhatsApp" checked> WhatsApp</label><label><input type="radio" name="payment" value="Nita"> Nita</label><label><input type="radio" name="payment" value="Amana"> Amana</label></div>
+      <button class="cart-checkout-btn" onclick="CART.checkout()">Commander sur WhatsApp 💬</button>
+    </div>
+  </div>
+  <div class="cart-overlay" onclick="CART.closeDrawer()"></div>
+  <div class="cart-toast" id="cartToast"></div>
+
+  <script src="produits.js"></script>
+  <script src="addToCart.js"></script>
   <script>
-    function goToProduct(card) {
-      const d = card.dataset;
-      localStorage.setItem('amour_product', JSON.stringify({
-        nom: d.name || '', marque: d.brand || '', prix: d.price || '', ancien: d.old || '',
-        img: d.img || 'image1.jpg', desc: d.desc || '', tete: d.top || '', coeur: d.heart || '',
-        fond: d.base || '', size: d.size || '100 ml'
-      }));
-      window.location.href = 'produit.html';
-    }
-    const searchBox = document.getElementById('searchBox');
-    const cards = document.querySelectorAll('#productGrid .card');
-    function filterCards(q) {
-      let visible = 0;
-      cards.forEach(c => {
-        const text = (c.dataset.name + ' ' + c.dataset.brand).toLowerCase();
-        if (text.includes(q.toLowerCase())) { c.style.display = ''; visible++; } else { c.style.display = 'none'; }
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('productGrid');
+      const list = ALL_PRODUCTS.filter(p => p.isCoffret);
+      grid.innerHTML = list.map(p => AMOUR.renderCard(p)).join('');
+      document.getElementById('productCount').textContent = list.length + ' coffrets';
+      document.getElementById('searchBox')?.addEventListener('input', e => {
+        const q = e.target.value.toLowerCase().trim();
+        let v = 0;
+        grid.querySelectorAll('.sg-card').forEach(c => {
+          const m = (c.dataset.name + ' ' + c.dataset.brand).toLowerCase().includes(q);
+          c.style.display = m ? '' : 'none';
+          if (m) v++;
+        });
+        document.getElementById('productCount').textContent = v + ' coffrets';
       });
-      document.getElementById('productCount').textContent = visible + ' coffret' + (visible > 1 ? 's' : '');
-    }
-    if (searchBox) searchBox.addEventListener('input', e => filterCards(e.target.value));
-    filterCards('');
+    });
   </script>
 </body>
 </html>
