@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Guide Cadeaux | AMOUR Parfumerie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="panier.css">
+  <style>
+    :root { --bordeaux:#5b0e1a; --bordeaux-clair:#7d1424; --badge-bg:#420a13; --blanc:#fff; --fond:#fdfbfb; --img-bg:#f6f2f2; --texte:#1f1f1f; --gris:#777; --bordure:#eee5e5; --or:#c9972b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--fond); color:var(--texte); font-family:'Montserrat',sans-serif; }
+    .top-bar { background:linear-gradient(135deg,#3d0810 0%,#5b0e1a 40%,#7d1424 70%,#8b1a2e 100%); color:#fff; font-size:12px; padding:14px 70px; display:flex; justify-content:center; letter-spacing:1px; text-shadow:0 1px 2px rgba(0,0,0,0.3); }
+    header { background:#fff; padding:0 70px; border-bottom:1px solid #f3ebeb; position:sticky; top:0; z-index:1000; }
+    .header-main { display:flex; justify-content:space-between; align-items:center; padding:16px 0 12px; gap:20px; }
+    .header-search { display:flex; align-items:center; gap:8px; border:1px solid #eadcdc; background:#faf6f6; padding:12px 18px; border-radius:4px; width:380px; }
+    .header-search input { border:none; background:transparent; outline:none; font-family:'Montserrat',sans-serif; font-size:14px; width:100%; }
+    .header-search svg { width:16px; height:16px; color:#888; }
+    .logo-box { text-decoration:none; text-align:center; display:flex; flex-direction:column; align-items:center; line-height:1; }
+    .logo-title { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:600; letter-spacing:6px; color:var(--bordeaux); }
+    .logo-sub { font-size:9px; letter-spacing:4px; color:var(--bordeaux); margin-top:4px; font-weight:500; }
+    .header-right { display:flex; align-items:center; gap:20px; }
+    .insta-link { color:var(--bordeaux); }
+    .insta-link svg { width:20px; height:20px; }
+    .btn-header { background:var(--bordeaux); color:#fff; text-decoration:none; font-size:12px; font-weight:500; padding:11px 20px; border-radius:3px; }
+    nav { border-top:1px solid #f7f0f0; }
+    nav ul { list-style:none; display:flex; justify-content:center; gap:30px; align-items:center; }
+    nav > ul > li > a { display:block; text-decoration:none; color:var(--texte); font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:15px 0; position:relative; }
+    nav > ul > li > a:hover { color:var(--bordeaux); }
+    nav > ul > li > a.active { color:var(--bordeaux); }
+    nav > ul > li > a.active::after { content:''; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--bordeaux); }
+    .page-hero { background:#f7f1f1; text-align:center; padding:55px 20px 60px; border-bottom:1px solid #efe5e5; }
+    .hero-tag { font-size:10px; font-weight:600; letter-spacing:1.5px; color:var(--bordeaux); text-transform:uppercase; margin-bottom:12px; }
+    .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:54px; font-weight:400; margin-bottom:12px; }
+    .page-hero p { font-size:13px; color:#555; line-height:1.8; }
+    .guide-content { max-width:1300px; margin:0 auto; padding:50px 40px 80px; }
+    .guide-section-title { text-align:center; font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--bordeaux); margin-bottom:12px; }
+    .guide-section-sub { text-align:center; font-size:13px; color:#777; margin-bottom:34px; }
+    .guide-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:60px; }
+    .guide-card { background:#fff; border:2px solid #eee5e5; border-radius:6px; padding:30px 20px; text-align:center; text-decoration:none; color:var(--texte); transition:all 0.3s; position:relative; overflow:hidden; }
+    .guide-card:hover { border-color:var(--or); transform:translateY(-5px); box-shadow:0 14px 30px rgba(91,14,26,0.12); }
+    .guide-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--bordeaux),var(--or)); transform:scaleX(0); transition:transform 0.3s; }
+    .guide-card:hover::before { transform:scaleX(1); }
+    .guide-card-emoji { font-size:38px; margin-bottom:14px; display:block; }
+    .guide-card h3 { font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--bordeaux); margin-bottom:8px; }
+    .guide-card p { font-size:12px; color:#777; line-height:1.6; }
+    .guide-budget-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .guide-budget-card { background:#fff; border:1px solid #eee5e5; border-radius:4px; padding:24px 14px; text-align:center; text-decoration:none; color:var(--texte); transition:all 0.2s; }
+    .guide-budget-card:hover { background:var(--bordeaux); color:#fff; }
+    .guide-budget-card strong { font-family:'Cormorant Garamond',serif; font-size:22px; display:block; margin-bottom:4px; }
+    .guide-budget-card span { font-size:11px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.8; }
+    footer { text-align:center; padding:24px; background:var(--bordeaux); color:#fff; font-size:12px; letter-spacing:1px; }
+    .floating-btn { position:fixed; bottom:24px; right:24px; background:var(--bordeaux); color:#fff; text-decoration:none; padding:13px 22px; border-radius:50px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; box-shadow:0 8px 25px rgba(91,14,26,0.35); z-index:999; }
+    @media (max-width:1000px) { .guide-grid, .guide-budget-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:600px) { .guide-grid, .guide-budget-grid { grid-template-columns:1fr; } header, .top-bar { padding-left:20px; padding-right:20px; } .header-search { display:none; } nav ul { flex-wrap:wrap; gap:14px; padding:10px 0; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar"><span>✦ Une attention, une émotion, un parfum ✦</span></div>
+  <header>
+    <div class="header-main">
+      <div class="header-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Rechercher...">
+      </div>
+      <a href="index.html" class="logo-box"><span class="logo-title">AMOUR</span><span class="logo-sub">PARFUMERIE</span></a>
+      <div class="header-right">
+        <button class="cart-btn-header" onclick="CART.openDrawer()">🛒 <span class="cart-count">0</span></button>
+        <a href="https://wa.me/22789004343?text=Bonjour%20AMOUR" target="_blank" class="btn-header">Parlons parfum 💬</a>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="parfums.html">Parfums</a></li>
+        <li><a href="homme.html">Homme</a></li>
+        <li><a href="femme.html">Femme</a></li>
+        <li><a href="unisexe.html">Unisexe</a></li>
+        <li><a href="coffrets.html">Coffrets</a></li>
+        <li><a href="guide-cadeaux.html" class="active">Guide cadeaux 🎁</a></li>
+        <li><a href="promotions.html">Promotions</a></li>
+        <li><a href="marques.html">Marques</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="hero-tag">TROUVEZ LE CADEAU PARFAIT</div>
+    <h1>Guide Cadeaux</h1>
+    <p>Offrez un parfum qui marquera les esprits.<br>Choisissez selon l'occasion, le destinataire ou votre budget.</p>
+  </section>
+
+  <div class="guide-content">
+    <h2 class="guide-section-title">Par occasion</h2>
+    <p class="guide-section-sub">Chaque moment mérite son parfum</p>
+    <div class="guide-grid">
+      <a href="parfums.html?note=Vanilla" class="guide-card">
+        <span class="guide-card-emoji">💝</span>
+        <h3>Saint-Valentin</h3>
+        <p>Des parfums gourmands et enveloppants pour déclarer votre amour.</p>
+      </a>
+      <a href="parfums.html?note=Gourmand" class="guide-card">
+        <span class="guide-card-emoji">🎂</span>
+        <h3>Anniversaire</h3>
+        <p>Des fragrances marquantes pour un jour inoubliable.</p>
+      </a>
+      <a href="coffrets.html" class="guide-card">
+        <span class="guide-card-emoji">💍</span>
+        <h3>Mariage</h3>
+        <p>Des coffrets prestigieux pour un événement unique.</p>
+      </a>
+      <a href="parfums.html?note=Fresh" class="guide-card">
+        <span class="guide-card-emoji">🎓</span>
+        <h3>Remise de diplôme</h3>
+        <p>Des parfums frais et lumineux pour célébrer la réussite.</p>
+      </a>
+      <a href="parfums.html?note=Woody" class="guide-card">
+        <span class="guide-card-emoji">🎄</span>
+        <h3>Fêtes de fin d'année</h3>
+        <p>Des bois précieux et des épices pour la magie des fêtes.</p>
+      </a>
+      <a href="parfums.html?note=Floral" class="guide-card">
+        <span class="guide-card-emoji">🌹</span>
+        <h3>Fête des mères</h3>
+        <p>Des bouquets floraux pour remercier celles qui comptent.</p>
+      </a>
+    </div>
+
+    <h2 class="guide-section-title">Par budget</h2>
+    <p class="guide-section-sub">Tous les plaisirs, à tous les prix</p>
+    <div class="guide-budget-grid">
+      <a href="parfums.html" class="guide-budget-card" onclick="sessionStorage.setItem('budget','50000')">
+        <strong>Moins de 50 000</strong><span>Découvrir</span>
+      </a>
+      <a href="parfums.html" class="guide-budget-card">
+        <strong>50 000 – 100 000</strong><span>Découvrir</span>
+      </a>
+      <a href="parfums.html" class="guide-budget-card">
+        <strong>100 000 – 200 000</strong><span>Découvrir</span>
+      </a>
+      <a href="parfums.html" class="guide-budget-card">
+        <strong>200 000 +</strong><span>Découvrir</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>© 2025 AMOUR | PARFUMERIE</footer>
+  <a href="https://wa.me/22789004343?text=Bonjour%20AMOUR" target="_blank" class="floating-btn">💬 Parlons Parfum</a>
+
+  <!-- Drawer panier -->
+  <div id="cartDrawer">
+    <div class="cart-header"><h3>🛒 Mon panier</h3><button class="cart-close" onclick="CART.closeDrawer()">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total-line"><span>Total</span><strong id="cartTotal">0 FCFA</strong></div>
+      <div class="cart-payment">
+        <label><input type="radio" name="payment" value="WhatsApp" checked> WhatsApp</label>
+        <label><input type="radio" name="payment" value="Nita"> Nita</label>
+        <label><input type="radio" name="payment" value="Amana"> Amana</label>
+      </div>
+      <button class="cart-checkout-btn" onclick="CART.checkout()">Commander sur WhatsApp 💬</button>
+    </div>
+  </div>
+  <div class="cart-overlay" onclick="CART.closeDrawer()"></div>
+  <div class="cart-toast" id="cartToast"></div>
+
+  <script src="produits.js"></script>
+  <script src="addToCart.js"></script>
+</body>
+</html>
