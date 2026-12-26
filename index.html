@@ -96,6 +96,7 @@
     /* LOGOS AGRANDIS + TOUTES LES MARQUES */
        /* MARQUES : BLANC SUR BLANC, SANS BORDURES, POP-OUT AU SURVOL */
       /* MARQUES : BLANC SUR BLANC, GRANDS LOGOS, POP-OUT */
+       /* SECTION MARQUES : BLANC PUR, GRANDS LOGOS, 5 COLONNES */
     .brands-section {
       background: #ffffff;
       border-top: none;
@@ -105,10 +106,10 @@
     }
     .brands-logo-grid {
       max-width: 1350px;
-      margin: 45px auto 24px;
+      margin: 40px auto 24px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px 20px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 36px 28px;
       align-items: center;
       justify-items: center;
       background: #ffffff;
@@ -122,7 +123,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 22px;
+      padding: 12px;
       text-decoration: none;
       transition: transform 0.25s ease, filter 0.25s ease;
       position: relative;
@@ -140,15 +141,21 @@
     }
     .brand-fallback {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: var(--bordeaux);
+      color: #6d1424;
       text-transform: uppercase;
       text-align: center;
       line-height: 1.15;
     }
 
+    @media (max-width: 1100px) {
+      .brands-logo-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .brands-logo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     .promo-slider-section { max-width: 1300px; margin: 0 auto; padding: 40px 40px 20px; }
     .promo-slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
     .slider-arrows { display: flex; gap: 10px; }
