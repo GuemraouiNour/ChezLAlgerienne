@@ -93,12 +93,40 @@
     .cat-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; margin-bottom: 6px; }
     .cat-card p { font-size: 13px; opacity: 0.85; }
 
+    /* LOGOS AGRANDIS + TOUTES LES MARQUES */
     .brands-section { background: #fff; border-top: 1px solid #f3ebeb; border-bottom: 1px solid #f3ebeb; padding: 60px 70px 50px; text-align: center; }
-    .brands-logo-grid { max-width: 1250px; margin: 36px auto 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 36px; align-items: center; justify-items: center; }
-    .brand-logo-card { width: 100%; height: 115px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 14px 20px; text-decoration: none; transition: transform 0.2s; }
+    .brands-logo-grid {
+      max-width: 1250px;
+      margin: 36px auto 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px 30px;
+      align-items: center;
+      justify-items: center;
+    }
+    .brand-logo-card {
+      width: 100%;
+      height: 150px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
     .brand-logo-card:hover { transform: translateY(-3px); opacity: 0.85; }
-    .brand-logo-card img { max-width: 100%; max-height: 72px; object-fit: contain; }
-    .brand-fallback { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 700; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; text-align: center; }
+    .brand-logo-card img { max-width: 100%; max-height: 100px; width: auto; object-fit: contain; }
+    .brand-fallback {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--bordeaux);
+      text-transform: uppercase;
+      text-align: center;
+    }
 
     .promo-slider-section { max-width: 1300px; margin: 0 auto; padding: 40px 40px 20px; }
     .promo-slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
@@ -256,10 +284,13 @@
     </div>
   </section>
 
+  <!-- MARQUES AGRANDIES + TOUTES LES MAISONS -->
   <section class="brands-section">
     <p class="section-tag">LES PLUS GRANDES MAISONS</p>
     <h2 class="section-title">Nos marques</h2>
+
     <div class="brands-logo-grid">
+
       <a href="parfums.html?marque=French%20Avenue" class="brand-logo-card"><img src="logo-french-avenue.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">French Avenue</span></a>
       <a href="parfums.html?marque=Ahmed%20Al%20Maghribi" class="brand-logo-card"><img src="logo-ahmed-almaghribi.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Ahmed Al Maghribi</span></a>
       <a href="parfums.html?marque=Khadlaj" class="brand-logo-card"><img src="logo-khadlaj.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Khadlaj</span></a>
@@ -275,7 +306,45 @@
       <a href="parfums.html?marque=Almas" class="brand-logo-card"><img src="logo-almas.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Almas</span></a>
       <a href="parfums.html?marque=Roja%20Parfums" class="brand-logo-card"><img src="logo-roja.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Roja Parfums</span></a>
       <a href="parfums.html?marque=Goldfield%20%26%20Banks" class="brand-logo-card"><img src="logo-goldfield-banks.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Goldfield & Banks</span></a>
+
+      <a href="parfums.html?marque=Paco%20Rabanne" class="brand-logo-card"><img src="logo-paco-rabanne.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Paco Rabanne</span></a>
+      <a href="parfums.html?marque=Xerjoff" class="brand-logo-card"><img src="logo-xerjoff.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Xerjoff</span></a>
+      <a href="parfums.html?marque=Amouage" class="brand-logo-card"><img src="logo-amouage.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Amouage</span></a>
+      <a href="parfums.html?marque=Nishane" class="brand-logo-card"><img src="logo-nishane.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Nishane</span></a>
+      <a href="parfums.html?marque=Hugo%20Boss" class="brand-logo-card"><img src="logo-hugo-boss.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Hugo Boss</span></a>
+      <a href="parfums.html?marque=Chanel" class="brand-logo-card"><img src="logo-chanel.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Chanel</span></a>
+      <a href="parfums.html?marque=Dior" class="brand-logo-card"><img src="logo-dior.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Dior</span></a>
+      <a href="parfums.html?marque=Yves%20Saint%20Laurent" class="brand-logo-card"><img src="logo-ysl.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Yves Saint Laurent</span></a>
+      <a href="parfums.html?marque=Clive%20Christian" class="brand-logo-card"><img src="logo-clive-christian.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Clive Christian</span></a>
+      <a href="parfums.html?marque=Parfums%20de%20Marly" class="brand-logo-card"><img src="logo-pdm.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Parfums de Marly</span></a>
+      <a href="parfums.html?marque=Assaf" class="brand-logo-card"><img src="logo-assaf.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Assaf</span></a>
+      <a href="parfums.html?marque=Lanc%C3%B4me" class="brand-logo-card"><img src="logo-lancome.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Lancôme</span></a>
+      <a href="parfums.html?marque=Versace" class="brand-logo-card"><img src="logo-versace.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Versace</span></a>
+      <a href="parfums.html?marque=Carolina%20Herrera" class="brand-logo-card"><img src="logo-carolina-herrera.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Carolina Herrera</span></a>
+      <a href="parfums.html?marque=Montblanc" class="brand-logo-card"><img src="logo-montblanc.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Montblanc</span></a>
+      <a href="parfums.html?marque=Bvlgari" class="brand-logo-card"><img src="logo-bvlgari.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Bvlgari</span></a>
+      <a href="parfums.html?marque=Boucheron" class="brand-logo-card"><img src="logo-boucheron.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Boucheron</span></a>
+      <a href="parfums.html?marque=Giorgio%20Armani" class="brand-logo-card"><img src="logo-giorgio-armani.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Giorgio Armani</span></a>
+      <a href="parfums.html?marque=Mugler" class="brand-logo-card"><img src="logo-mugler.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Mugler</span></a>
+      <a href="parfums.html?marque=Burberry" class="brand-logo-card"><img src="logo-burberry.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Burberry</span></a>
+      <a href="parfums.html?marque=Chlo%C3%A9" class="brand-logo-card"><img src="logo-chloe.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Chloé</span></a>
+      <a href="parfums.html?marque=Montale" class="brand-logo-card"><img src="logo-montale.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Montale</span></a>
+      <a href="parfums.html?marque=Atelier%20des%20Ors" class="brand-logo-card"><img src="logo-atelier-des-ors.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Atelier des Ors</span></a>
+      <a href="parfums.html?marque=Essential%20Parfums" class="brand-logo-card"><img src="logo-essential-parfums.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Essential Parfums</span></a>
+      <a href="parfums.html?marque=Arabian%20Oud" class="brand-logo-card"><img src="logo-arabian-oud.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Arabian Oud</span></a>
+      <a href="parfums.html?marque=Al%20Majed%20Oud" class="brand-logo-card"><img src="logo-al-majed-oud.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Al Majed Oud</span></a>
+      <a href="parfums.html?marque=Mati%C3%A8re%20Premi%C3%A8re" class="brand-logo-card"><img src="logo-matiere-premiere.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Matière Première</span></a>
+      <a href="parfums.html?marque=Memo%20Paris" class="brand-logo-card"><img src="logo-memo-paris.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Memo Paris</span></a>
+      <a href="parfums.html?marque=Thameen" class="brand-logo-card"><img src="logo-thameen.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Thameen</span></a>
+      <a href="parfums.html?marque=Emporio%20Armani" class="brand-logo-card"><img src="logo-emporio-armani.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Emporio Armani</span></a>
+      <a href="parfums.html?marque=Lacoste" class="brand-logo-card"><img src="logo-lacoste.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Lacoste</span></a>
+      <a href="parfums.html?marque=Dolce%20%26%20Gabbana" class="brand-logo-card"><img src="logo-dolce-gabbana.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Dolce & Gabbana</span></a>
+      <a href="parfums.html?marque=Thomas%20Kosmala" class="brand-logo-card"><img src="logo-thomas-kosmala.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Thomas Kosmala</span></a>
+      <a href="parfums.html?marque=Maison%20Match" class="brand-logo-card"><img src="logo-maison-match.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Maison Match</span></a>
+      <a href="parfums.html?marque=Ibraq%20Collection" class="brand-logo-card"><img src="logo-ibraq.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Ibraq Collection</span></a>
+
     </div>
+
     <a href="marques.html" class="sig-link">Toutes nos marques ↗</a>
   </section>
 
@@ -322,18 +391,18 @@
 
   <script>
     const ALL_PRODUCTS = [
-      { nom: "Pure XS", marque: "Paco Rabanne", prix: 65000, ancien: 85000, img: "purexshommepacorabanne.jpg", size: "100 ml", votes: "3 604", famille: "Parfum Épicé, Boisé", top: "Gingembre, Poivre", coeur: "Vanille", base: "Myrrhe" },
-      { nom: "Reef 33", marque: "Reef Perfumes", prix: 55000, ancien: 0, img: "reef33.jpg", size: "100 ml", votes: "450", famille: "Parfum Boisé, Épicé", top: "Safran, Poivre", coeur: "Romarin", base: "Oud" },
-      { nom: "Spicebomb Dark Leather", marque: "Viktor & Rolf", prix: 85000, ancien: 105000, img: "spicebomb.jpg", size: "100 ml", votes: "210", famille: "Parfum Cuiré, Épicé", top: "Poivre noir", coeur: "Cannelle, Cuir", base: "Tabac" },
-      { nom: "Erba Pura", marque: "Xerjoff", prix: 165000, ancien: 185000, img: "xerjoferbapura.jpg", size: "100 ml", votes: "1 200", famille: "Parfum Fruité, Ambré", top: "Agrumes", coeur: "Fruits méditerranéens", base: "Vanille & Musc" },
-      { nom: "The Most Wanted", marque: "Azzaro", prix: 75000, ancien: 105000, img: "azzaro.jpg", size: "100 ml", votes: "890", famille: "Parfum Ambré, Épicé", top: "Cardamome", coeur: "Toffee, Vanille", base: "Bois ambré" },
-      { nom: "Noir Al Majed Oud", marque: "Al Majed Oud", prix: 55000, ancien: 75000, img: "noiralmajed.jpg", size: "100 ml", votes: "180", famille: "Parfum Cuiré, Boisé", top: "Framboise, Iris", coeur: "Cuir, Bois", base: "Ambre" },
-      { nom: "Tabac Sahara", marque: "Guerlain", prix: 125000, ancien: 155000, img: "tabacsahara.jpg", size: "75 ml", votes: "240", famille: "Parfum Ambré, Épicé", top: "Encens", coeur: "Framboise", base: "Tabac, Myrrhe" },
-      { nom: "Black Opium", marque: "Yves Saint Laurent", prix: 75000, ancien: 85000, img: "blackopium.jpg", size: "90 ml", votes: "1 500", famille: "Parfum Gourmand, Oriental", top: "Café", coeur: "Fleur d'oranger", base: "Vanille" },
-      { nom: "Coco Mademoiselle", marque: "Chanel", prix: 92000, ancien: 0, img: "cocomademoiselle.jpg", size: "100 ml", votes: "2 400", famille: "Parfum Oriental, Frais", top: "Orange", coeur: "Rose, Litchi", base: "Patchouli, Vanille" },
-      { nom: "Althaïr", marque: "Parfums de Marly", prix: 200000, ancien: 250000, img: "althair.jpg", size: "125 ml", votes: "380", famille: "Parfum Gourmand, Épicé", top: "Bergamote", coeur: "Vanille", base: "Santal, Musc" },
-      { nom: "Enclave", marque: "Amouage", prix: 245000, ancien: 265000, img: "enclave.jpg", size: "100 ml", votes: "160", famille: "Parfum Ambré, Aromatique", top: "Menthe poivrée", coeur: "Résine oliban", base: "Ambre, Bois" },
-      { nom: "Lune Féline", marque: "Atelier des Ors", prix: 225000, ancien: 255000, img: "lunefeline.jpg", size: "100 ml", votes: "140", famille: "Parfum Gourmand, Ambré", top: "Vanille", coeur: "Ambre", base: "Bois" }
+      { nom:"Pure XS", marque:"Paco Rabanne", prix:65000, ancien:85000, img:"purexshommepacorabanne.jpg", size:"100 ml", votes:"3 604", famille:"Parfum Épicé, Boisé", top:"Gingembre, Poivre", coeur:"Vanille", base:"Myrrhe" },
+      { nom:"Reef 33", marque:"Reef Perfumes", prix:55000, ancien:0, img:"reef33.jpg", size:"100 ml", votes:"450", famille:"Parfum Boisé, Épicé", top:"Safran, Poivre", coeur:"Romarin", base:"Oud" },
+      { nom:"Spicebomb Dark Leather", marque:"Viktor & Rolf", prix:85000, ancien:105000, img:"spicebomb.jpg", size:"100 ml", votes:"210", famille:"Parfum Cuiré, Épicé", top:"Poivre noir", coeur:"Cannelle, Cuir", base:"Tabac" },
+      { nom:"Erba Pura", marque:"Xerjoff", prix:165000, ancien:185000, img:"xerjoferbapura.jpg", size:"100 ml", votes:"1 200", famille:"Parfum Fruité, Ambré", top:"Agrumes", coeur:"Fruits méditerranéens", base:"Vanille & Musc" },
+      { nom:"The Most Wanted", marque:"Azzaro", prix:75000, ancien:105000, img:"azzaro.jpg", size:"100 ml", votes:"890", famille:"Parfum Ambré, Épicé", top:"Cardamome", coeur:"Toffee, Vanille", base:"Bois ambré" },
+      { nom:"Noir Al Majed Oud", marque:"Al Majed Oud", prix:55000, ancien:75000, img:"noiralmajed.jpg", size:"100 ml", votes:"180", famille:"Parfum Cuiré, Boisé", top:"Framboise, Iris", coeur:"Cuir, Bois", base:"Ambre" },
+      { nom:"Tabac Sahara", marque:"Guerlain", prix:125000, ancien:155000, img:"tabacsahara.jpg", size:"75 ml", votes:"240", famille:"Parfum Ambré, Épicé", top:"Encens", coeur:"Framboise", base:"Tabac, Myrrhe" },
+      { nom:"Black Opium", marque:"Yves Saint Laurent", prix:75000, ancien:85000, img:"blackopium.jpg", size:"90 ml", votes:"1 500", famille:"Parfum Gourmand, Oriental", top:"Café", coeur:"Fleur d'oranger", base:"Vanille" },
+      { nom:"Coco Mademoiselle", marque:"Chanel", prix:92000, ancien:0, img:"cocomademoiselle.jpg", size:"100 ml", votes:"2 400", famille:"Parfum Oriental, Frais", top:"Orange", coeur:"Rose, Litchi", base:"Patchouli, Vanille" },
+      { nom:"Althaïr", marque:"Parfums de Marly", prix:200000, ancien:250000, img:"althair.jpg", size:"125 ml", votes:"380", famille:"Parfum Gourmand, Épicé", top:"Bergamote", coeur:"Vanille", base:"Santal, Musc" },
+      { nom:"Enclave", marque:"Amouage", prix:245000, ancien:265000, img:"enclave.jpg", size:"100 ml", votes:"160", famille:"Parfum Ambré, Aromatique", top:"Menthe poivrée", coeur:"Résine oliban", base:"Ambre, Bois" },
+      { nom:"Lune Féline", marque:"Atelier des Ors", prix:225000, ancien:255000, img:"lunefeline.jpg", size:"100 ml", votes:"140", famille:"Parfum Gourmand, Ambré", top:"Vanille", coeur:"Ambre", base:"Bois" }
     ];
 
     function fmt(n) { return n.toLocaleString('fr-FR') + ' FCFA'; }
