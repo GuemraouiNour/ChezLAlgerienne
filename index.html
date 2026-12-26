@@ -22,64 +22,18 @@
     html { scroll-behavior: smooth; }
     body { background: var(--fond); color: var(--texte); font-family: 'Montserrat', sans-serif; font-size: 15px; overflow-x: hidden; }
 
-    .top-bar {
-      background: var(--bordeaux-degrade);
-      color: var(--blanc);
-      font-size: 13px;
-      padding: 11px 70px;
-      display: flex;
-      justify-content: center;
-      letter-spacing: 1px;
-      font-weight: 500;
-    }
-
-    header {
-      background: var(--blanc);
-      padding: 0 50px;
-      border-bottom: 1px solid #f0e4e4;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    .header-main {
-      display: grid;
-      grid-template-columns: 1fr 2.2fr 1fr;
-      align-items: center;
-      padding: 18px 0 14px;
-      gap: 20px;
-    }
-    .header-left { display: flex; align-items: center; gap: 12px; }
-    .logo-box { text-decoration: none; text-align: center; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+    .top-bar { background: var(--bordeaux-degrade); color: var(--blanc); font-size: 13px; padding: 11px 70px; display: flex; justify-content: center; letter-spacing: 1px; font-weight: 500; }
+    header { background: var(--blanc); padding: 0 50px; border-bottom: 1px solid #f0e4e4; position: sticky; top: 0; z-index: 1000; }
+    .header-main { display: grid; grid-template-columns: 1fr 2.2fr 1fr; align-items: center; padding: 18px 0 14px; gap: 20px; }
+    .logo-box { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
     .logo-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 700; letter-spacing: 6px; color: var(--bordeaux); }
     .logo-sub { font-size: 10px; letter-spacing: 4px; color: var(--bordeaux); margin-top: 4px; font-weight: 600; }
 
-    .header-search-center {
-      position: relative;
-      display: flex;
-      align-items: center;
-      border: 2px solid #eadcdc;
-      background: #faf6f6;
-      padding: 13px 22px;
-      border-radius: 50px;
-      width: 100%;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .header-search-center:focus-within {
-      border-color: var(--bordeaux);
-      box-shadow: 0 0 0 4px rgba(109, 20, 36, 0.08);
-    }
-    .header-search-center svg { width: 20px; height: 20px; color: var(--bordeaux); margin-right: 12px; flex-shrink: 0; }
-    .header-search-center input {
-      border: none; background: transparent; outline: none;
-      font-family: 'Montserrat', sans-serif; font-size: 16px; color: var(--texte); width: 100%;
-    }
+    .header-search-center { position: relative; display: flex; align-items: center; border: 2px solid #eadcdc; background: #faf6f6; padding: 13px 22px; border-radius: 50px; width: 100%; }
+    .header-search-center svg { width: 20px; height: 20px; color: var(--bordeaux); margin-right: 12px; }
+    .header-search-center input { border: none; background: transparent; outline: none; font-size: 16px; width: 100%; }
 
-    .search-suggestions {
-      position: absolute; top: calc(100% + 10px); left: 0; width: 100%;
-      background: #fff; border: 1px solid #eadcdc; border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(74, 10, 20, 0.16);
-      max-height: 360px; overflow-y: auto; z-index: 2000; display: none;
-    }
+    .search-suggestions { position: absolute; top: calc(100% + 10px); left: 0; width: 100%; background: #fff; border: 1px solid #eadcdc; border-radius: 12px; box-shadow: 0 16px 40px rgba(74,10,20,0.16); max-height: 360px; overflow-y: auto; z-index: 2000; display: none; }
     .search-suggestions.open { display: block; }
     .search-suggestion-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; border-bottom: 1px solid #f7f0f0; }
     .search-suggestion-item:hover { background: #faf4f5; }
@@ -91,121 +45,61 @@
     .search-no-found { padding: 16px; font-size: 14px; color: #777; text-align: center; }
 
     .header-right { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
-    .glass-icon {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px);
-      border: 1px solid rgba(109, 20, 36, 0.2);
-      box-shadow: 0 6px 18px rgba(109, 20, 36, 0.12);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--bordeaux); transition: transform 0.2s; cursor: pointer; text-decoration: none;
-    }
-    .glass-icon:hover { transform: translateY(-2px); }
+    .glass-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.55); border: 1px solid rgba(109,20,36,0.2); display: flex; align-items: center; justify-content: center; color: var(--bordeaux); text-decoration: none; }
     .glass-icon svg { width: 22px; height: 22px; }
-
-    .cart-btn {
-      position: relative; background: var(--bordeaux); color: #fff; border: none;
-      padding: 11px 18px; border-radius: 50px; display: flex; align-items: center; gap: 8px;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-    }
+    .cart-btn { background: var(--bordeaux); color: #fff; border: none; padding: 11px 18px; border-radius: 50px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .cart-count { background: #fff; color: var(--bordeaux); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 50px; }
 
     nav { border-top: 1px solid #f5ebeb; }
-    nav ul { list-style: none; display: flex; justify-content: center; gap: 38px; align-items: center; flex-wrap: wrap; }
-    nav > ul > li > a {
-      display: block; text-decoration: none; color: var(--texte);
-      font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-      padding: 17px 0; position: relative; transition: color 0.2s;
-    }
-    nav > ul > li > a:hover, nav > ul > li > a.active { color: var(--bordeaux); }
-    nav > ul > li > a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; background: var(--bordeaux); }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 38px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--texte); font-size: 15px; font-weight: 600; text-transform: uppercase; padding: 17px 0; display: block; position: relative; }
+    nav a:hover, nav a.active { color: var(--bordeaux); }
+    nav a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; background: var(--bordeaux); }
 
-    .has-megamenu { position: static; }
-    .megamenu { position: absolute; left: 0; right: 0; top: 100%; background: var(--blanc); border-top: 1px solid #efe6e6; border-bottom: 2px solid var(--bordeaux); box-shadow: 0 18px 35px rgba(0,0,0,0.08); display: none; padding: 40px 70px 44px; z-index: 999; }
-    .has-megamenu:hover .megamenu { display: block; }
-    .megamenu-inner { max-width: 1250px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 50px; }
-    .mega-left h4, .mega-right h4 { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 16px; }
-    .mega-left a.mega-all { display: inline-block; text-decoration: none; color: var(--texte); font-size: 14px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding-bottom: 6px; border-bottom: 2px solid var(--bordeaux); }
-    .olfactive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
-    .olfactive-grid a { text-decoration: none; color: #444; font-size: 15px; }
-    .olfactive-grid a:hover { color: var(--bordeaux); }
-
-    /* HERO */
-    .hero-full { position: relative; width: 100%; height: 75vh; min-height: 500px; background-color: #111; overflow: hidden; display: flex; align-items: center; }
-    .hero-full img.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; filter: grayscale(100%) brightness(1.1) contrast(1.02); z-index: 1; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.00) 70%); z-index: 2; }
-    .hero-content { position: relative; z-index: 3; max-width: 680px; padding: 0 70px; color: var(--blanc); text-shadow: 0 2px 12px rgba(0,0,0,0.45); }
-    .hero-tag { font-size: 13px; font-weight: 600; letter-spacing: 2.5px; color: #f0f0f0; text-transform: uppercase; margin-bottom: 14px; }
-    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 92px; font-weight: 600; color: var(--blanc); letter-spacing: 8px; line-height: 1; margin-bottom: 16px; }
-    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; color: var(--blanc); line-height: 1.15; margin-bottom: 18px; }
+    .hero-full { position: relative; width: 100%; height: 75vh; min-height: 500px; background: #111; overflow: hidden; display: flex; align-items: center; }
+    .hero-full img.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; filter: grayscale(100%) brightness(1.1); z-index: 1; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0) 70%); z-index: 2; }
+    .hero-content { position: relative; z-index: 3; max-width: 680px; padding: 0 70px; color: #fff; }
+    .hero-tag { font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px; }
+    .hero-brand { font-family: 'Cormorant Garamond', serif; font-size: 92px; font-weight: 600; letter-spacing: 8px; margin-bottom: 16px; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; line-height: 1.15; margin-bottom: 18px; }
     .hero-title em { font-style: italic; }
-    .hero-text { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.92); line-height: 1.8; margin-bottom: 30px; }
-    .btn-decouvrir { display: inline-flex; align-items: center; gap: 12px; background: var(--blanc); color: var(--bordeaux); text-decoration: none; font-size: 15px; font-weight: 700; padding: 16px 32px; border-radius: 4px; transition: all 0.25s; text-shadow: none; }
-    .btn-decouvrir:hover { background: #f0e4e6; transform: translateY(-2px); }
+    .hero-text { font-size: 16px; font-weight: 300; line-height: 1.8; margin-bottom: 30px; }
+    .btn-decouvrir { display: inline-flex; gap: 12px; background: #fff; color: var(--bordeaux); text-decoration: none; font-size: 15px; font-weight: 700; padding: 16px 32px; border-radius: 4px; }
 
-    /* PAIEMENT */
-    .payment-strip { background: #fff; border-bottom: 1px solid #eee5e5; padding: 14px 70px; display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: #444; }
-    .payment-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid #e5d5d5; border-radius: 6px; background: #fcf9f9; font-weight: 700; color: var(--bordeaux); }
+    .payment-strip { background: #fff; border-bottom: 1px solid #eee5e5; padding: 14px 70px; display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap; font-size: 14px; color: #444; }
+    .payment-badge { padding: 8px 16px; border: 1px solid #e5d5d5; border-radius: 6px; background: #fcf9f9; font-weight: 700; color: var(--bordeaux); }
 
-    /* FEATURES */
     .elegance-line { max-width: 1300px; margin: 0 auto; padding: 22px 40px 0; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bordeaux); display: flex; align-items: center; gap: 10px; font-weight: 600; }
     .elegance-line::before { content: ''; width: 28px; height: 1.5px; background: var(--bordeaux); }
-    .features-bar { background: var(--blanc); border-top: 1px solid #f3ebeb; border-bottom: 1px solid #f3ebeb; margin-top: 18px; padding: 30px 70px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+    .features-bar { background: #fff; border-top: 1px solid #f3ebeb; border-bottom: 1px solid #f3ebeb; margin-top: 18px; padding: 30px 70px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .feature-item { display: flex; align-items: center; gap: 14px; padding-right: 18px; border-right: 1px solid #eee5e5; }
     .feature-item:last-child { border-right: none; }
-    .feature-icon { color: var(--bordeaux); flex-shrink: 0; }
+    .feature-icon { color: var(--bordeaux); }
     .feature-icon svg { width: 28px; height: 28px; }
     .feature-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
     .feature-text p { font-size: 13px; color: #666; }
 
-    /* CATÉGORIES */
     .categories-section { max-width: 1300px; margin: 0 auto; padding: 65px 40px 30px; }
     .section-header-center { text-align: center; margin-bottom: 38px; }
     .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; margin-bottom: 8px; }
     .section-title { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 600; color: var(--bordeaux); margin-bottom: 8px; }
     .section-subtitle { font-size: 15px; color: #666; }
     .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
-    .cat-card { background: var(--blanc); border: 1px solid #f0e4e4; border-radius: 8px; padding: 36px 20px; text-align: center; text-decoration: none; color: var(--texte); transition: all 0.3s ease; }
-    .cat-card:hover { background: var(--bordeaux); color: var(--blanc); transform: translateY(-5px); box-shadow: 0 14px 30px rgba(91,14,26,0.18); }
+    .cat-card { background: #fff; border: 1px solid #f0e4e4; border-radius: 8px; padding: 36px 20px; text-align: center; text-decoration: none; color: var(--texte); transition: all 0.3s; }
+    .cat-card:hover { background: var(--bordeaux); color: #fff; transform: translateY(-5px); }
     .cat-card .cat-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
     .cat-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; margin-bottom: 6px; }
     .cat-card p { font-size: 13px; opacity: 0.85; }
 
-    /* MARQUES AVEC LOGOS (GRILLE 5 COLONNES COMME LA CAPTURE) */
     .brands-section { background: #fff; border-top: 1px solid #f3ebeb; border-bottom: 1px solid #f3ebeb; padding: 60px 70px 50px; text-align: center; }
-    .brands-logo-grid {
-      max-width: 1250px;
-      margin: 36px auto 24px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 28px 36px;
-      align-items: center;
-      justify-items: center;
-    }
-    .brand-logo-card {
-      width: 100%;
-      height: 115px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 20px;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: transform 0.2s, opacity 0.2s;
-    }
+    .brands-logo-grid { max-width: 1250px; margin: 36px auto 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 36px; align-items: center; justify-items: center; }
+    .brand-logo-card { width: 100%; height: 115px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 14px 20px; text-decoration: none; transition: transform 0.2s; }
     .brand-logo-card:hover { transform: translateY(-3px); opacity: 0.85; }
     .brand-logo-card img { max-width: 100%; max-height: 72px; object-fit: contain; }
-    .brand-fallback {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--bordeaux);
-      text-transform: uppercase;
-      text-align: center;
-    }
+    .brand-fallback { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 700; letter-spacing: 1.5px; color: var(--bordeaux); text-transform: uppercase; text-align: center; }
 
-    /* PROMOTIONS SLIDER */
     .promo-slider-section { max-width: 1300px; margin: 0 auto; padding: 40px 40px 20px; }
     .promo-slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
     .slider-arrows { display: flex; gap: 10px; }
@@ -215,10 +109,9 @@
     .promo-slider-track::-webkit-scrollbar { height: 6px; }
     .promo-slider-track::-webkit-scrollbar-thumb { background: #d9c5c5; border-radius: 3px; }
 
-    /* GRILLE 4 PARFUMS PAR LIGNE */
     .signature-section { max-width: 1300px; margin: 0 auto; padding: 50px 40px; }
     .sig-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; }
-    .sig-link { text-decoration: none; color: var(--bordeaux); font-size: 14px; font-weight: 700; border-bottom: 1.5px solid var(--bordeaux); padding-bottom: 4px; display: inline-flex; align-items: center; gap: 6px; }
+    .sig-link { text-decoration: none; color: var(--bordeaux); font-size: 14px; font-weight: 700; border-bottom: 1.5px solid var(--bordeaux); padding-bottom: 4px; }
     .sig-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 
     .sig-card { background: #fff; border: 1px solid #f0e8e8; border-radius: 4px; overflow: hidden; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; }
@@ -226,13 +119,11 @@
     .sig-card-top { background: var(--img-bg); height: 260px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 18px; }
     .sig-card-top img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.35s ease; }
     .sig-card:hover .sig-card-top img { transform: scale(1.06); }
-
     .promo-badge { position: absolute; top: 12px; left: 12px; background: #420a13; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 2px; }
     .new-badge { position: absolute; top: 12px; right: 12px; background: #111; color: #fff; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 2px; text-transform: uppercase; }
     .sig-card-family { position: absolute; bottom: 10px; left: 14px; font-size: 12px; font-style: italic; color: #555; }
-
     .sig-card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
-    .sig-card-body h3 { font-size: 15px; font-weight: 700; color: #111; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.4px; }
+    .sig-card-body h3 { font-size: 15px; font-weight: 700; color: #111; text-transform: uppercase; margin-bottom: 4px; }
     .sig-card-brand { font-size: 12px; color: #555; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
     .sig-card-stars { font-size: 14px; color: var(--or); letter-spacing: 1px; margin-bottom: 8px; }
     .sig-card-stars span { color: #555; font-size: 12px; margin-left: 4px; }
@@ -243,9 +134,7 @@
     .sig-note-col span { display: block; font-size: 10px; font-weight: 700; color: #333; text-transform: uppercase; margin-bottom: 2px; }
     .sig-note-col p { font-size: 11px; color: #666; line-height: 1.3; }
     .add-cart-btn { margin-top: 12px; background: var(--bordeaux); color: #fff; border: none; padding: 10px; border-radius: 3px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .add-cart-btn:hover { background: var(--bordeaux-clair); }
 
-    /* PANIER */
     .cart-drawer { position: fixed; top: 0; right: -420px; width: 400px; height: 100vh; background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,0.15); z-index: 3000; transition: right 0.3s ease; display: flex; flex-direction: column; padding: 24px; }
     .cart-drawer.open { right: 0; }
     .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
@@ -255,30 +144,27 @@
     .cart-item { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f2eaea; padding-bottom: 10px; }
     .cart-item img { width: 50px; height: 50px; object-fit: contain; background: var(--img-bg); border-radius: 4px; }
     .cart-item-info { flex-grow: 1; }
-    .cart-item-name { font-size: 13px; font-weight: 700; color: #111; }
+    .cart-item-name { font-size: 13px; font-weight: 700; }
     .cart-item-price { font-size: 13px; color: var(--bordeaux); font-weight: 700; }
     .cart-item-remove { background: none; border: none; color: #b00; cursor: pointer; font-size: 16px; }
     .cart-footer { padding-top: 14px; border-top: 1px solid #eee; }
     .cart-total { font-size: 16px; font-weight: 700; color: var(--bordeaux); margin-bottom: 12px; display: flex; justify-content: space-between; }
-    .cart-wa-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .cart-wa-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; }
 
-    /* FOOTER */
-    .footer-top-note { text-align: center; font-size: 12px; color: #888; padding: 18px 20px; background: var(--blanc); border-bottom: 1px solid #f3ebeb; }
-    .footer-banner { background: var(--bordeaux-degrade); color: var(--blanc); padding: 44px 70px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-top-note { text-align: center; font-size: 12px; color: #888; padding: 18px 20px; background: #fff; border-bottom: 1px solid #f3ebeb; }
+    .footer-banner { background: var(--bordeaux-degrade); color: #fff; padding: 44px 70px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
     .footer-banner-left h3 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 500; margin-bottom: 6px; }
     .footer-banner-left p { font-size: 14px; color: rgba(255,255,255,0.85); }
-    .footer-banner-right { color: var(--blanc); text-decoration: none; font-size: 15px; font-weight: 600; }
+    .footer-banner-right { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
     .footer-main { background: var(--fond-footer); padding: 55px 70px 45px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; max-width: 1300px; margin: 0 auto; }
-    .footer-col-brand .logo-title { font-size: 34px; letter-spacing: 4px; display: inline-block; }
-    .footer-col-brand .logo-sub { font-size: 8px; letter-spacing: 2.5px; margin-top: 2px; margin-bottom: 18px; }
+    .footer-col-brand .logo-title { font-size: 34px; }
+    .footer-col-brand .logo-sub { font-size: 8px; margin-bottom: 18px; }
     .footer-col-brand p { font-size: 14px; color: var(--gris); line-height: 1.8; }
-    .footer-col h4 { font-size: 15px; font-weight: 700; color: var(--texte); margin-bottom: 16px; }
+    .footer-col h4 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 10px; }
     .footer-col a { text-decoration: none; color: #555; font-size: 14px; }
-    .footer-col a:hover { color: var(--bordeaux); }
-
-    .floating-btn { position: fixed; bottom: 24px; right: 24px; background: #25D366; color: var(--blanc); text-decoration: none; padding: 14px 24px; border-radius: 50px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 25px rgba(37,211,102,0.4); z-index: 999; }
+    .floating-btn { position: fixed; bottom: 24px; right: 24px; background: #25D366; color: #fff; text-decoration: none; padding: 14px 24px; border-radius: 50px; font-size: 14px; font-weight: 700; z-index: 999; }
 
     @media (max-width: 1100px) {
       .header-main { grid-template-columns: 1fr auto; }
@@ -301,69 +187,32 @@
 
   <header>
     <div class="header-main">
-      <div class="header-left">
-        <a href="index.html" class="logo-box">
-          <span class="logo-title">AMOUR</span>
-          <span class="logo-sub">PARFUMERIE</span>
-        </a>
-      </div>
-
+      <a href="index.html" class="logo-box"><span class="logo-title">AMOUR</span><span class="logo-sub">PARFUMERIE</span></a>
       <div class="header-search-center">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="searchInput" placeholder="Rechercher un parfum, une marque..." autocomplete="off">
         <div id="searchSuggestions" class="search-suggestions"></div>
       </div>
-
       <div class="header-right">
-        <a href="https://www.instagram.com/amour_niger?gwpx=MTQ2dnR6M3NwM2VvMA%3D%3D&utm_source=qr" target="_blank" class="glass-icon" title="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a href="https://wa.me/22789004343" target="_blank" class="glass-icon" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.88 11.88 0 0 0 12.05 0C5.45 0 .08 5.37.08 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.93 11.93 0 0 0 5.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.51-8.42z"/></svg>
-        </a>
-        <button class="cart-btn" onclick="toggleCart()">
-          🛒 Panier <span class="cart-count" id="cartCount">0</span>
-        </button>
+        <a href="https://www.instagram.com/amour_niger" target="_blank" class="glass-icon">📷</a>
+        <a href="https://wa.me/22789004343" target="_blank" class="glass-icon">💬</a>
+        <button class="cart-btn" onclick="toggleCart()">🛒 Panier <span class="cart-count" id="cartCount">0</span></button>
       </div>
     </div>
-
     <nav>
       <ul>
         <li><a href="index.html" class="active">Accueil</a></li>
-        <li class="has-megamenu">
-          <a href="parfums.html">Parfums ▾</a>
-          <div class="megamenu"><div class="megamenu-inner">
-            <div class="mega-left"><h4>Trouvez votre parfum</h4><a href="parfums.html" class="mega-all">Tous les parfums</a></div>
-            <div class="mega-right"><h4>Familles Olfactives</h4><div class="olfactive-grid">
-              <a href="parfums.html">Parfums Ambrés</a><a href="parfums.html">Parfums Fruités</a><a href="parfums.html">Parfums Aquatiques</a>
-              <a href="parfums.html">Parfums Gourmands</a><a href="parfums.html">Parfums Aromatiques</a><a href="parfums.html">Parfums Boisés</a>
-              <a href="parfums.html">Parfums Cuirés</a><a href="parfums.html">Parfums Orientaux</a><a href="parfums.html">Parfums Floraux</a>
-              <a href="parfums.html">Parfums Musqués</a><a href="parfums.html">Parfums Oud</a><a href="parfums.html">Parfums Épicés</a>
-            </div></div>
-          </div></div>
-        </li>
+        <li><a href="parfums.html">Parfums</a></li>
         <li><a href="homme.html">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
         <li><a href="coffrets.html">Coffrets</a></li>
         <li><a href="guide-cadeaux.html">🎁 Guide Cadeaux</a></li>
         <li><a href="promotions.html">Promotions</a></li>
-        <li class="has-megamenu">
-          <a href="marques.html">Marques ▾</a>
-          <div class="megamenu"><div class="megamenu-inner">
-            <div class="mega-left"><h4>Nos maisons</h4><a href="marques.html" class="mega-all">Toutes les marques</a></div>
-            <div class="mega-right"><h4>Maisons de Parfums</h4><div class="olfactive-grid">
-              <a href="parfums.html?marque=Paco%20Rabanne">Paco Rabanne</a><a href="parfums.html?marque=Xerjoff">Xerjoff</a><a href="parfums.html?marque=Amouage">Amouage</a>
-              <a href="parfums.html?marque=Nishane">Nishane</a><a href="parfums.html?marque=Hugo%20Boss">Hugo Boss</a><a href="parfums.html?marque=Guerlain">Guerlain</a>
-              <a href="parfums.html?marque=Chanel">Chanel</a><a href="parfums.html?marque=Dior">Dior</a><a href="parfums.html?marque=Yves%20Saint%20Laurent">Yves Saint Laurent</a>
-              <a href="parfums.html?marque=Clive%20Christian">Clive Christian</a><a href="parfums.html?marque=Parfums%20de%20Marly">Parfums de Marly</a><a href="parfums.html?marque=Assaf">Assaf</a>
-            </div></div>
-          </div></div>
-        </li>
+        <li><a href="marques.html">Marques</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- HERO -->
   <section class="hero-full">
     <img src="couple.jpg" alt="Amour" class="bg-photo">
     <div class="hero-overlay"></div>
@@ -371,16 +220,11 @@
       <p class="hero-tag">UNE SIGNATURE. UNE ÉMOTION.</p>
       <h1 class="hero-brand">AMOUR</h1>
       <h2 class="hero-title">Le parfum de<br><em>votre histoire.</em></h2>
-      <p class="hero-text">
-        Il y a des parfums que l'on porte.<br>
-        Et ceux qui font partie de nous.<br>
-        Trouvez celui qui vous ressemble.
-      </p>
+      <p class="hero-text">Il y a des parfums que l'on porte.<br>Et ceux qui font partie de nous.<br>Trouvez celui qui vous ressemble.</p>
       <a href="parfums.html" class="btn-decouvrir">Découvrir nos parfums →</a>
     </div>
   </section>
 
-  <!-- PAIEMENT -->
   <div class="payment-strip">
     <span>Paiement sécurisé & livraison :</span>
     <span class="payment-badge">💳 Amana</span>
@@ -390,27 +234,13 @@
 
   <div class="elegance-line">L'ÉLÉGANCE SE RESSENT. L'AMOUR SE PORTE.</div>
 
-  <!-- 4 AVANTAGES -->
   <div class="features-bar">
-    <div class="feature-item">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg></div>
-      <div class="feature-text"><h4>Parfums 100% authentiques</h4><p>Des fragrances originales et vérifiées</p></div>
-    </div>
-    <div class="feature-item">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-      <div class="feature-text"><h4>Livraison estimée à une semaine</h4><p>Expédition suivie et soignée</p></div>
-    </div>
-    <div class="feature-item">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-      <div class="feature-text"><h4>Conseil personnalisé WhatsApp</h4><p>Un échange simple et sur mesure</p></div>
-    </div>
-    <div class="feature-item">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-      <div class="feature-text"><h4>Service client à votre écoute</h4><p>Des conseils pour bien choisir</p></div>
-    </div>
+    <div class="feature-item"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg></div><div class="feature-text"><h4>Parfums 100% authentiques</h4><p>Des fragrances originales et vérifiées</p></div></div>
+    <div class="feature-item"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="feature-text"><h4>Livraison estimée à une semaine</h4><p>Expédition suivie et soignée</p></div></div>
+    <div class="feature-item"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="feature-text"><h4>Conseil personnalisé WhatsApp</h4><p>Un échange simple et sur mesure</p></div></div>
+    <div class="feature-item"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="feature-text"><h4>Service client à votre écoute</h4><p>Des conseils pour bien choisir</p></div></div>
   </div>
 
-  <!-- CATÉGORIES -->
   <section class="categories-section">
     <div class="section-header-center">
       <p class="section-tag">EXPLOREZ NOS UNIVERS</p>
@@ -426,88 +256,32 @@
     </div>
   </section>
 
-  <!-- MARQUES AVEC LOGOS (grille 5 colonnes) -->
   <section class="brands-section">
     <p class="section-tag">LES PLUS GRANDES MAISONS</p>
     <h2 class="section-title">Nos marques</h2>
-
     <div class="brands-logo-grid">
-      <a href="parfums.html?marque=French%20Avenue" class="brand-logo-card">
-        <img src="logo-french-avenue.png" alt="French Avenue" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">French Avenue</span>
-      </a>
-      <a href="parfums.html?marque=Ahmed%20Al%20Maghribi" class="brand-logo-card">
-        <img src="logo-ahmed-almaghribi.png" alt="Ahmed Al Maghribi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Ahmed Al Maghribi</span>
-      </a>
-      <a href="parfums.html?marque=Khadlaj" class="brand-logo-card">
-        <img src="logo-khadlaj.png" alt="Khadlaj" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Khadlaj</span>
-      </a>
-      <a href="parfums.html?marque=Rayhaan" class="brand-logo-card">
-        <img src="logo-rayhaan.png" alt="Rayhaan" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Rayhaan</span>
-      </a>
-      <a href="parfums.html?marque=Riiffs" class="brand-logo-card">
-        <img src="logo-riiffs.png" alt="Riiffs Parfums" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Riiffs Parfums</span>
-      </a>
-
-      <a href="parfums.html?marque=Jean%20Paul%20Gaultier" class="brand-logo-card">
-        <img src="logo-jean-paul-gaultier.png" alt="Jean Paul Gaultier" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Jean Paul Gaultier</span>
-      </a>
-      <a href="parfums.html?marque=Nusuk" class="brand-logo-card">
-        <img src="logo-nusuk.png" alt="Nusuk" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Nusuk</span>
-      </a>
-      <a href="parfums.html?marque=Cerruti%201881" class="brand-logo-card">
-        <img src="logo-cerruti-1881.png" alt="Cerruti 1881" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Cerruti 1881</span>
-      </a>
-      <a href="parfums.html?marque=David%20Walker" class="brand-logo-card">
-        <img src="logo-david-walker.png" alt="David Walker" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">David Walker</span>
-      </a>
-      <a href="parfums.html?marque=Azzaro" class="brand-logo-card">
-        <img src="logo-azzaro.png" alt="Azzaro" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Azzaro</span>
-      </a>
-
-      <a href="parfums.html?marque=Maison%20Crivelli" class="brand-logo-card">
-        <img src="logo-maison-crivelli.png" alt="Maison Crivelli" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Maison Crivelli</span>
-      </a>
-      <a href="parfums.html?marque=Guerlain" class="brand-logo-card">
-        <img src="logo-guerlain.png" alt="Guerlain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Guerlain</span>
-      </a>
-      <a href="parfums.html?marque=Almas" class="brand-logo-card">
-        <img src="logo-almas.png" alt="Almas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Almas</span>
-      </a>
-      <a href="parfums.html?marque=Roja%20Parfums" class="brand-logo-card">
-        <img src="logo-roja.png" alt="Roja Parfums" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Roja Parfums</span>
-      </a>
-      <a href="parfums.html?marque=Goldfield%20%26%20Banks" class="brand-logo-card">
-        <img src="logo-goldfield-banks.png" alt="Goldfield & Banks" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="brand-fallback" style="display:none;">Goldfield & Banks</span>
-      </a>
+      <a href="parfums.html?marque=French%20Avenue" class="brand-logo-card"><img src="logo-french-avenue.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">French Avenue</span></a>
+      <a href="parfums.html?marque=Ahmed%20Al%20Maghribi" class="brand-logo-card"><img src="logo-ahmed-almaghribi.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Ahmed Al Maghribi</span></a>
+      <a href="parfums.html?marque=Khadlaj" class="brand-logo-card"><img src="logo-khadlaj.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Khadlaj</span></a>
+      <a href="parfums.html?marque=Rayhaan" class="brand-logo-card"><img src="logo-rayhaan.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Rayhaan</span></a>
+      <a href="parfums.html?marque=Riiffs" class="brand-logo-card"><img src="logo-riiffs.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Riiffs Parfums</span></a>
+      <a href="parfums.html?marque=Jean%20Paul%20Gaultier" class="brand-logo-card"><img src="logo-jean-paul-gaultier.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Jean Paul Gaultier</span></a>
+      <a href="parfums.html?marque=Nusuk" class="brand-logo-card"><img src="logo-nusuk.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Nusuk</span></a>
+      <a href="parfums.html?marque=Cerruti%201881" class="brand-logo-card"><img src="logo-cerruti-1881.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Cerruti 1881</span></a>
+      <a href="parfums.html?marque=David%20Walker" class="brand-logo-card"><img src="logo-david-walker.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">David Walker</span></a>
+      <a href="parfums.html?marque=Azzaro" class="brand-logo-card"><img src="logo-azzaro.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Azzaro</span></a>
+      <a href="parfums.html?marque=Maison%20Crivelli" class="brand-logo-card"><img src="logo-maison-crivelli.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Maison Crivelli</span></a>
+      <a href="parfums.html?marque=Guerlain" class="brand-logo-card"><img src="logo-guerlain.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Guerlain</span></a>
+      <a href="parfums.html?marque=Almas" class="brand-logo-card"><img src="logo-almas.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Almas</span></a>
+      <a href="parfums.html?marque=Roja%20Parfums" class="brand-logo-card"><img src="logo-roja.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Roja Parfums</span></a>
+      <a href="parfums.html?marque=Goldfield%20%26%20Banks" class="brand-logo-card"><img src="logo-goldfield-banks.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Goldfield & Banks</span></a>
     </div>
-
-    <div style="margin-top: 18px;">
-      <a href="marques.html" class="sig-link">Toutes nos marques ↗</a>
-    </div>
+    <a href="marques.html" class="sig-link">Toutes nos marques ↗</a>
   </section>
 
-  <!-- PROMOTIONS SLIDER -->
   <section class="promo-slider-section">
     <div class="promo-slider-header">
-      <div>
-        <p class="section-tag">OFFRES EXCEPTIONNELLES</p>
-        <h2 class="section-title" style="margin-bottom:0;">Promotions</h2>
-      </div>
+      <div><p class="section-tag">OFFRES EXCEPTIONNELLES</p><h2 class="section-title" style="margin-bottom:0;">Promotions</h2></div>
       <div class="slider-arrows">
         <button class="slider-arrow" onclick="scrollPromo(-1)">‹</button>
         <button class="slider-arrow" onclick="scrollPromo(1)">›</button>
@@ -516,43 +290,22 @@
     <div class="promo-slider-track" id="promoSliderTrack"></div>
   </section>
 
-  <!-- BEST SELLERS -->
   <section class="signature-section">
-    <div class="sig-header">
-      <div>
-        <p class="section-tag">DES RENCONTRES OLFACTIVES</p>
-        <h2 class="section-title">Best Sellers</h2>
-        <p class="section-subtitle">Quatre signatures incontournables qui marquent les esprits.</p>
-      </div>
-      <a href="parfums.html" class="sig-link">Toute la collection ↗</a>
-    </div>
+    <div class="sig-header"><div><p class="section-tag">DES RENCONTRES OLFACTIVES</p><h2 class="section-title">Best Sellers</h2><p class="section-subtitle">Quatre signatures incontournables.</p></div><a href="parfums.html" class="sig-link">Toute la collection ↗</a></div>
     <div class="sig-grid" id="bestSellersGrid"></div>
   </section>
 
-  <!-- NOUVEAUTÉS -->
-  <section class="signature-section" style="padding-top: 0;">
-    <div class="sig-header">
-      <div>
-        <p class="section-tag">DERNIÈRES ARRIVÉES</p>
-        <h2 class="section-title">Nouveautés</h2>
-        <p class="section-subtitle">Les 4 dernières fragrances ajoutées à la collection.</p>
-      </div>
-      <a href="promotions.html" class="sig-link">Voir les offres ↗</a>
-    </div>
+  <section class="signature-section" style="padding-top:0;">
+    <div class="sig-header"><div><p class="section-tag">DERNIÈRES ARRIVÉES</p><h2 class="section-title">Nouveautés</h2><p class="section-subtitle">Les 4 dernières fragrances ajoutées.</p></div><a href="promotions.html" class="sig-link">Voir les offres ↗</a></div>
     <div class="sig-grid" id="newArrivalsGrid"></div>
   </section>
 
-  <!-- PANIER -->
   <div class="cart-drawer" id="cartDrawer">
     <div class="cart-header"><h3>🛒 Votre Panier</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
     <div class="cart-items" id="cartItems"></div>
-    <div class="cart-footer">
-      <div class="cart-total"><span>Total :</span><span id="cartTotal">0 FCFA</span></div>
-      <button class="cart-wa-btn" onclick="sendCartToWhatsApp()">📲 Commander sur WhatsApp</button>
-    </div>
+    <div class="cart-footer"><div class="cart-total"><span>Total :</span><span id="cartTotal">0 FCFA</span></div><button class="cart-wa-btn" onclick="sendCartToWhatsApp()">📲 Commander sur WhatsApp</button></div>
   </div>
 
-  <!-- FOOTER -->
   <div class="footer-top-note">* Délai indicatif, sans garantie de date de livraison.</div>
   <div class="footer-banner">
     <div class="footer-banner-left"><h3>Un peu d'AMOUR, au quotidien.</h3><p>Les parfums, les inspirations et les nouvelles de la maison.</p></div>
@@ -565,22 +318,22 @@
     <div class="footer-col"><h4>Restons proches</h4><ul><li><a href="https://www.instagram.com/amour_niger" target="_blank">@amour_niger</a></li></ul></div>
   </footer>
 
-  <a href="https://wa.me/22789004343?text=Bonjour%20AMOUR%2C%20je%20souhaite%20un%20conseil%20pour%20choisir%20un%20parfum." target="_blank" class="floating-btn">💬 Un conseil ?</a>
+  <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Un conseil ?</a>
 
   <script>
     const ALL_PRODUCTS = [
-      { nom: "Pure XS", marque: "Paco Rabanne", prix: 65000, ancien: 85000, img: "purexshommepacorabanne.jpg", size: "100 ml", rating: "4.0", votes: "3 604", famille: "Parfum Épicé, Boisé", top: "Gingembre, Poivre", coeur: "Vanille", base: "Myrrhe" },
-      { nom: "Reef 33", marque: "Reef Perfumes", prix: 55000, ancien: 0, img: "reef33.jpg", size: "100 ml", rating: "4.5", votes: "450", famille: "Parfum Boisé, Épicé", top: "Safran, Poivre", coeur: "Romarin", base: "Oud" },
-      { nom: "Spicebomb Dark Leather", marque: "Viktor & Rolf", prix: 85000, ancien: 105000, img: "spicebomb.jpg", size: "100 ml", rating: "4.5", votes: "210", famille: "Parfum Cuiré, Épicé", top: "Poivre noir", coeur: "Cannelle, Cuir", base: "Tabac" },
-      { nom: "Erba Pura", marque: "Xerjoff", prix: 165000, ancien: 185000, img: "xerjoferbapura.jpg", size: "100 ml", rating: "5.0", votes: "1 200", famille: "Parfum Fruité, Ambré", top: "Agrumes", coeur: "Fruits méditerranéens", base: "Vanille & Musc" },
-      { nom: "The Most Wanted", marque: "Azzaro", prix: 75000, ancien: 105000, img: "azzaro.jpg", size: "100 ml", rating: "4.5", votes: "890", famille: "Parfum Ambré, Épicé", top: "Cardamome", coeur: "Toffee, Vanille", base: "Bois ambré" },
-      { nom: "Noir Al Majed Oud", marque: "Al Majed Oud", prix: 55000, ancien: 75000, img: "noiralmajed.jpg", size: "100 ml", rating: "4.3", votes: "180", famille: "Parfum Cuiré, Boisé", top: "Framboise, Iris", coeur: "Cuir, Bois", base: "Ambre" },
-      { nom: "Tabac Sahara", marque: "Guerlain", prix: 125000, ancien: 155000, img: "tabacsahara.jpg", size: "75 ml", rating: "5.0", votes: "240", famille: "Parfum Ambré, Épicé", top: "Encens", coeur: "Framboise", base: "Tabac, Myrrhe" },
-      { nom: "Black Opium", marque: "Yves Saint Laurent", prix: 75000, ancien: 85000, img: "blackopium.jpg", size: "90 ml", rating: "5.0", votes: "1 500", famille: "Parfum Gourmand, Oriental", top: "Café", coeur: "Fleur d'oranger", base: "Vanille" },
-      { nom: "Coco Mademoiselle", marque: "Chanel", prix: 92000, ancien: 0, img: "cocomademoiselle.jpg", size: "100 ml", rating: "5.0", votes: "2 400", famille: "Parfum Oriental, Frais", top: "Orange", coeur: "Rose, Litchi", base: "Patchouli, Vanille" },
-      { nom: "Althaïr", marque: "Parfums de Marly", prix: 200000, ancien: 250000, img: "althair.jpg", size: "125 ml", rating: "5.0", votes: "380", famille: "Parfum Gourmand, Épicé", top: "Bergamote", coeur: "Vanille", base: "Santal, Musc" },
-      { nom: "Enclave", marque: "Amouage", prix: 245000, ancien: 265000, img: "enclave.jpg", size: "100 ml", rating: "5.0", votes: "160", famille: "Parfum Ambré, Aromatique", top: "Menthe poivrée", coeur: "Résine oliban", base: "Ambre, Bois" },
-      { nom: "Lune Féline", marque: "Atelier des Ors", prix: 225000, ancien: 255000, img: "lunefeline.jpg", size: "100 ml", rating: "5.0", votes: "140", famille: "Parfum Gourmand, Ambré", top: "Vanille", coeur: "Ambre", base: "Bois" }
+      { nom: "Pure XS", marque: "Paco Rabanne", prix: 65000, ancien: 85000, img: "purexshommepacorabanne.jpg", size: "100 ml", votes: "3 604", famille: "Parfum Épicé, Boisé", top: "Gingembre, Poivre", coeur: "Vanille", base: "Myrrhe" },
+      { nom: "Reef 33", marque: "Reef Perfumes", prix: 55000, ancien: 0, img: "reef33.jpg", size: "100 ml", votes: "450", famille: "Parfum Boisé, Épicé", top: "Safran, Poivre", coeur: "Romarin", base: "Oud" },
+      { nom: "Spicebomb Dark Leather", marque: "Viktor & Rolf", prix: 85000, ancien: 105000, img: "spicebomb.jpg", size: "100 ml", votes: "210", famille: "Parfum Cuiré, Épicé", top: "Poivre noir", coeur: "Cannelle, Cuir", base: "Tabac" },
+      { nom: "Erba Pura", marque: "Xerjoff", prix: 165000, ancien: 185000, img: "xerjoferbapura.jpg", size: "100 ml", votes: "1 200", famille: "Parfum Fruité, Ambré", top: "Agrumes", coeur: "Fruits méditerranéens", base: "Vanille & Musc" },
+      { nom: "The Most Wanted", marque: "Azzaro", prix: 75000, ancien: 105000, img: "azzaro.jpg", size: "100 ml", votes: "890", famille: "Parfum Ambré, Épicé", top: "Cardamome", coeur: "Toffee, Vanille", base: "Bois ambré" },
+      { nom: "Noir Al Majed Oud", marque: "Al Majed Oud", prix: 55000, ancien: 75000, img: "noiralmajed.jpg", size: "100 ml", votes: "180", famille: "Parfum Cuiré, Boisé", top: "Framboise, Iris", coeur: "Cuir, Bois", base: "Ambre" },
+      { nom: "Tabac Sahara", marque: "Guerlain", prix: 125000, ancien: 155000, img: "tabacsahara.jpg", size: "75 ml", votes: "240", famille: "Parfum Ambré, Épicé", top: "Encens", coeur: "Framboise", base: "Tabac, Myrrhe" },
+      { nom: "Black Opium", marque: "Yves Saint Laurent", prix: 75000, ancien: 85000, img: "blackopium.jpg", size: "90 ml", votes: "1 500", famille: "Parfum Gourmand, Oriental", top: "Café", coeur: "Fleur d'oranger", base: "Vanille" },
+      { nom: "Coco Mademoiselle", marque: "Chanel", prix: 92000, ancien: 0, img: "cocomademoiselle.jpg", size: "100 ml", votes: "2 400", famille: "Parfum Oriental, Frais", top: "Orange", coeur: "Rose, Litchi", base: "Patchouli, Vanille" },
+      { nom: "Althaïr", marque: "Parfums de Marly", prix: 200000, ancien: 250000, img: "althair.jpg", size: "125 ml", votes: "380", famille: "Parfum Gourmand, Épicé", top: "Bergamote", coeur: "Vanille", base: "Santal, Musc" },
+      { nom: "Enclave", marque: "Amouage", prix: 245000, ancien: 265000, img: "enclave.jpg", size: "100 ml", votes: "160", famille: "Parfum Ambré, Aromatique", top: "Menthe poivrée", coeur: "Résine oliban", base: "Ambre, Bois" },
+      { nom: "Lune Féline", marque: "Atelier des Ors", prix: 225000, ancien: 255000, img: "lunefeline.jpg", size: "100 ml", votes: "140", famille: "Parfum Gourmand, Ambré", top: "Vanille", coeur: "Ambre", base: "Bois" }
     ];
 
     function fmt(n) { return n.toLocaleString('fr-FR') + ' FCFA'; }
