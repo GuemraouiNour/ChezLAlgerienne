@@ -11,24 +11,53 @@
     body { background:var(--fond); color:var(--texte); font-family:'Montserrat',sans-serif; font-size:15px; }
     .top-bar { background:linear-gradient(135deg,#4a0a14,#6d1424 55%,#8f2436); color:#fff; font-size:13px; padding:11px 70px; display:flex; justify-content:center; }
     header { background:#fff; padding:0 60px; border-bottom:1px solid #f3ebeb; position:sticky; top:0; z-index:1000; }
-    .header-main { display:flex; justify-content:space-between; align-items:center; padding:16px 0 12px; }
+    .header-main { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
     .logo-title { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:700; letter-spacing:5px; color:var(--bordeaux); text-decoration:none; }
     .btn-header { background:var(--bordeaux); color:#fff; text-decoration:none; font-size:14px; font-weight:600; padding:12px 22px; border-radius:50px; }
     nav { border-top:1px solid #f7f0f0; }
     nav ul { list-style:none; display:flex; justify-content:center; gap:34px; flex-wrap:wrap; }
     nav a { text-decoration:none; color:#1f1f1f; font-size:14px; font-weight:600; text-transform:uppercase; padding:16px 0; display:block; }
-    nav a.active { color:var(--bordeaux); }
+    nav a.active { color:var(--bordeaux); border-bottom:2.5px solid var(--bordeaux); }
 
     .page-hero { background:#f7f1f1; text-align:center; padding:55px 20px 60px; }
     .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:600; color:var(--bordeaux); margin-bottom:10px; }
-    .content { max-width:1200px; margin:0 auto; padding:50px 30px 80px; }
-    .brands-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:20px; }
-    .brand-card {
-      background:#fff; border:1px solid #f0e4e4; border-radius:8px; padding:30px 16px;
-      text-align:center; font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700;
-      letter-spacing:1.5px; color:var(--bordeaux); text-decoration:none; transition:all 0.25s;
+    .content { max-width:1250px; margin:0 auto; padding:50px 30px 80px; }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
     }
-    .brand-card:hover { background:var(--bordeaux); color:#fff; transform:translateY(-4px); }
+    .brand-card {
+      background: #fff;
+      border: 1px solid #f0e4e4;
+      border-radius: 8px;
+      padding: 24px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .brand-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(91, 14, 26, 0.12);
+    }
+    .brand-card img {
+      max-width: 100%;
+      max-height: 100px;
+      object-fit: contain;
+    }
+    .brand-fallback {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--bordeaux);
+      text-transform: uppercase;
+      text-align: center;
+    }
     footer { text-align:center; padding:28px; background:var(--bordeaux); color:#fff; font-size:14px; }
   </style>
 </head>
@@ -53,24 +82,62 @@
     </nav>
   </header>
 
-  <section class="page-hero">
-    <h1>Nos Marques</h1>
-  </section>
+  <section class="page-hero"><h1>Nos Marques</h1></section>
 
   <div class="content">
     <div class="brands-grid">
-      <a href="parfums.html?marque=Paco%20Rabanne" class="brand-card">Paco Rabanne</a>
-      <a href="parfums.html?marque=Xerjoff" class="brand-card">Xerjoff</a>
-      <a href="parfums.html?marque=Amouage" class="brand-card">Amouage</a>
-      <a href="parfums.html?marque=Nishane" class="brand-card">Nishane</a>
-      <a href="parfums.html?marque=Hugo%20Boss" class="brand-card">Hugo Boss</a>
-      <a href="parfums.html?marque=Guerlain" class="brand-card">Guerlain</a>
-      <a href="parfums.html?marque=Chanel" class="brand-card">Chanel</a>
-      <a href="parfums.html?marque=Dior" class="brand-card">Dior</a>
-      <a href="parfums.html?marque=Yves%20Saint%20Laurent" class="brand-card">Yves Saint Laurent</a>
-      <a href="parfums.html?marque=Clive%20Christian" class="brand-card">Clive Christian</a>
-      <a href="parfums.html?marque=Parfums%20de%20Marly" class="brand-card">Parfums de Marly</a>
-      <a href="parfums.html?marque=Assaf" class="brand-card">Assaf</a>
+
+      <a href="parfums.html?marque=French%20Avenue" class="brand-card"><img src="logo-french-avenue.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">French Avenue</span></a>
+      <a href="parfums.html?marque=Ahmed%20Al%20Maghribi" class="brand-card"><img src="logo-ahmed-almaghribi.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Ahmed Al Maghribi</span></a>
+      <a href="parfums.html?marque=Khadlaj" class="brand-card"><img src="logo-khadlaj.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Khadlaj</span></a>
+      <a href="parfums.html?marque=Rayhaan" class="brand-card"><img src="logo-rayhaan.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Rayhaan</span></a>
+      <a href="parfums.html?marque=Riiffs" class="brand-card"><img src="logo-riiffs.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Riiffs Parfums</span></a>
+      <a href="parfums.html?marque=Jean%20Paul%20Gaultier" class="brand-card"><img src="logo-jean-paul-gaultier.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Jean Paul Gaultier</span></a>
+      <a href="parfums.html?marque=Nusuk" class="brand-card"><img src="logo-nusuk.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Nusuk</span></a>
+      <a href="parfums.html?marque=Cerruti%201881" class="brand-card"><img src="logo-cerruti-1881.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Cerruti 1881</span></a>
+      <a href="parfums.html?marque=David%20Walker" class="brand-card"><img src="logo-david-walker.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">David Walker</span></a>
+      <a href="parfums.html?marque=Azzaro" class="brand-card"><img src="logo-azzaro.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Azzaro</span></a>
+      <a href="parfums.html?marque=Maison%20Crivelli" class="brand-card"><img src="logo-maison-crivelli.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Maison Crivelli</span></a>
+      <a href="parfums.html?marque=Guerlain" class="brand-card"><img src="logo-guerlain.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Guerlain</span></a>
+      <a href="parfums.html?marque=Almas" class="brand-card"><img src="logo-almas.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Almas</span></a>
+      <a href="parfums.html?marque=Roja%20Parfums" class="brand-card"><img src="logo-roja.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Roja Parfums</span></a>
+      <a href="parfums.html?marque=Goldfield%20%26%20Banks" class="brand-card"><img src="logo-goldfield-banks.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Goldfield & Banks</span></a>
+      <a href="parfums.html?marque=Paco%20Rabanne" class="brand-card"><img src="logo-paco-rabanne.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Paco Rabanne</span></a>
+      <a href="parfums.html?marque=Xerjoff" class="brand-card"><img src="logo-xerjoff.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Xerjoff</span></a>
+      <a href="parfums.html?marque=Amouage" class="brand-card"><img src="logo-amouage.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Amouage</span></a>
+      <a href="parfums.html?marque=Nishane" class="brand-card"><img src="logo-nishane.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Nishane</span></a>
+      <a href="parfums.html?marque=Hugo%20Boss" class="brand-card"><img src="logo-hugo-boss.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Hugo Boss</span></a>
+      <a href="parfums.html?marque=Chanel" class="brand-card"><img src="logo-chanel.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Chanel</span></a>
+      <a href="parfums.html?marque=Dior" class="brand-card"><img src="logo-dior.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Dior</span></a>
+      <a href="parfums.html?marque=Yves%20Saint%20Laurent" class="brand-card"><img src="logo-ysl.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Yves Saint Laurent</span></a>
+      <a href="parfums.html?marque=Clive%20Christian" class="brand-card"><img src="logo-clive-christian.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Clive Christian</span></a>
+      <a href="parfums.html?marque=Parfums%20de%20Marly" class="brand-card"><img src="logo-pdm.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Parfums de Marly</span></a>
+      <a href="parfums.html?marque=Assaf" class="brand-card"><img src="logo-assaf.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Assaf</span></a>
+      <a href="parfums.html?marque=Lanc%C3%B4me" class="brand-card"><img src="logo-lancome.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Lancôme</span></a>
+      <a href="parfums.html?marque=Versace" class="brand-card"><img src="logo-versace.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Versace</span></a>
+      <a href="parfums.html?marque=Carolina%20Herrera" class="brand-card"><img src="logo-carolina-herrera.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Carolina Herrera</span></a>
+      <a href="parfums.html?marque=Montblanc" class="brand-card"><img src="logo-montblanc.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Montblanc</span></a>
+      <a href="parfums.html?marque=Bvlgari" class="brand-card"><img src="logo-bvlgari.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Bvlgari</span></a>
+      <a href="parfums.html?marque=Boucheron" class="brand-card"><img src="logo-boucheron.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Boucheron</span></a>
+      <a href="parfums.html?marque=Giorgio%20Armani" class="brand-card"><img src="logo-giorgio-armani.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Giorgio Armani</span></a>
+      <a href="parfums.html?marque=Mugler" class="brand-card"><img src="logo-mugler.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Mugler</span></a>
+      <a href="parfums.html?marque=Burberry" class="brand-card"><img src="logo-burberry.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Burberry</span></a>
+      <a href="parfums.html?marque=Chlo%C3%A9" class="brand-card"><img src="logo-chloe.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Chloé</span></a>
+      <a href="parfums.html?marque=Montale" class="brand-card"><img src="logo-montale.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Montale</span></a>
+      <a href="parfums.html?marque=Atelier%20des%20Ors" class="brand-card"><img src="logo-atelier-des-ors.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Atelier des Ors</span></a>
+      <a href="parfums.html?marque=Essential%20Parfums" class="brand-card"><img src="logo-essential-parfums.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Essential Parfums</span></a>
+      <a href="parfums.html?marque=Arabian%20Oud" class="brand-card"><img src="logo-arabian-oud.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Arabian Oud</span></a>
+      <a href="parfums.html?marque=Al%20Majed%20Oud" class="brand-card"><img src="logo-al-majed-oud.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Al Majed Oud</span></a>
+      <a href="parfums.html?marque=Mati%C3%A8re%20Premi%C3%A8re" class="brand-card"><img src="logo-matiere-premiere.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Matière Première</span></a>
+      <a href="parfums.html?marque=Memo%20Paris" class="brand-card"><img src="logo-memo-paris.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Memo Paris</span></a>
+      <a href="parfums.html?marque=Thameen" class="brand-card"><img src="logo-thameen.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Thameen</span></a>
+      <a href="parfums.html?marque=Emporio%20Armani" class="brand-card"><img src="logo-emporio-armani.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Emporio Armani</span></a>
+      <a href="parfums.html?marque=Lacoste" class="brand-card"><img src="logo-lacoste.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Lacoste</span></a>
+      <a href="parfums.html?marque=Dolce%20%26%20Gabbana" class="brand-card"><img src="logo-dolce-gabbana.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Dolce & Gabbana</span></a>
+      <a href="parfums.html?marque=Thomas%20Kosmala" class="brand-card"><img src="logo-thomas-kosmala.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Thomas Kosmala</span></a>
+      <a href="parfums.html?marque=Maison%20Match" class="brand-card"><img src="logo-maison-match.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Maison Match</span></a>
+      <a href="parfums.html?marque=Ibraq%20Collection" class="brand-card"><img src="logo-ibraq.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="brand-fallback" style="display:none;">Ibraq Collection</span></a>
+
     </div>
   </div>
 
