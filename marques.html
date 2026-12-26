@@ -22,24 +22,25 @@
     .page-hero { background:#f7f1f1; text-align:center; padding:55px 20px 60px; }
     .page-hero h1 { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:600; color:var(--bordeaux); margin-bottom:10px; }
     .content { max-width:1250px; margin:0 auto; padding:50px 30px 80px; }
-        .brands-grid {
+           .brands-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 36px 28px;
       background: #ffffff;
+      max-width: 1350px;
+      margin: 0 auto;
     }
     .brand-card {
       background: #ffffff;
       border: none;
       box-shadow: none;
-      padding: 20px;
+      padding: 12px;
       height: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       transition: transform 0.25s ease, filter 0.25s ease;
-      position: relative;
     }
     .brand-card:hover {
       transform: scale(1.1);
@@ -53,14 +54,15 @@
     }
     .brand-fallback {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: var(--bordeaux);
+      color: #6d1424;
       text-transform: uppercase;
       text-align: center;
-      line-height: 1.15;
     }
+    @media (max-width: 1100px) { .brands-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px) { .brands-grid { grid-template-columns: repeat(2, 1fr); } }
     footer { text-align:center; padding:28px; background:var(--bordeaux); color:#fff; font-size:14px; }
   </style>
 </head>
