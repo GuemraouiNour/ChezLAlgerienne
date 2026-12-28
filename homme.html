@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Parfums Homme | AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --noir: #0f0d0d;
@@ -24,11 +24,13 @@
     body {
       background: var(--ivoire);
       color: var(--noir);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Poppins', 'Montserrat', sans-serif;
+      font-size: 13px;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
+    /* ===== EN-TÊTE & COULEURS D'ORIGINE AMOUR ===== */
     .top-bar {
       background: linear-gradient(135deg, #2a060c 0%, #5b0e1a 45%, #7d1424 75%, #8f2436 100%);
       color: #f8e9ec;
@@ -49,6 +51,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
+      box-shadow: 0 2px 10px rgba(91,14,26,.04);
     }
     .header-main {
       display: flex;
@@ -99,6 +102,7 @@
       color: var(--grenat);
     }
     .logo-sub {
+      font-family: 'Montserrat', sans-serif;
       font-size: 8px;
       letter-spacing: 5px;
       color: var(--or);
@@ -173,7 +177,7 @@
       position: relative;
       transition: color .2s;
     }
-    nav > ul > li > a:hover { color: var(--grenat); }
+    nav > ul > li > a:hover,
     nav > ul > li > a.active { color: var(--grenat); }
     nav > ul > li > a.active::after {
       content: '';
@@ -183,10 +187,11 @@
       background: var(--or);
     }
 
+    /* ===== BANDEAU SUPÉRIEUR ROSE CLAIR (ANCIENNE VERSION) ===== */
     .page-hero {
       background: linear-gradient(135deg, #f7f0ee 0%, #f2e7e5 60%, #eadedb 100%);
       text-align: center;
-      padding: 72px 20px 76px;
+      padding: 64px 20px 68px;
       border-bottom: 1px solid var(--bordure);
       position: relative;
       overflow: hidden;
@@ -197,31 +202,32 @@
       letter-spacing: 3px;
       color: var(--or);
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .page-hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 64px;
+      font-size: 58px;
       font-weight: 500;
       color: var(--grenat);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.05;
     }
     .page-hero p {
       font-size: 14px;
       color: var(--gris-texte);
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       line-height: 1.8;
     }
 
+    /* ===== STRUCTURE SILLAGE (FILTRES, PRÉSENTATION & GRILLE) ===== */
     .shop-layout {
-      max-width: 1500px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 40px 30px 90px;
+      padding: 32px 4.5% 80px;
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 36px;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 28px;
       align-items: start;
     }
     .shop-layout.filter-closed { grid-template-columns: 1fr; }
@@ -231,7 +237,7 @@
       background: #fff;
       border: 1px solid var(--bordure);
       border-radius: 4px;
-      padding: 24px;
+      padding: 20px;
       position: sticky;
       top: 128px;
       max-height: calc(100vh - 148px);
@@ -250,8 +256,8 @@
       border-bottom: 1px solid var(--bordure);
     }
     .filter-top-bar h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
       font-weight: 600;
       color: var(--grenat);
     }
@@ -259,6 +265,7 @@
       background: none;
       border: none;
       color: var(--grenat);
+      font-family: 'Poppins', sans-serif;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -266,26 +273,28 @@
       letter-spacing: .5px;
     }
 
-    .filter-block { border-bottom: 1px solid var(--bordure); padding: 18px 0; }
+    .filter-block { border-bottom: 1px solid var(--bordure); padding: 16px 0; }
     .filter-block:last-child { border-bottom: none; }
     .filter-block h4 {
-      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: .8px;
       text-transform: uppercase;
       color: var(--noir);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .filter-chip {
       border: 1px solid #dcd1ce;
       background: #fff;
       color: #3a3533;
-      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
       font-weight: 500;
-      padding: 7px 13px;
+      padding: 7px 11px;
       cursor: pointer;
-      border-radius: 30px;
+      border-radius: 3px;
       transition: all .2s;
     }
     .filter-chip:hover { border-color: var(--grenat); color: var(--grenat); }
@@ -301,6 +310,7 @@
       color: #fff;
       border: none;
       padding: 11px 20px;
+      font-family: 'Poppins', sans-serif;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -313,18 +323,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 30px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
       gap: 16px;
     }
     .search-box {
       width: 300px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border: 1px solid var(--bordure);
       background: #fff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      border-radius: 40px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      border-radius: 3px;
       outline: none;
     }
     .toolbar-right {
@@ -333,54 +343,51 @@
       gap: 18px;
     }
     .sort-select {
-      padding: 11px 16px;
+      padding: 10px 15px;
       border: 1px solid var(--bordure);
       background: #fff;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Poppins', sans-serif;
       font-size: 12px;
       color: #3a3533;
-      border-radius: 40px;
+      border-radius: 3px;
       cursor: pointer;
       outline: none;
     }
     .count {
       font-size: 12px;
       color: var(--gris-texte);
-      letter-spacing: .5px;
+      letter-spacing: .4px;
       white-space: nowrap;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 26px;
+      gap: 18px;
     }
 
-    /* ===== CONTOUR DES CARTES PRODUITS ===== */
+    /* ===== CARTES PRODUITS SILLAGE + TAILLES DEMANDÉES ===== */
     .sg-card {
       position: relative;
       background: #fff;
       border: 1px solid #e9dede;
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       box-shadow: 0 2px 8px rgba(15, 13, 13, 0.04);
-      transition: transform .3s cubic-bezier(.2,.8,.2,1),
-                  box-shadow .3s ease,
-                  border-color .3s ease;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .sg-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--or);
-      box-shadow: 0 16px 36px rgba(91, 14, 26, 0.12);
+      box-shadow: 0 12px 28px rgba(91, 14, 26, 0.10);
     }
 
-    /* IMAGE SANS RIEN PAR-DESSUS */
     .sg-media {
       position: relative;
       background: #fff;
-      height: 270px;
+      height: 245px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -394,14 +401,14 @@
       object-fit: contain;
       background: #fff;
       display: block;
-      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+      transition: transform .45s ease;
     }
-    .sg-card:hover .sg-media img { transform: scale(1.07); }
+    .sg-card:hover .sg-media img { transform: scale(1.06); }
 
     .sg-badges {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -410,51 +417,57 @@
     .sg-badge {
       background: var(--grenat);
       color: #fff;
+      font-family: 'Poppins', sans-serif;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: .6px;
       text-transform: uppercase;
-      padding: 5px 10px;
+      padding: 5px 8px;
       border-radius: 2px;
       line-height: 1;
     }
     .sg-badge-new { background: var(--or); color: #1a1412; }
 
     .sg-body {
-      padding: 14px 18px 18px;
+      padding: 14px 15px 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    /* DESCRIPTION SORTIE DE L'IMAGE, JUSTE AU-DESSUS DU NOM */
+    /* Description : 13px */
     .sg-family {
-      font-size: 11px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
       font-style: italic;
-      color: #7a6a6a;
+      color: #6f6a67;
       margin-bottom: 8px;
-      line-height: 1.3;
+      line-height: 1.4;
+      min-height: 18px;
     }
 
     .sg-topline {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
+    /* Nom du parfum : 17px */
     .sg-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
       font-weight: 600;
       color: var(--noir);
-      line-height: 1.1;
-      letter-spacing: .3px;
+      line-height: 1.25;
+      letter-spacing: 0;
     }
+    /* Marque : 11px */
     .sg-brand {
-      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: .9px;
       color: var(--or);
       margin-top: 5px;
       text-transform: uppercase;
@@ -467,38 +480,42 @@
       text-decoration: line-through;
       margin-bottom: 2px;
     }
+    /* Prix : 16px */
     .sg-now {
+      font-family: 'Poppins', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--grenat);
-      letter-spacing: .3px;
+      letter-spacing: .2px;
     }
 
     .sg-pyramid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: auto;
+      padding-top: 12px;
       border-top: 1px solid #f0e8e5;
       text-align: center;
     }
     .sg-py-col span {
       display: block;
-      font-size: 8.5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: .8px;
+      letter-spacing: .6px;
       text-transform: uppercase;
       color: var(--grenat);
       margin-bottom: 3px;
     }
+    /* Notes Tête, Cœur et Fond : 12px */
     .sg-py-col p {
-      font-size: 10px;
-      color: #7b7471;
-      line-height: 1.3;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      color: #6f6a67;
+      line-height: 1.35;
     }
 
-    /* BOUTON PANIER AU HOVER SUR L'IMAGE */
     .sg-cart {
       position: absolute;
       left: 12px;
@@ -507,20 +524,20 @@
       background: var(--grenat);
       color: #fff;
       border: none;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Poppins', sans-serif;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: .8px;
       text-transform: uppercase;
       padding: 12px 10px;
       cursor: pointer;
       border-radius: 3px;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(12px);
-      transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s;
+      transform: translateY(10px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s, background .2s;
       z-index: 6;
-      box-shadow: 0 8px 22px rgba(91,14,26,.32);
+      box-shadow: 0 8px 20px rgba(91,14,26,.28);
     }
     .sg-card:hover .sg-cart {
       opacity: 1;
@@ -529,7 +546,7 @@
     }
     .sg-cart:hover { background: var(--or); color: #1a1412; }
 
-    /* PANIER DRAWER */
+    /* ===== PANIER DRAWER ===== */
     #cartDrawer {
       position: fixed;
       top: 0;
@@ -543,6 +560,7 @@
       z-index: 3000;
       display: flex;
       flex-direction: column;
+      font-family: 'Poppins', sans-serif;
     }
     #cartDrawer.open { right: 0; }
     .cart-overlay {
@@ -694,359 +712,31 @@
       .filters-sidebar { position: static; max-height: none; }
       .header-search { display: none; }
       header, .top-bar { padding-left: 24px; padding-right: 24px; }
-      .page-hero h1 { font-size: 48px; }
+      .page-hero h1 { font-size: 46px; }
     }
     @media (max-width: 820px) {
-      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-      nav ul { gap: 18px; }
-    }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-      .page-hero h1 { font-size: 38px; }
-      .logo-title { font-size: 32px; letter-spacing: 5px; }
-      .toolbar { flex-direction: column; align-items: stretch; }
-      .search-box { width: 100%; }
-      .toolbar-right { justify-content: space-between; }
-    }
-
-    /* ===== AMOUR — SILLAGE-INSPIRED VISUAL REFRESH ===== */
-    :root {
-      --noir: #202020;
-      --grenat: #99191b;
-      --grenat-clair: #b3262a;
-      --grenat-profond: #741315;
-      --or: #99191b;
-      --or-clair: #c74b4d;
-      --ivoire: #ffffff;
-      --blanc: #ffffff;
-      --gris-texte: #777777;
-      --bordure: #e9e9e9;
-    }
-
-    body {
-      background: #fff;
-      color: #242424;
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-    }
-
-    .top-bar {
-      background: #99191b;
-      color: #fff;
-      padding: 9px 24px;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-    }
-
-    header {
-      background: #fff;
-      padding: 0 5.2%;
-      border-bottom: 1px solid #ededed;
-      box-shadow: 0 2px 10px rgba(0,0,0,.025);
-    }
-
-    .header-main { padding: 17px 0 14px; gap: 28px; }
-    .header-search {
-      width: min(340px, 30vw);
-      border: 1px solid #e6e6e6;
-      background: #f8f8f8;
-      border-radius: 3px;
-      padding: 11px 15px;
-    }
-    .header-search:focus-within {
-      border-color: #99191b;
-      box-shadow: 0 0 0 2px rgba(153,25,27,.08);
-    }
-    .header-search input { font-family: 'Poppins',sans-serif; font-size: 12px; }
-    .header-search svg { color: #777; }
-
-    .logo-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 31px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      color: #99191b;
-    }
-    .logo-sub {
-      font-family: 'Poppins',sans-serif;
-      font-size: 8px;
-      letter-spacing: 4px;
-      color: #555;
-      margin-top: 4px;
-    }
-
-    .header-right { gap: 20px; }
-    .insta-link, .cart-btn-header { color: #99191b; }
-    .cart-count { background: #99191b; color: #fff; }
-    .btn-header {
-      background: #99191b;
-      border-radius: 2px;
-      padding: 11px 18px;
-      font-family: 'Poppins',sans-serif;
-      font-size: 11px;
-      letter-spacing: .2px;
-    }
-    .btn-header:hover { background: #741315; }
-
-    nav { border-top: 1px solid #f0f0f0; }
-    nav ul { gap: 30px; }
-    nav > ul > li > a {
-      color: #292929;
-      font-family: 'Poppins',sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: .45px;
-      text-transform: none;
-      padding: 14px 0;
-    }
-    nav > ul > li > a:hover,
-    nav > ul > li > a.active { color: #99191b; }
-    nav > ul > li > a.active::after { background: #99191b; height: 2px; }
-
-    .page-hero {
-      background: #fff;
-      padding: 38px 20px 27px;
-      border-bottom: 0;
-    }
-    .hero-tag {
-      color: #99191b;
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-    .page-hero h1 {
-      font-family: 'Poppins',sans-serif;
-      font-size: 32px;
-      font-weight: 600;
-      color: #222;
-      margin-bottom: 8px;
-      line-height: 1.25;
-    }
-    .page-hero p {
-      color: #777;
-      font-size: 12px;
-      max-width: 620px;
-      line-height: 1.7;
-    }
-
-    .shop-layout {
-      max-width: 1440px;
-      padding: 24px 4.5% 75px;
-      grid-template-columns: 245px minmax(0,1fr);
-      gap: 28px;
-    }
-    .filters-sidebar {
-      background: #fff;
-      border: 1px solid #e9e9e9;
-      border-radius: 2px;
-      padding: 20px;
-      top: 120px;
-      box-shadow: none;
-    }
-    .filter-top-bar { border-color: #ededed; }
-    .filter-top-bar h3 {
-      font-family: 'Poppins',sans-serif;
-      font-size: 17px;
-      color: #222;
-    }
-    .filter-hide-btn { color: #99191b; font-family: 'Poppins',sans-serif; }
-    .filter-block { border-color: #ededed; padding: 16px 0; }
-    .filter-block h4 {
-      font-family: 'Poppins',sans-serif;
-      font-size: 11px;
-      letter-spacing: .5px;
-      color: #333;
-    }
-    .filter-chip {
-      border: 1px solid #e3e3e3;
-      border-radius: 2px;
-      color: #555;
-      font-family: 'Poppins',sans-serif;
-      font-size: 10px;
-      padding: 7px 10px;
-    }
-    .filter-chip:hover,
-    .filter-chip.active {
-      border-color: #99191b;
-      background: #99191b;
-      color: #fff;
-    }
-
-    .show-filters-btn {
-      background: #99191b;
-      border-radius: 2px;
-      font-family: 'Poppins',sans-serif;
-    }
-    .toolbar { margin-bottom: 22px; }
-    .search-box {
-      border: 1px solid #e6e6e6;
-      border-radius: 2px;
-      font-family: 'Poppins',sans-serif;
-      font-size: 12px;
-    }
-    .sort-select {
-      border: 1px solid #e6e6e6;
-      border-radius: 2px;
-      font-family: 'Poppins',sans-serif;
-      font-size: 11px;
-    }
-    .count { color: #777; font-size: 11px; }
-
-    .grid {
-      grid-template-columns: repeat(4,minmax(0,1fr));
-      gap: 18px;
-    }
-    .sg-card {
-      border: 1px solid #ededed;
-      border-radius: 2px;
-      box-shadow: none;
-      background: #fff;
-      transition: border-color .2s, box-shadow .2s, transform .2s;
-    }
-    .sg-card:hover {
-      transform: translateY(-3px);
-      border-color: #d8b9b9;
-      box-shadow: 0 8px 22px rgba(0,0,0,.07);
-    }
-    .sg-media {
-      height: 245px;
-      padding: 12px;
-      background: #fff;
-    }
-    .sg-media img { object-fit: contain; }
-    .sg-badges { top: 10px; left: 10px; }
-    .sg-badge {
-      background: #99191b;
-      border-radius: 1px;
-      font-family: 'Poppins',sans-serif;
-      font-size: 9px;
-      letter-spacing: .4px;
-      padding: 5px 8px;
-    }
-    .sg-badge-new { background: #292929; color: #fff; }
-    .sg-body { padding: 12px 13px 14px; }
-    .sg-family {
-      font-family: 'Poppins',sans-serif;
-      font-size: 10px;
-      font-style: normal;
-      color: #858585;
-      margin-bottom: 7px;
-      min-height: 14px;
-    }
-    .sg-name {
-      font-family: 'Poppins',sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: #252525;
-      line-height: 1.45;
-      letter-spacing: 0;
-    }
-    .sg-brand {
-      font-family: 'Poppins',sans-serif;
-      font-size: 9px;
-      letter-spacing: .8px;
-      color: #888;
-      margin-top: 4px;
-    }
-    .sg-prices { padding-left: 5px; }
-    .sg-old { font-size: 10px; }
-    .sg-now {
-      color: #99191b;
-      font-family: 'Poppins',sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .sg-pyramid {
-      gap: 5px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-color: #f0f0f0;
-    }
-    .sg-py-col span {
-      color: #99191b;
-      font-family: 'Poppins',sans-serif;
-      font-size: 8px;
-      letter-spacing: .3px;
-    }
-    .sg-py-col p {
-      color: #777;
-      font-family: 'Poppins',sans-serif;
-      font-size: 9px;
-      line-height: 1.45;
-    }
-    .sg-cart {
-      background: #99191b;
-      border-radius: 2px;
-      font-family: 'Poppins',sans-serif;
-      font-size: 10px;
-      letter-spacing: .4px;
-      padding: 11px 8px;
-      box-shadow: 0 5px 14px rgba(153,25,27,.18);
-    }
-    .sg-cart:hover { background: #741315; color: #fff; }
-
-    #cartDrawer { font-family: 'Poppins',sans-serif; }
-    .cart-header h3 { font-family: 'Poppins',sans-serif; color: #99191b; font-size: 21px; }
-    .cart-close { color: #99191b; }
-    .cart-total-line strong { color: #99191b; }
-    .cart-checkout-btn { background: #99191b; border-radius: 2px; font-family: 'Poppins',sans-serif; }
-    .cart-checkout-btn:hover { background: #741315; }
-    .cart-toast { background: #99191b; font-family: 'Poppins',sans-serif; }
-    footer {
-      background: #f7f7f7;
-      color: #555;
-      border-top: 1px solid #ededed;
-      font-family: 'Poppins',sans-serif;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-    .floating-btn {
-      background: #99191b;
-      border-radius: 2px;
-      font-family: 'Poppins',sans-serif;
-      font-size: 11px;
-      box-shadow: 0 5px 18px rgba(153,25,27,.22);
-    }
-    .floating-btn:hover { background: #741315; }
-
-    @media (max-width: 1300px) {
-      .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    }
-    @media (max-width: 1050px) {
-      header { padding-left: 24px; padding-right: 24px; }
-      .shop-layout { grid-template-columns: 1fr; }
-      .filters-sidebar { position: static; }
-      .header-search { display: none; }
-      .page-hero h1 { font-size: 29px; }
-    }
-    @media (max-width: 820px) {
-      nav ul { gap: 16px; }
-      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
       .sg-media { height: 220px; }
+      nav ul { gap: 18px; }
     }
     @media (max-width: 560px) {
       .top-bar { font-size: 9px; letter-spacing: 1px; }
       .header-main { gap: 10px; }
-      .logo-title { font-size: 25px; letter-spacing: 4px; }
+      .logo-title { font-size: 30px; letter-spacing: 5px; }
       .header-right { gap: 12px; }
-      .btn-header { padding: 9px 11px; font-size: 9px; }
+      .btn-header { padding: 9px 11px; font-size: 10px; }
       nav ul { gap: 12px; }
       nav > ul > li > a { font-size: 10px; padding: 11px 0; }
-      .page-hero { padding: 30px 16px 22px; }
-      .page-hero h1 { font-size: 25px; }
+      .page-hero { padding: 36px 16px 32px; }
+      .page-hero h1 { font-size: 36px; }
       .shop-layout { padding: 18px 14px 55px; }
-      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-      .sg-media { height: 180px; padding: 7px; }
-      .sg-body { padding: 10px; }
-      .sg-topline { flex-direction: column; gap: 6px; }
-      .sg-prices { text-align: left; }
-      .sg-pyramid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .sg-py-col p { font-size: 8px; }
-      .toolbar { align-items: stretch; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .sg-media { height: 210px; padding: 8px; }
+      .sg-body { padding: 12px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
       .search-box { width: 100%; }
       .toolbar-right { justify-content: space-between; }
     }
-
   </style>
 </head>
 <body>
