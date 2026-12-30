@@ -11,8 +11,8 @@
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
-      --or: #c9972b;
-      --or-clair: #e2b95c;
+      --or: #7d1424; /* accent grenat, sans jaune */
+      --or-clair: #b77a87; /* rose grenat doux */
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
@@ -73,7 +73,7 @@
     }
     .header-search:focus-within {
       border-color: var(--or);
-      box-shadow: 0 0 0 3px rgba(201, 151, 43, 0.12);
+      box-shadow: 0 0 0 3px rgba(125, 20, 36, 0.12);
     }
     .header-search input {
       border: none;
@@ -105,7 +105,7 @@
       font-family: 'Montserrat', sans-serif;
       font-size: 8px;
       letter-spacing: 5px;
-      color: var(--or);
+      color: var(--grenat-clair);
       margin-top: 5px;
       font-weight: 600;
       text-transform: uppercase;
@@ -115,6 +115,16 @@
     .insta-link { color: var(--grenat); transition: transform .2s; }
     .insta-link:hover { transform: scale(1.1); }
     .insta-link svg { width: 20px; height: 20px; }
+    .whatsapp-link {
+      color: #25D366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform .2s;
+    }
+    .whatsapp-link:hover { transform: scale(1.1); }
+    .whatsapp-link svg { width: 22px; height: 22px; }
 
     .cart-btn-header {
       position: relative;
@@ -200,7 +210,7 @@
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 3px;
-      color: var(--or);
+      color: var(--grenat-clair);
       text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -754,7 +764,13 @@
         <span class="logo-sub">PARFUMERIE</span>
       </a>
       <div class="header-right">
-        <a href="https://www.instagram.com/amour_niger" target="_blank" class="insta-link">
+        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer"
+           class="whatsapp-link" aria-label="Contacter AMOUR sur WhatsApp au +227 89 00 43 43">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" class="insta-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
         <button class="cart-btn-header" onclick="CART.openDrawer()">🛒 <span class="cart-count">0</span></button>
@@ -781,7 +797,7 @@
     <p>Des fragrances puissantes, élégantes et inoubliables. Une sélection exclusive pour l'homme qui affirme sa présence.</p>
   </section>
 
-  <div class="shop-layout" id="shopLayout">
+  <div class="shop-layout filter-closed" id="shopLayout">
 
     <aside class="filters-sidebar">
       <div class="filter-top-bar">
