@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Parfums Homme | AMOUR Parfumerie</title>
+  <title>Parfums Homme : prix en FCFA – AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parfums homme de niche et grandes marques chez AMOUR Parfumerie : Xerjoff, Amouage, Nishane, Dior, Azzaro et plus. Prix en FCFA, livraison Algérie → Niger.">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -58,12 +60,19 @@
       padding: 10px 16px;
       border-radius: 4px;
       width: 320px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .header-search:focus-within {
+      border-color: var(--grenat);
+      box-shadow: 0 0 0 3px rgba(125, 20, 36, 0.10);
     }
     .header-search input {
       border: none; background: transparent; outline: none;
       font-family: 'Montserrat', sans-serif; font-size: 12px; width: 100%;
+      color: var(--noir);
     }
     .header-search svg { width: 15px; height: 15px; color: #8a7f7b; }
+
     .logo-box {
       text-decoration: none; text-align: center;
       display: flex; flex-direction: column; align-items: center;
@@ -78,9 +87,14 @@
       font-size: 8px; letter-spacing: 5px; color: var(--grenat-clair);
       margin-top: 4px; font-weight: 600; text-transform: uppercase;
     }
+
     .header-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
-    .header-right a, .header-right button { color: var(--grenat); transition: transform .2s; }
+    .header-right a, .header-right button {
+      color: var(--grenat); transition: transform .2s, color .2s;
+    }
+    .header-right a:hover, .header-right button:hover { transform: scale(1.08); color: var(--grenat-clair); }
     .header-right svg { width: 20px; height: 20px; }
+
     .cart-btn-header {
       position: relative; background: none; border: none; cursor: pointer;
       font-size: 18px; color: var(--grenat);
@@ -101,6 +115,7 @@
       display: block; text-decoration: none; color: var(--noir);
       font-size: 11px; font-weight: 600; letter-spacing: 1.4px;
       text-transform: uppercase; padding: 14px 0; position: relative;
+      transition: color .2s;
     }
     nav > ul > li > a:hover,
     nav > ul > li > a.active { color: var(--grenat); }
@@ -109,40 +124,133 @@
       width: 100%; height: 2px; background: var(--grenat);
     }
 
-    /* ================= HERO ================= */
-    .page-hero {
-      background: linear-gradient(135deg, #f7f0ee 0%, #f2e7e5 60%, #eadedb 100%);
-      text-align: center;
-      padding: 58px 20px 62px;
+    /* ================= BREADCRUMB + PAGE HEAD (Sillage style) ================= */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 4.5%;
+    }
+    .breadcrumb {
+      font-size: 11px;
+      color: var(--gris-texte);
+      padding: 18px 0 10px;
+      letter-spacing: .3px;
+    }
+    .breadcrumb a { color: var(--grenat); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { margin: 0 6px; color: #b9afac; }
+
+    .page-head {
+      padding: 10px 0 22px;
       border-bottom: 1px solid var(--bordure);
+      margin-bottom: 24px;
     }
-    .hero-tag {
-      font-size: 10px; font-weight: 700; letter-spacing: 3px;
-      color: var(--grenat-clair); text-transform: uppercase; margin-bottom: 10px;
-    }
-    .page-hero h1 {
+    .page-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 56px; font-weight: 500; color: var(--grenat);
-      margin-bottom: 10px; line-height: 1.05;
+      font-size: 46px;
+      font-weight: 600;
+      color: var(--grenat);
+      line-height: 1.05;
+      margin-bottom: 8px;
     }
-    .page-hero p {
-      font-size: 14px; color: var(--gris-texte);
-      max-width: 580px; margin: 0 auto; line-height: 1.8;
+    .page-intro {
+      font-size: 13.5px;
+      color: var(--gris-texte);
+      max-width: 640px;
+      line-height: 1.75;
     }
 
-    /* ================= SHOP ================= */
+    /* ================= SHOP TILES (Sillage style) ================= */
+    .shop-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .shop-tile {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      height: 112px;
+      padding: 16px 20px;
+      border-radius: 4px;
+      overflow: hidden;
+      text-decoration: none;
+      border: 1px solid var(--bordure);
+      background: linear-gradient(135deg, #5b0e1a 0%, #7d1424 100%);
+      color: #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .shop-tile:nth-child(2) {
+      background: linear-gradient(135deg, #3d0810 0%, #5b0e1a 100%);
+    }
+    .shop-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(91,14,26,.18);
+    }
+    .shop-tile span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      position: relative;
+      z-index: 2;
+    }
+    .shop-tile::after {
+      content: "→";
+      margin-left: auto;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      opacity: .85;
+    }
+
+    /* ================= FAMILY CHIPS (Sillage style) ================= */
+    .family-chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 7px 14px;
+      background: #fff;
+      border: 1px solid #e2d6d3;
+      border-radius: 40px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #3a3533;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .chip:hover, .chip.active {
+      background: var(--grenat);
+      border-color: var(--grenat);
+      color: #fff;
+    }
+
+    /* ================= SHOP LAYOUT + TOOLBAR ================= */
     .shop-layout {
-      max-width: 1440px; margin: 0 auto; padding: 32px 4.5% 60px;
-      display: grid; grid-template-columns: 245px minmax(0, 1fr);
-      gap: 28px; align-items: start;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 56px;
     }
     .shop-layout.filter-closed { grid-template-columns: 1fr; }
     .shop-layout.filter-closed .filters-sidebar { display: none; }
 
     .filters-sidebar {
-      background: #fff; border: 1px solid var(--bordure); border-radius: 4px;
-      padding: 20px; position: sticky; top: 128px;
-      max-height: calc(100vh - 148px); overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--bordure);
+      border-radius: 4px;
+      padding: 20px;
+      position: sticky;
+      top: 128px;
+      max-height: calc(100vh - 148px);
+      overflow-y: auto;
       box-shadow: 0 6px 20px rgba(91,14,26,.04);
     }
     .filter-top-bar {
@@ -152,7 +260,8 @@
     .filter-top-bar h3 { font-size: 17px; font-weight: 600; color: var(--grenat); }
     .filter-hide-btn {
       background: none; border: none; color: var(--grenat);
-      font-size: 11px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      text-transform: uppercase; letter-spacing: .5px;
     }
     .filter-block { border-bottom: 1px solid var(--bordure); padding: 16px 0; }
     .filter-block:last-child { border-bottom: none; }
@@ -172,81 +281,118 @@
     .show-filters-btn {
       display: none; background: var(--grenat); color: #fff; border: none;
       padding: 11px 20px; font-size: 12px; font-weight: 600;
-      cursor: pointer; border-radius: 3px; margin-bottom: 20px;
+      cursor: pointer; border-radius: 3px; margin-bottom: 18px;
     }
     .shop-layout.filter-closed .show-filters-btn { display: inline-block; }
 
     .toolbar {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 22px; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--bordure);
+    }
+    .toolbar-left {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
     .search-box {
-      width: 300px; padding: 11px 16px; border: 1px solid var(--bordure);
+      width: 260px; padding: 9px 14px; border: 1px solid var(--bordure);
       background: #fff; font-size: 12px; border-radius: 3px; outline: none;
+      font-family: 'Poppins', sans-serif;
     }
-    .toolbar-right { display: flex; align-items: center; gap: 18px; }
+    .search-box:focus { border-color: var(--grenat); }
+    .toolbar-right { display: flex; align-items: center; gap: 16px; }
     .sort-select {
-      padding: 10px 15px; border: 1px solid var(--bordure); background: #fff;
-      font-size: 12px; color: #3a3533; border-radius: 3px; cursor: pointer; outline: none;
+      padding: 9px 14px; border: 1px solid var(--bordure); background: #fff;
+      font-size: 12px; color: #3a3533; border-radius: 3px;
+      cursor: pointer; outline: none; font-family: 'Poppins', sans-serif;
     }
     .count { font-size: 12px; color: var(--gris-texte); white-space: nowrap; }
 
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-
+    /* ================= PRODUCT GRID (4 columns, Sillage refinement) ================= */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
     .sg-card {
-      position: relative; background: #fff; border: 1px solid #e9dede;
-      border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;
+      position: relative;
+      background: #fff;
+      border: 1px solid #e9dede;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       box-shadow: 0 2px 8px rgba(15, 13, 13, 0.04);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .sg-card:hover {
-      transform: translateY(-4px); border-color: var(--grenat);
+      transform: translateY(-4px);
+      border-color: var(--grenat);
       box-shadow: 0 12px 28px rgba(91, 14, 26, 0.10);
     }
     .sg-media {
-      position: relative; background: #fff; height: 245px;
-      display: flex; align-items: center; justify-content: center;
-      padding: 12px; overflow: hidden; cursor: pointer;
+      position: relative;
+      background: #fff;
+      height: 235px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+      cursor: pointer;
     }
     .sg-media img {
       width: 100%; height: 100%; object-fit: contain;
+      background: #fff; display: block;
       transition: transform .45s ease;
     }
     .sg-card:hover .sg-media img { transform: scale(1.06); }
+
     .sg-badges {
       position: absolute; top: 10px; left: 10px;
       display: flex; flex-direction: column; gap: 6px; z-index: 3;
     }
     .sg-badge {
-      background: var(--grenat); color: #fff; font-size: 10px; font-weight: 700;
-      letter-spacing: .6px; text-transform: uppercase; padding: 5px 8px; border-radius: 2px;
+      background: var(--grenat); color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase; padding: 5px 8px; border-radius: 2px; line-height: 1;
     }
     .sg-badge-new { background: var(--grenat-clair); color: #fff; }
 
-    .sg-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
-    .sg-family { font-size: 13px; font-style: italic; color: #6f6a67; margin-bottom: 8px; min-height: 18px; }
+    .sg-body {
+      padding: 14px 15px 16px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .sg-family {
+      font-size: 12.5px; font-style: italic; color: #6f6a67;
+      margin-bottom: 8px; line-height: 1.4; min-height: 18px;
+    }
     .sg-topline {
       display: flex; justify-content: space-between; align-items: flex-start;
       gap: 10px; cursor: pointer;
     }
-    .sg-name { font-size: 17px; font-weight: 600; color: var(--noir); line-height: 1.25; }
+    .sg-name {
+      font-size: 16px; font-weight: 600; color: var(--noir); line-height: 1.25;
+    }
     .sg-brand {
-      font-size: 11px; font-weight: 700; letter-spacing: .9px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: .9px;
       color: var(--grenat); margin-top: 5px; text-transform: uppercase;
     }
     .sg-prices { text-align: right; white-space: nowrap; }
-    .sg-old { display: block; font-size: 11px; color: #a9a19d; text-decoration: line-through; margin-bottom: 2px; }
-    .sg-now { font-size: 16px; font-weight: 700; color: var(--grenat); }
+    .sg-old {
+      display: block; font-size: 11px; color: #a9a19d;
+      text-decoration: line-through; margin-bottom: 2px;
+    }
+    .sg-now { font-size: 15.5px; font-weight: 700; color: var(--grenat); }
 
     .sg-pyramid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       margin-top: auto; padding-top: 12px; border-top: 1px solid #f0e8e5; text-align: center;
     }
     .sg-py-col span {
-      display: block; font-size: 10px; font-weight: 700; letter-spacing: .6px;
+      display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .6px;
       text-transform: uppercase; color: var(--grenat); margin-bottom: 3px;
     }
-    .sg-py-col p { font-size: 12px; color: #6f6a67; line-height: 1.35; }
+    .sg-py-col p { font-size: 11.5px; color: #6f6a67; line-height: 1.35; }
 
     .sg-cart {
       position: absolute; left: 12px; right: 12px; bottom: 12px;
@@ -256,11 +402,29 @@
       border-radius: 3px; opacity: 0; visibility: hidden; transform: translateY(10px);
       transition: opacity .25s ease, transform .25s ease, visibility .25s, background .2s;
       z-index: 6; box-shadow: 0 8px 20px rgba(91,14,26,.28);
+      font-family: 'Poppins', sans-serif;
     }
     .sg-card:hover .sg-cart { opacity: 1; visibility: visible; transform: translateY(0); }
     .sg-cart:hover { background: var(--grenat-clair); color: #fff; }
 
-    /* ================= BANDEAU 7 AVANTAGES (PLACÉ SOUS LES PARFUMS) ================= */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      background: #fff;
+      border: 1px solid var(--bordure);
+      border-radius: 4px;
+      color: var(--gris-texte);
+    }
+    .empty-state strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--grenat);
+      margin-bottom: 6px;
+    }
+
+    /* ================= BANDEAU 7 AVANTAGES (SOUS LES PARFUMS) ================= */
     .trust-row {
       background: var(--rose-pale);
       border-top: 1px solid var(--bordure);
@@ -273,31 +437,15 @@
       margin: 0 auto;
     }
     .trust-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 6px;
     }
-    .trust-item svg {
-      width: 24px;
-      height: 24px;
-      color: var(--grenat);
-      stroke-width: 1.6;
-    }
+    .trust-item svg { width: 24px; height: 24px; color: var(--grenat); stroke-width: 1.6; }
     .trust-item strong {
-      font-family: 'Poppins', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--noir);
-      letter-spacing: .2px;
-      line-height: 1.25;
+      font-size: 10.5px; font-weight: 700; color: var(--noir);
+      letter-spacing: .2px; line-height: 1.25;
     }
-    .trust-item span {
-      font-size: 9.5px;
-      color: var(--gris-texte);
-      line-height: 1.35;
-    }
+    .trust-item span { font-size: 9.5px; color: var(--gris-texte); line-height: 1.35; }
 
     /* ================= CART DRAWER ================= */
     #cartDrawer {
@@ -305,6 +453,7 @@
       background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,.15);
       transition: right .35s cubic-bezier(.2,.8,.2,1);
       z-index: 3000; display: flex; flex-direction: column;
+      font-family: 'Poppins', sans-serif;
     }
     #cartDrawer.open { right: 0; }
     .cart-overlay {
@@ -345,6 +494,7 @@
       position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
       background: var(--grenat); color: #fff; padding: 12px 26px; border-radius: 50px;
       font-size: 13px; z-index: 4000; opacity: 0; transition: opacity .3s; pointer-events: none;
+      box-shadow: 0 8px 25px rgba(91,14,26,.35);
     }
     .cart-toast.show { opacity: 1; }
 
@@ -408,7 +558,9 @@
       padding: 13px 22px; border-radius: 50px; display: flex; align-items: center;
       gap: 8px; font-size: 12px; font-weight: 600;
       box-shadow: 0 8px 25px rgba(91,14,26,.35); z-index: 999;
+      transition: transform .2s, background .2s;
     }
+    .floating-btn:hover { transform: translateY(-2px); background: var(--grenat-clair); }
 
     /* Responsive */
     @media (hover: none) {
@@ -421,18 +573,19 @@
       .footer-grid > div:nth-child(5) { grid-column: 1 / -1; }
     }
     @media (max-width: 1050px) {
-      .shop-layout { grid-template-columns: 1fr; padding: 25px 20px 50px; }
+      .shop-layout { grid-template-columns: 1fr; padding-bottom: 45px; }
       .filters-sidebar { position: static; max-height: none; }
       .header-search { display: none; }
       header, footer { padding-left: 24px; padding-right: 24px; }
       .logo-box { position: static; transform: none; }
-      .page-hero h1 { font-size: 44px; }
+      .page-title { font-size: 38px; }
       .trust-row { grid-template-columns: repeat(3, 1fr); padding: 20px 24px; }
     }
     @media (max-width: 820px) {
       .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-      .sg-media { height: 220px; }
+      .sg-media { height: 215px; }
       nav ul { gap: 18px; }
+      .shop-tiles { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .footer-grid > div:nth-child(5) { grid-column: auto; }
       .trust-row { grid-template-columns: repeat(2, 1fr); }
@@ -441,9 +594,7 @@
       .logo-title { font-size: 28px; letter-spacing: 5px; }
       nav ul { gap: 12px; }
       nav > ul > li > a { font-size: 10px; padding: 11px 0; }
-      .page-hero { padding: 36px 16px 32px; }
-      .page-hero h1 { font-size: 36px; }
-      .shop-layout { padding: 18px 14px 45px; }
+      .page-title { font-size: 32px; }
       .grid { grid-template-columns: 1fr; gap: 14px; }
       .sg-media { height: 210px; padding: 8px; }
       .sg-body { padding: 12px; }
@@ -496,76 +647,109 @@
     </nav>
   </header>
 
-  <!-- ================= HERO ================= -->
-  <section class="page-hero">
-    <div class="hero-tag">Collection Masculine</div>
-    <h1>Parfums Homme</h1>
-    <p>Des fragrances puissantes, élégantes et inoubliables. Une sélection exclusive pour l'homme qui affirme sa présence.</p>
-  </section>
+  <!-- ================= BREADCRUMB + PAGE HEAD ================= -->
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a><span class="sep">/</span><a href="parfums.html">Parfums</a><span class="sep">/</span>Homme
+    </nav>
 
-  <!-- ================= SHOP ================= -->
-  <div class="shop-layout filter-closed" id="shopLayout">
-    <aside class="filters-sidebar">
-      <div class="filter-top-bar">
-        <h3>Filtres</h3>
-        <button class="filter-hide-btn" onclick="toggleFilters()">Cacher ✕</button>
-      </div>
-      <div class="filter-block">
-        <h4>Marque</h4>
-        <div class="filter-chips">
-          <button class="filter-chip" onclick="toggleBrand(this,'Paco Rabanne')">Paco Rabanne</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Xerjoff')">Xerjoff</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Amouage')">Amouage</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Nishane')">Nishane</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Hugo Boss')">Hugo Boss</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Azzaro')">Azzaro</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Montblanc')">Montblanc</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Guerlain')">Guerlain</button>
-          <button class="filter-chip" onclick="toggleBrand(this,'Assaf')">Assaf</button>
-        </div>
-      </div>
-      <div class="filter-block">
-        <h4>Prix</h4>
-        <div class="filter-chips">
-          <button class="filter-chip" onclick="togglePrice(this,'low')">≤ 70 000</button>
-          <button class="filter-chip" onclick="togglePrice(this,'mid')">70 000 – 150 000</button>
-          <button class="filter-chip" onclick="togglePrice(this,'high')">150 000 +</button>
-        </div>
-      </div>
-      <div class="filter-block">
-        <h4>Nouveautés</h4>
-        <div class="filter-chips">
-          <button class="filter-chip" onclick="toggleNew(this)">Nouveautés</button>
-        </div>
-      </div>
-      <div class="filter-block">
-        <h4>Promotions</h4>
-        <div class="filter-chips">
-          <button class="filter-chip" onclick="togglePromo(this)">En promotion</button>
-        </div>
-      </div>
-    </aside>
+    <header class="page-head">
+      <h1 class="page-title">Parfums Homme</h1>
+      <p class="page-intro">Des fragrances masculines puissantes, élégantes et inoubliables — sélectionnées une à une pour leur caractère et leur tenue.</p>
+    </header>
 
-    <div class="content-main">
-      <button class="show-filters-btn" onclick="toggleFilters()">Afficher les filtres ☰</button>
-      <div class="toolbar">
-        <input type="text" class="search-box" id="searchBox" placeholder="Rechercher un parfum...">
-        <div class="toolbar-right">
-          <select class="sort-select" id="sortSelect" onchange="applySort()">
-            <option value="default">Trier : Sélection</option>
-            <option value="price-asc">Prix croissant</option>
-            <option value="price-desc">Prix décroissant</option>
-            <option value="name-asc">Nom A → Z</option>
-            <option value="brand-asc">Marque A → Z</option>
-          </select>
-          <span class="count" id="productCount"></span>
+    <!-- ================= 2 TILES (Sillage style) ================= -->
+    <div class="shop-tiles">
+      <a class="shop-tile" href="guide-cadeaux.html">
+        <span>Trouvez votre parfum idéal</span>
+      </a>
+      <a class="shop-tile" href="promotions.html">
+        <span>Promotions & bons plans</span>
+      </a>
+    </div>
+
+    <!-- ================= FAMILY CHIPS (Sillage style) ================= -->
+    <ul class="family-chips" id="familles">
+      <li><span class="chip active" onclick="toggleFamily(this,'')">Tous les hommes</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Boisé')">Boisés</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Ambré')">Ambrés</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Cuir')">Cuirés</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Épice')">Épicés</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Frais')">Frais & Hespéridés</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Oud')">Oud</span></li>
+      <li><span class="chip" onclick="toggleFamily(this,'Gourmand')">Gourmands</span></li>
+    </ul>
+  </div>
+
+  <!-- ================= SHOP LAYOUT ================= -->
+  <div class="container">
+    <div class="shop-layout filter-closed" id="shopLayout">
+      <aside class="filters-sidebar">
+        <div class="filter-top-bar">
+          <h3>Filtres</h3>
+          <button class="filter-hide-btn" onclick="toggleFilters()">Cacher ✕</button>
         </div>
+        <div class="filter-block">
+          <h4>Marque</h4>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="toggleBrand(this,'Paco Rabanne')">Paco Rabanne</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Xerjoff')">Xerjoff</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Amouage')">Amouage</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Nishane')">Nishane</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Hugo Boss')">Hugo Boss</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Azzaro')">Azzaro</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Montblanc')">Montblanc</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Guerlain')">Guerlain</button>
+            <button class="filter-chip" onclick="toggleBrand(this,'Assaf')">Assaf</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <h4>Prix</h4>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="togglePrice(this,'low')">≤ 70 000</button>
+            <button class="filter-chip" onclick="togglePrice(this,'mid')">70 000 – 150 000</button>
+            <button class="filter-chip" onclick="togglePrice(this,'high')">150 000 +</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <h4>Nouveautés</h4>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="toggleNew(this)">Nouveautés</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <h4>Promotions</h4>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="togglePromo(this)">En promotion</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="content-main">
+        <button class="show-filters-btn" onclick="toggleFilters()">Filtrer ☰</button>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" class="search-box" id="searchBox" placeholder="Rechercher un parfum...">
+          </div>
+          <div class="toolbar-right">
+            <select class="sort-select" id="sortSelect" onchange="applySort()" aria-label="Trier">
+              <option value="default">Trier : Sélection</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name-asc">Nom (A–Z)</option>
+              <option value="brand-asc">Marque (A–Z)</option>
+            </select>
+            <span class="count" id="productCount"></span>
+          </div>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
       </div>
-      <div class="grid" id="productGrid"></div>
     </div>
   </div>
 
-  <!-- ================= 7 AVANTAGES AMOUR (SOUS LES PARFUMS, AVANT LE FOOTER) ================= -->
+  <!-- ================= 7 AVANTAGES AMOUR (SOUS LES PARFUMS) ================= -->
   <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -678,7 +862,7 @@
     </div>
   </footer>
 
-  <!-- ================= BOUTON FLOTTANT ================= -->
+  <!-- BOUTON FLOTTANT -->
   <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Un conseil ?</a>
 
   <!-- ================= CART DRAWER ================= -->
@@ -703,66 +887,66 @@
 
   <script>
     const HOMME_PRODUCTS = [
-      { nom:"Pure XS", marque:"Paco Rabanne", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"purexshommepacorabanne.jpg", size:"100 ml", desc:"L'excès à l'état pur.", tete:"Gingembre, Thym", coeur:"Vanille, Cannelle", fond:"Myrrhe, Cèdre" },
-      { nom:"Reef 33", marque:"Reef Perfumes", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"reef33.jpg", size:"100 ml", desc:"Élégance orientale et modernité.", tete:"Safran", coeur:"Romarin", fond:"Oud" },
-      { nom:"Spicebomb Dark Leather", marque:"Viktor & Rolf", prix:"85 000 FCFA", numprice:85000, ancien:"105 000 FCFA", img:"spicebomb.jpg", size:"100 ml", desc:"Une présence puissante et énigmatique.", tete:"Cuir, Tabac", coeur:"Cannelle, Safran", fond:"Vétiver" },
-      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", size:"100 ml", desc:"Un parfum masculin intense et séduisant.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré" },
-      { nom:"Noir Al Majed Oud", marque:"Al Majed Oud", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"noiralmajed.jpg", size:"100 ml", desc:"Un parfum mixte, intense et mystérieux.", tete:"Framboise, Iris", coeur:"Cuir, Bois", fond:"Ambre" },
-      { nom:"Orange du Brésil", marque:"Xerjoff", prix:"205 000 FCFA", numprice:205000, ancien:"245 000 FCFA", img:"orangedubresil.jpg", size:"100 ml", desc:"Un cocktail de fruits précieux.", tete:"Orange", coeur:"Melon", fond:"Musc blanc" },
-      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", size:"100 ml", desc:"Un chef-d'œuvre fruité et solaire.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille & Musc" },
-      { nom:"Decas", marque:"Xerjoff", prix:"175 000 FCFA", numprice:175000, ancien:"195 000 FCFA", img:"decas.jpg", size:"100 ml", desc:"Une élégance qui se porte.", tete:"Mandarine", coeur:"Tubéreuse", fond:"Tabac, Vanille" },
-      { nom:"Torino 23", marque:"Xerjoff", prix:"135 000 FCFA", numprice:135000, ancien:"155 000 FCFA", img:"torino23.jpg", size:"50 ml", desc:"Un parfum de caractère.", tete:"Fleurs", coeur:"Épices fraîches", fond:"Boisé" },
-      { nom:"Torino 25", marque:"Xerjoff", prix:"125 000 FCFA", numprice:125000, ancien:"175 000 FCFA", img:"torino25.jpg", size:"50 ml", desc:"L'élégance de la victoire.", tete:"Pamplemousse", coeur:"Safran, Cuir", fond:"Vétiver" },
-      { nom:"Ouverture", marque:"Xerjoff", prix:"115 000 FCFA", numprice:115000, ancien:"135 000 FCFA", img:"ouverture.jpg", size:"50 ml", desc:"L'élégance n'a pas de genre.", tete:"Bergamote", coeur:"Rose, Cannelle", fond:"Ambre" },
-      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", size:"200 ml", desc:"Une fraîcheur boisée et élégante.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille" },
-      { nom:"The Scent Private Accord", marque:"Hugo Boss", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"bossthescent.jpg", size:"100 ml", desc:"Cacao, café et sensualité.", tete:"Cacao", coeur:"Café", fond:"Vanille, Cuir" },
-      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", size:"100 ml", desc:"Un voyage olfactif riche en cuir.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud" },
-      { nom:"Perseveranza", marque:"Xerjoff", prix:"275 000 FCFA", numprice:275000, ancien:"295 000 FCFA", img:"perseveranza.jpg", size:"100 ml", desc:"Une signature riche et persévérante.", tete:"Cerise", coeur:"Patchouli", fond:"Cuir" },
-      { nom:"Xerjoff Lamborghini", marque:"Xerjoff", prix:"310 000 FCFA", numprice:310000, ancien:"350 000 FCFA", img:"lamborghini.jpg", size:"100 ml", desc:"L'alliance du luxe et de la puissance.", tete:"Citron", coeur:"Épices", fond:"Cuir, Bois" },
-      { nom:"Tabac Sahara", marque:"Guerlain", prix:"125 000 FCFA", numprice:125000, ancien:"155 000 FCFA", img:"tabacsahara.jpg", size:"75 ml", desc:"La puissance du tabac fumé.", tete:"Encens", coeur:"Framboise", fond:"Tabac, Myrrhe" },
-      { nom:"Woody Leather", marque:"Clive Christian", prix:"265 000 FCFA", numprice:265000, ancien:"285 000 FCFA", img:"woodyleather.jpg", size:"50 ml", desc:"La noblesse du cuir.", tete:"Mandarine, Safran", coeur:"Tabac", fond:"Oud, Cuir" },
-      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", size:"100 ml", desc:"Fraîcheur intense de menthe.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois" },
-      { nom:"Honour Man", marque:"Amouage", prix:"215 000 FCFA", numprice:215000, ancien:"250 000 FCFA", img:"honour.jpg", size:"100 ml", desc:"Élégant, puissant et distingué.", tete:"Poivre rose", coeur:"Encens", fond:"Oud, Cuir" },
-      { nom:"Interlude Man", marque:"Amouage", prix:"240 000 FCFA", numprice:240000, ancien:"265 000 FCFA", img:"interlude.jpg", size:"100 ml", desc:"Un parfum masculin et magnétique.", tete:"Origan", coeur:"Encens", fond:"Oud, Ambre" },
-      { nom:"Liquid Brun", marque:"French Avenue", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"liquidbrun.jpg", size:"100 ml", desc:"Un gourmand épicé et enveloppant.", tete:"Épices", coeur:"Fleur d'oranger", fond:"Vanille, Praliné" },
-      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", size:"125 ml", desc:"Une vanille Bourbon majestueuse.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc" },
-      { nom:"Ambra Calabria", marque:"Nishane", prix:"105 000 FCFA", numprice:105000, ancien:"160 000 FCFA", img:"ambracalabria.jpg", size:"50 ml", desc:"Un extrait de parfum précieux.", tete:"Bergamote", coeur:"Ambre", fond:"Bois, Musc" },
-      { nom:"Sultan Vetiver", marque:"Nishane", prix:"120 000 FCFA", numprice:120000, ancien:"", img:"sultanvetiver.jpg", size:"50 ml", desc:"Vétiver majestueux et boisé.", tete:"Bergamote", coeur:"Vétiver", fond:"Bois, Ambre" },
-      { nom:"Safran Cologne", marque:"Nishane", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"safrancologne.jpg", size:"50 ml", desc:"Une Cologne intense au safran.", tete:"Safran", coeur:"Épices", fond:"Bois" },
-      { nom:"Unutamam", marque:"Nishane", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"unutamam.jpg", size:"30 ml", desc:"Aromatique, fumé et boisé.", tete:"Aromatique", coeur:"Fumé", fond:"Caramel, Bois" },
-      { nom:"Casamorati 1888", marque:"Xerjoff", prix:"110 000 FCFA", numprice:110000, ancien:"150 000 FCFA", img:"casamorati1888.jpg", size:"100 ml", desc:"Épices précieuses et bouquet floral.", tete:"Épices", coeur:"Floral", fond:"Boisé ambré" },
-      { nom:"Vanilla Cake", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"vanillacake.jpg", size:"100 ml", desc:"Une vanille crémeuse et gourmande.", tete:"Vanille", coeur:"Gourmand", fond:"Bois, Musc", isNew:true },
-      { nom:"Montana", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"montana.jpg", size:"100 ml", desc:"Une signature de caractère.", tete:"Épices", coeur:"Cuir", fond:"Bois", isNew:true },
-      { nom:"Falcon Leather", marque:"Matière Première", prix:"155 000 FCFA", numprice:155000, ancien:"195 000 FCFA", img:"falconleather.jpg", size:"100 ml", desc:"Une signature mixte et mystérieuse.", tete:"Cuir", coeur:"Épices", fond:"Bois" },
-      { nom:"Stronger With You Tobacco", marque:"Emporio Armani", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"strongertobacco.jpg", size:"100 ml", desc:"Le charme du tabac.", tete:"Tabac", coeur:"Épices", fond:"Vanille", isNew:true },
-      { nom:"Montblanc Explorer", marque:"Montblanc", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"explorer.jpg", size:"100 ml", desc:"Une fraîcheur élégante.", tete:"Bergamote", coeur:"Poivre rose", fond:"Vétiver, Cuir" },
-      { nom:"Lune Féline", marque:"Atelier des Ors", prix:"225 000 FCFA", numprice:225000, ancien:"255 000 FCFA", img:"lunefeline.jpg", size:"100 ml", desc:"Une vanille sombre et addictive.", tete:"Vanille", coeur:"Ambre", fond:"Bois" },
-      { nom:"Aube Rubis", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"auberubis.jpg", size:"100 ml", desc:"Un départ fruité et lumineux.", tete:"Cassis, Pamplemousse", coeur:"Violette", fond:"Patchouli, Vétiver" },
-      { nom:"Cuir Sacré", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"cuirsacre.jpg", size:"100 ml", desc:"Le caractère du cuir.", tete:"Cuir, Safran", coeur:"Encens", fond:"Bois" },
-      { nom:"Larmes du Désert", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"larmesdudesert.jpg", size:"100 ml", desc:"Quand l'encens rencontre l'or.", tete:"Encens", coeur:"Or, Bois", fond:"Ambre" },
-      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", size:"50 ml", desc:"Une pêche veloutée.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille" },
-      { nom:"B-612", marque:"Nishane", prix:"110 000 FCFA", numprice:110000, ancien:"165 000 FCFA", img:"nishaneb612.jpg", size:"50 ml", desc:"Une fragrance inspirée du Petit Prince.", tete:"Lavande", coeur:"Cèdre", fond:"Patchouli" },
-      { nom:"Amorod", marque:"Thameen", prix:"110 000 FCFA", numprice:110000, ancien:"155 000 FCFA", img:"amorod.jpg", size:"100 ml", desc:"Un parfum riche et raffiné.", tete:"Fruits", coeur:"Épices", fond:"Ambre, Oud" },
-      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", size:"150 ml", desc:"Une fraîcheur épicée et boisée.", tete:"Épices", coeur:"Bois", fond:"Musc" },
-      { nom:"Rose Magnetic", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"rosemagnetic.jpg", size:"100 ml", desc:"Une rose fraîche et fruitée.", tete:"Rose", coeur:"Fruits", fond:"Vanille" },
-      { nom:"The Musc", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"themusc.jpg", size:"100 ml", desc:"Une peau délicatement parfumée.", tete:"Musc", coeur:"Fleurs", fond:"Bois" },
-      { nom:"Patchouli Mania", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"patchoulimania.jpg", size:"100 ml", desc:"Un patchouli profond.", tete:"Noisette", coeur:"Cacao", fond:"Patchouli, Vétiver" },
-      { nom:"Musk Mubakhar", marque:"Arabian Oud", prix:"110 000 FCFA", numprice:110000, ancien:"135 000 FCFA", img:"muskmubakhar.jpg", size:"100 ml", desc:"Encens, bois fumés et musc.", tete:"Encens", coeur:"Bois fumés", fond:"Musc velouté" },
-      { nom:"Allure Homme Édition Blanche", marque:"Chanel", prix:"115 000 FCFA", numprice:115000, ancien:"125 000 FCFA", img:"allureblanche.jpg", size:"100 ml", desc:"Fraîcheur citronnée et vanille crémeuse.", tete:"Citron", coeur:"Vanille", fond:"Bois" },
-      { nom:"Midsummer Dream", marque:"Roja Parfums", prix:"255 000 FCFA", numprice:255000, ancien:"285 000 FCFA", img:"roja.jpg", size:"100 ml", desc:"Un rêve de luxe.", tete:"Fruits", coeur:"Fleurs", fond:"Bois, Musc" },
-      { nom:"Red Rodeo", marque:"The Talented Table", prix:"35 000 FCFA", numprice:35000, ancien:"45 000 FCFA", img:"redrodeo.jpg", size:"50 ml", desc:"Une fragrance audacieuse.", tete:"Épices", coeur:"Bois", fond:"Ambre" },
-      { nom:"L.12.12 Original Aqua", marque:"Lacoste", prix:"65 000 FCFA", numprice:65000, ancien:"75 000 FCFA", img:"lacosteaqua.jpg", size:"100 ml", desc:"La fraîcheur a une signature.", tete:"Agrumes", coeur:"Aquatique", fond:"Boisé" },
-      { nom:"Y L'Elixir", marque:"Yves Saint Laurent", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"yslelixir.jpg", size:"60 ml", desc:"Une lavande élégante.", tete:"Lavande", coeur:"Oud", fond:"Encens" },
-      { nom:"Legend Elixir", marque:"Montblanc", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"legendelixir.jpg", size:"100 ml", desc:"Une élégance masculine discrète.", tete:"Lavande", coeur:"Iris, Épices", fond:"Vanille, Ambre" },
-      { nom:"Acqua di Giò EDP", marque:"Giorgio Armani", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"acquadigio.jpg", size:"100 ml", desc:"Fraîcheur marine et agrumes.", tete:"Agrumes", coeur:"Notes marines", fond:"Boisé" },
-      { nom:"Wild Colt", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"wildcolt.jpg", size:"100 ml", desc:"Fraîcheur aromatique et cuirée.", tete:"Aromatique", coeur:"Épices", fond:"Cuir" },
-      { nom:"Strike Black", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"strikeblack.jpg", size:"100 ml", desc:"Ananas fruité et épices.", tete:"Ananas", coeur:"Agrumes", fond:"Épices" },
-      { nom:"Glitch", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"glitch.jpg", size:"125 ml", desc:"Framboise juteuse et vanille.", tete:"Framboise", coeur:"Fleur d'oranger", fond:"Vanille" },
-      { nom:"Stronger With You Amber", marque:"Emporio Armani", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"strongeramber.jpg", size:"100 ml", desc:"Lavande fraîche et ambre sensuel.", tete:"Lavande", coeur:"Ambre", fond:"Vanille" },
-      { nom:"No 4 Après L'Amour", marque:"Thomas Kosmala", prix:"95 000 FCFA", numprice:95000, ancien:"", img:"kosmala4.jpg", size:"100 ml", desc:"Agrumes pétillants et épices.", tete:"Agrumes", coeur:"Épices", fond:"Bois, Musc" },
-      { nom:"Light Blue Forever", marque:"Dolce & Gabbana", prix:"95 000 FCFA", numprice:95000, ancien:"100 000 FCFA", img:"lightblueforever.jpg", size:"100 ml", desc:"Fraîcheur méditerranéenne.", tete:"Citron", coeur:"Pomme", fond:"Cèdre" },
-      { nom:"Scandal Intense", marque:"Jean Paul Gaultier", prix:"110 000 FCFA", numprice:110000, ancien:"", img:"scandalintense.jpg", size:"100 ml", desc:"Un caractère audacieux.", tete:"Sauge aromatique", coeur:"Cuir", fond:"Vétiver" },
-      { nom:"Boss Collection", marque:"Hugo Boss", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"bosscollection.jpg", size:"50 ml", desc:"Le luxe discret.", tete:"Lavande", coeur:"Ambre", fond:"Vanille" }
+      { nom:"Pure XS", marque:"Paco Rabanne", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"purexshommepacorabanne.jpg", size:"100 ml", desc:"L'excès à l'état pur.", tete:"Gingembre, Thym", coeur:"Vanille, Cannelle", fond:"Myrrhe, Cèdre", famille:"Épice" },
+      { nom:"Reef 33", marque:"Reef Perfumes", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"reef33.jpg", size:"100 ml", desc:"Élégance orientale et modernité.", tete:"Safran", coeur:"Romarin", fond:"Oud", famille:"Oud" },
+      { nom:"Spicebomb Dark Leather", marque:"Viktor & Rolf", prix:"85 000 FCFA", numprice:85000, ancien:"105 000 FCFA", img:"spicebomb.jpg", size:"100 ml", desc:"Une présence puissante et énigmatique.", tete:"Cuir, Tabac", coeur:"Cannelle, Safran", fond:"Vétiver", famille:"Cuir" },
+      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", size:"100 ml", desc:"Un parfum masculin intense et séduisant.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré", famille:"Ambré" },
+      { nom:"Noir Al Majed Oud", marque:"Al Majed Oud", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"noiralmajed.jpg", size:"100 ml", desc:"Un parfum mixte, intense et mystérieux.", tete:"Framboise, Iris", coeur:"Cuir, Bois", fond:"Ambre", famille:"Oud" },
+      { nom:"Orange du Brésil", marque:"Xerjoff", prix:"205 000 FCFA", numprice:205000, ancien:"245 000 FCFA", img:"orangedubresil.jpg", size:"100 ml", desc:"Un cocktail de fruits précieux.", tete:"Orange", coeur:"Melon", fond:"Musc blanc", famille:"Frais" },
+      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", size:"100 ml", desc:"Un chef-d'œuvre fruité et solaire.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille & Musc", famille:"Frais" },
+      { nom:"Decas", marque:"Xerjoff", prix:"175 000 FCFA", numprice:175000, ancien:"195 000 FCFA", img:"decas.jpg", size:"100 ml", desc:"Une élégance qui se porte.", tete:"Mandarine", coeur:"Tubéreuse", fond:"Tabac, Vanille", famille:"Ambré" },
+      { nom:"Torino 23", marque:"Xerjoff", prix:"135 000 FCFA", numprice:135000, ancien:"155 000 FCFA", img:"torino23.jpg", size:"50 ml", desc:"Un parfum de caractère.", tete:"Fleurs", coeur:"Épices fraîches", fond:"Boisé", famille:"Boisé" },
+      { nom:"Torino 25", marque:"Xerjoff", prix:"125 000 FCFA", numprice:125000, ancien:"175 000 FCFA", img:"torino25.jpg", size:"50 ml", desc:"L'élégance de la victoire.", tete:"Pamplemousse", coeur:"Safran, Cuir", fond:"Vétiver", famille:"Cuir" },
+      { nom:"Ouverture", marque:"Xerjoff", prix:"115 000 FCFA", numprice:115000, ancien:"135 000 FCFA", img:"ouverture.jpg", size:"50 ml", desc:"L'élégance n'a pas de genre.", tete:"Bergamote", coeur:"Rose, Cannelle", fond:"Ambre", famille:"Ambré" },
+      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", size:"200 ml", desc:"Une fraîcheur boisée et élégante.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille", famille:"Boisé" },
+      { nom:"The Scent Private Accord", marque:"Hugo Boss", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"bossthescent.jpg", size:"100 ml", desc:"Cacao, café et sensualité.", tete:"Cacao", coeur:"Café", fond:"Vanille, Cuir", famille:"Gourmand" },
+      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", size:"100 ml", desc:"Un voyage olfactif riche en cuir.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud", famille:"Cuir" },
+      { nom:"Perseveranza", marque:"Xerjoff", prix:"275 000 FCFA", numprice:275000, ancien:"295 000 FCFA", img:"perseveranza.jpg", size:"100 ml", desc:"Une signature riche et persévérante.", tete:"Cerise", coeur:"Patchouli", fond:"Cuir", famille:"Cuir" },
+      { nom:"Xerjoff Lamborghini", marque:"Xerjoff", prix:"310 000 FCFA", numprice:310000, ancien:"350 000 FCFA", img:"lamborghini.jpg", size:"100 ml", desc:"L'alliance du luxe et de la puissance.", tete:"Citron", coeur:"Épices", fond:"Cuir, Bois", famille:"Cuir" },
+      { nom:"Tabac Sahara", marque:"Guerlain", prix:"125 000 FCFA", numprice:125000, ancien:"155 000 FCFA", img:"tabacsahara.jpg", size:"75 ml", desc:"La puissance du tabac fumé.", tete:"Encens", coeur:"Framboise", fond:"Tabac, Myrrhe", famille:"Ambré" },
+      { nom:"Woody Leather", marque:"Clive Christian", prix:"265 000 FCFA", numprice:265000, ancien:"285 000 FCFA", img:"woodyleather.jpg", size:"50 ml", desc:"La noblesse du cuir.", tete:"Mandarine, Safran", coeur:"Tabac", fond:"Oud, Cuir", famille:"Cuir" },
+      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", size:"100 ml", desc:"Fraîcheur intense de menthe.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois", famille:"Frais" },
+      { nom:"Honour Man", marque:"Amouage", prix:"215 000 FCFA", numprice:215000, ancien:"250 000 FCFA", img:"honour.jpg", size:"100 ml", desc:"Élégant, puissant et distingué.", tete:"Poivre rose", coeur:"Encens", fond:"Oud, Cuir", famille:"Oud" },
+      { nom:"Interlude Man", marque:"Amouage", prix:"240 000 FCFA", numprice:240000, ancien:"265 000 FCFA", img:"interlude.jpg", size:"100 ml", desc:"Un parfum masculin et magnétique.", tete:"Origan", coeur:"Encens", fond:"Oud, Ambre", famille:"Ambré" },
+      { nom:"Liquid Brun", marque:"French Avenue", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"liquidbrun.jpg", size:"100 ml", desc:"Un gourmand épicé et enveloppant.", tete:"Épices", coeur:"Fleur d'oranger", fond:"Vanille, Praliné", famille:"Gourmand" },
+      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", size:"125 ml", desc:"Une vanille Bourbon majestueuse.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc", famille:"Ambré" },
+      { nom:"Ambra Calabria", marque:"Nishane", prix:"105 000 FCFA", numprice:105000, ancien:"160 000 FCFA", img:"ambracalabria.jpg", size:"50 ml", desc:"Un extrait de parfum précieux.", tete:"Bergamote", coeur:"Ambre", fond:"Bois, Musc", famille:"Ambré" },
+      { nom:"Sultan Vetiver", marque:"Nishane", prix:"120 000 FCFA", numprice:120000, ancien:"", img:"sultanvetiver.jpg", size:"50 ml", desc:"Vétiver majestueux et boisé.", tete:"Bergamote", coeur:"Vétiver", fond:"Bois, Ambre", famille:"Boisé" },
+      { nom:"Safran Cologne", marque:"Nishane", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"safrancologne.jpg", size:"50 ml", desc:"Une Cologne intense au safran.", tete:"Safran", coeur:"Épices", fond:"Bois", famille:"Épice" },
+      { nom:"Unutamam", marque:"Nishane", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"unutamam.jpg", size:"30 ml", desc:"Aromatique, fumé et boisé.", tete:"Aromatique", coeur:"Fumé", fond:"Caramel, Bois", famille:"Boisé" },
+      { nom:"Casamorati 1888", marque:"Xerjoff", prix:"110 000 FCFA", numprice:110000, ancien:"150 000 FCFA", img:"casamorati1888.jpg", size:"100 ml", desc:"Épices précieuses et bouquet floral.", tete:"Épices", coeur:"Floral", fond:"Boisé ambré", famille:"Boisé" },
+      { nom:"Vanilla Cake", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"vanillacake.jpg", size:"100 ml", desc:"Une vanille crémeuse et gourmande.", tete:"Vanille", coeur:"Gourmand", fond:"Bois, Musc", isNew:true, famille:"Gourmand" },
+      { nom:"Montana", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"montana.jpg", size:"100 ml", desc:"Une signature de caractère.", tete:"Épices", coeur:"Cuir", fond:"Bois", isNew:true, famille:"Cuir" },
+      { nom:"Falcon Leather", marque:"Matière Première", prix:"155 000 FCFA", numprice:155000, ancien:"195 000 FCFA", img:"falconleather.jpg", size:"100 ml", desc:"Une signature mixte et mystérieuse.", tete:"Cuir", coeur:"Épices", fond:"Bois", famille:"Cuir" },
+      { nom:"Stronger With You Tobacco", marque:"Emporio Armani", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"strongertobacco.jpg", size:"100 ml", desc:"Le charme du tabac.", tete:"Tabac", coeur:"Épices", fond:"Vanille", isNew:true, famille:"Ambré" },
+      { nom:"Montblanc Explorer", marque:"Montblanc", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"explorer.jpg", size:"100 ml", desc:"Une fraîcheur élégante.", tete:"Bergamote", coeur:"Poivre rose", fond:"Vétiver, Cuir", famille:"Frais" },
+      { nom:"Lune Féline", marque:"Atelier des Ors", prix:"225 000 FCFA", numprice:225000, ancien:"255 000 FCFA", img:"lunefeline.jpg", size:"100 ml", desc:"Une vanille sombre et addictive.", tete:"Vanille", coeur:"Ambre", fond:"Bois", famille:"Ambré" },
+      { nom:"Aube Rubis", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"auberubis.jpg", size:"100 ml", desc:"Un départ fruité et lumineux.", tete:"Cassis, Pamplemousse", coeur:"Violette", fond:"Patchouli, Vétiver", famille:"Frais" },
+      { nom:"Cuir Sacré", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"cuirsacre.jpg", size:"100 ml", desc:"Le caractère du cuir.", tete:"Cuir, Safran", coeur:"Encens", fond:"Bois", famille:"Cuir" },
+      { nom:"Larmes du Désert", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"larmesdudesert.jpg", size:"100 ml", desc:"Quand l'encens rencontre l'or.", tete:"Encens", coeur:"Or, Bois", fond:"Ambre", famille:"Ambré" },
+      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", size:"50 ml", desc:"Une pêche veloutée.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille", famille:"Gourmand" },
+      { nom:"B-612", marque:"Nishane", prix:"110 000 FCFA", numprice:110000, ancien:"165 000 FCFA", img:"nishaneb612.jpg", size:"50 ml", desc:"Une fragrance inspirée du Petit Prince.", tete:"Lavande", coeur:"Cèdre", fond:"Patchouli", famille:"Boisé" },
+      { nom:"Amorod", marque:"Thameen", prix:"110 000 FCFA", numprice:110000, ancien:"155 000 FCFA", img:"amorod.jpg", size:"100 ml", desc:"Un parfum riche et raffiné.", tete:"Fruits", coeur:"Épices", fond:"Ambre, Oud", famille:"Oud" },
+      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", size:"150 ml", desc:"Une fraîcheur épicée et boisée.", tete:"Épices", coeur:"Bois", fond:"Musc", famille:"Boisé" },
+      { nom:"Rose Magnetic", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"rosemagnetic.jpg", size:"100 ml", desc:"Une rose fraîche et fruitée.", tete:"Rose", coeur:"Fruits", fond:"Vanille", famille:"Frais" },
+      { nom:"The Musc", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"themusc.jpg", size:"100 ml", desc:"Une peau délicatement parfumée.", tete:"Musc", coeur:"Fleurs", fond:"Bois", famille:"Frais" },
+      { nom:"Patchouli Mania", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"patchoulimania.jpg", size:"100 ml", desc:"Un patchouli profond.", tete:"Noisette", coeur:"Cacao", fond:"Patchouli, Vétiver", famille:"Boisé" },
+      { nom:"Musk Mubakhar", marque:"Arabian Oud", prix:"110 000 FCFA", numprice:110000, ancien:"135 000 FCFA", img:"muskmubakhar.jpg", size:"100 ml", desc:"Encens, bois fumés et musc.", tete:"Encens", coeur:"Bois fumés", fond:"Musc velouté", famille:"Oud" },
+      { nom:"Allure Homme Édition Blanche", marque:"Chanel", prix:"115 000 FCFA", numprice:115000, ancien:"125 000 FCFA", img:"allureblanche.jpg", size:"100 ml", desc:"Fraîcheur citronnée et vanille crémeuse.", tete:"Citron", coeur:"Vanille", fond:"Bois", famille:"Frais" },
+      { nom:"Midsummer Dream", marque:"Roja Parfums", prix:"255 000 FCFA", numprice:255000, ancien:"285 000 FCFA", img:"roja.jpg", size:"100 ml", desc:"Un rêve de luxe.", tete:"Fruits", coeur:"Fleurs", fond:"Bois, Musc", famille:"Ambré" },
+      { nom:"Red Rodeo", marque:"The Talented Table", prix:"35 000 FCFA", numprice:35000, ancien:"45 000 FCFA", img:"redrodeo.jpg", size:"50 ml", desc:"Une fragrance audacieuse.", tete:"Épices", coeur:"Bois", fond:"Ambre", famille:"Épice" },
+      { nom:"L.12.12 Original Aqua", marque:"Lacoste", prix:"65 000 FCFA", numprice:65000, ancien:"75 000 FCFA", img:"lacosteaqua.jpg", size:"100 ml", desc:"La fraîcheur a une signature.", tete:"Agrumes", coeur:"Aquatique", fond:"Boisé", famille:"Frais" },
+      { nom:"Y L'Elixir", marque:"Yves Saint Laurent", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"yslelixir.jpg", size:"60 ml", desc:"Une lavande élégante.", tete:"Lavande", coeur:"Oud", fond:"Encens", famille:"Ambré" },
+      { nom:"Legend Elixir", marque:"Montblanc", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"legendelixir.jpg", size:"100 ml", desc:"Une élégance masculine discrète.", tete:"Lavande", coeur:"Iris, Épices", fond:"Vanille, Ambre", famille:"Ambré" },
+      { nom:"Acqua di Giò EDP", marque:"Giorgio Armani", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"acquadigio.jpg", size:"100 ml", desc:"Fraîcheur marine et agrumes.", tete:"Agrumes", coeur:"Notes marines", fond:"Boisé", famille:"Frais" },
+      { nom:"Wild Colt", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"wildcolt.jpg", size:"100 ml", desc:"Fraîcheur aromatique et cuirée.", tete:"Aromatique", coeur:"Épices", fond:"Cuir", famille:"Cuir" },
+      { nom:"Strike Black", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"strikeblack.jpg", size:"100 ml", desc:"Ananas fruité et épices.", tete:"Ananas", coeur:"Agrumes", fond:"Épices", famille:"Frais" },
+      { nom:"Glitch", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"glitch.jpg", size:"125 ml", desc:"Framboise juteuse et vanille.", tete:"Framboise", coeur:"Fleur d'oranger", fond:"Vanille", famille:"Gourmand" },
+      { nom:"Stronger With You Amber", marque:"Emporio Armani", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"strongeramber.jpg", size:"100 ml", desc:"Lavande fraîche et ambre sensuel.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" },
+      { nom:"No 4 Après L'Amour", marque:"Thomas Kosmala", prix:"95 000 FCFA", numprice:95000, ancien:"", img:"kosmala4.jpg", size:"100 ml", desc:"Agrumes pétillants et épices.", tete:"Agrumes", coeur:"Épices", fond:"Bois, Musc", famille:"Frais" },
+      { nom:"Light Blue Forever", marque:"Dolce & Gabbana", prix:"95 000 FCFA", numprice:95000, ancien:"100 000 FCFA", img:"lightblueforever.jpg", size:"100 ml", desc:"Fraîcheur méditerranéenne.", tete:"Citron", coeur:"Pomme", fond:"Cèdre", famille:"Frais" },
+      { nom:"Scandal Intense", marque:"Jean Paul Gaultier", prix:"110 000 FCFA", numprice:110000, ancien:"", img:"scandalintense.jpg", size:"100 ml", desc:"Un caractère audacieux.", tete:"Sauge aromatique", coeur:"Cuir", fond:"Vétiver", famille:"Cuir" },
+      { nom:"Boss Collection", marque:"Hugo Boss", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"bosscollection.jpg", size:"50 ml", desc:"Le luxe discret.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" }
     ];
 
     const CART = {
@@ -840,7 +1024,7 @@
         const shortDesc = (p.desc || '').split('.')[0];
 
         return `
-        <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-size="${p.size}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-new="${p.isNew ? '1' : '0'}">
+        <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-size="${p.size}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-new="${p.isNew ? '1' : '0'}" data-famille="${p.famille || ''}">
           <div class="sg-media" onclick="location.href='${url}'">
             <div class="sg-badges">${badges}</div>
             <img src="${p.img}" alt="${p.nom}" loading="lazy">
@@ -873,6 +1057,7 @@
     const selectedPrices = [];
     let onlyNew = false;
     let onlyPromo = false;
+    let selectedFamily = '';
 
     function toggleFilters() { document.getElementById('shopLayout').classList.toggle('filter-closed'); }
 
@@ -898,12 +1083,19 @@
       onlyPromo = btn.classList.contains('active');
       applyFilters();
     }
+    function toggleFamily(el, fam) {
+      document.querySelectorAll('.family-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      selectedFamily = fam;
+      applyFilters();
+    }
 
     function applyFilters() {
       let list = [...HOMME_PRODUCTS];
       if (selectedBrands.length) list = list.filter(p => selectedBrands.includes(p.marque));
       if (onlyNew) list = list.filter(p => p.isNew);
       if (onlyPromo) list = list.filter(p => AMOUR.discountPercent(p) > 0);
+      if (selectedFamily) list = list.filter(p => (p.famille || '').toLowerCase().includes(selectedFamily.toLowerCase()));
       if (selectedPrices.length) {
         list = list.filter(p => {
           if (selectedPrices.includes('low') && p.numprice <= 70000) return true;
@@ -930,7 +1122,11 @@
 
     function renderGrid(list) {
       const grid = document.getElementById('productGrid');
-      grid.innerHTML = list.map(p => AMOUR.renderCard(p)).join('');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>Aucun parfum trouvé</strong>Essayez de modifier vos filtres ou votre recherche.</div>`;
+      } else {
+        grid.innerHTML = list.map(p => AMOUR.renderCard(p)).join('');
+      }
       document.getElementById('productCount').textContent = list.length + ' parfum' + (list.length > 1 ? 's' : '');
     }
 
