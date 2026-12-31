@@ -9,7 +9,6 @@
     :root {
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
-      --or: #7d1424;
       --ivoire: #fbf8f5;
       --noir: #0f0d0d;
       --gris: #6f6a67;
@@ -139,7 +138,6 @@
       margin: 16px 0 22px;
     }
 
-    /* ===== NOTES TÊTE / CŒUR / BASE ===== */
     .notes-list {
       border-left: 3px solid var(--grenat);
       padding: 6px 0 6px 18px;
@@ -247,7 +245,7 @@
   </header>
 
   <div class="breadcrumb">
-    <a href="index.html">Accueil</a> / <a href="homme.html">Parfums Homme</a> / <span id="bcName">Parfum</span>
+    <a href="index.html">Accueil</a> / <a href="homme.html">Parfums</a> / <span id="bcName">Parfum</span>
   </div>
 
   <main class="product-page">
@@ -267,7 +265,6 @@
 
       <p class="product-desc" id="pDesc"></p>
 
-      <!-- NOTES TÊTE / CŒUR / BASE -->
       <div class="notes-list" id="notesList">
         <p><strong>Tête :</strong> <span id="pTete">—</span></p>
         <p><strong>Cœur :</strong> <span id="pCoeur">—</span></p>
@@ -294,22 +291,35 @@
   <footer>© 2025 AMOUR | PARFUMERIE</footer>
 
   <script>
-    function getParam(name) {
-      return new URLSearchParams(window.location.search).get(name) || '';
-    }
+    // 1. Lire d'abord l'URL (priorité)
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = {
+      nom: params.get('nom') || '',
+      marque: params.get('marque') || '',
+      prix: params.get('prix') || '',
+      ancien: params.get('ancien') || '',
+      img: params.get('img') || '',
+      size: params.get('size') || '',
+      desc: params.get('desc') || '',
+      tete: params.get('tete') || '',
+      coeur: params.get('coeur') || '',
+      base: params.get('base') || ''
+    };
 
+    // 2. Fallback localStorage
     const saved = JSON.parse(localStorage.getItem('amour_product') || '{}');
+
     const data = {
-      nom: getParam('nom') || saved.nom || 'Nom du parfum',
-      marque: getParam('marque') || saved.marque || 'Marque',
-      prix: getParam('prix') || saved.prix || '0 FCFA',
-      ancien: getParam('ancien') || saved.ancien || '',
-      img: getParam('img') || saved.img || '',
-      size: getParam('size') || saved.size || '100 ml',
-      desc: getParam('desc') || saved.desc || '',
-      tete: getParam('tete') || saved.tete || '',
-      coeur: getParam('coeur') || saved.coeur || '',
-      base: getParam('base') || saved.base || ''
+      nom: fromUrl.nom || saved.nom || 'Nom du parfum',
+      marque: fromUrl.marque || saved.marque || 'Marque',
+      prix: fromUrl.prix || saved.prix || '0 FCFA',
+      ancien: fromUrl.ancien || saved.ancien || '',
+      img: fromUrl.img || saved.img || '',
+      size: fromUrl.size || saved.size || '100 ml',
+      desc: fromUrl.desc || saved.desc || '',
+      tete: fromUrl.tete || saved.tete || '',
+      coeur: fromUrl.coeur || saved.coeur || '',
+      base: fromUrl.base || saved.base || ''
     };
 
     document.title = data.nom + ' | AMOUR';
