@@ -1,3 +1,16 @@
+Voici le fichier **`homme.html`** complet et finalisé avec toutes vos demandes :
+
+- **« Tous les hommes » remplacé par « Tous les parfums »**
+- **Footer éclairci** en bordeaux plus doux et élégant (`#8b1e30`)
+- **Sous-titre `NIAMEY`** sous `AMOUR` (et non plus `PARFUMERIE`)
+- **Aucune mention d'Algérie** nulle part
+- **Paiement uniquement à la livraison** (Nita et Amana supprimés)
+- **Barre de recherche secondaire supprimée** (seule celle du haut reste)
+- **Icônes et boutons WhatsApp en vert** (`#25D366`)
+- **Bandeau 7 avantages pleine largeur** (sans vide sur les côtés) juste au-dessus du footer
+- **Aucun jaune** sur tout le site
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +24,7 @@
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
-      --bordeaux-footer: #6b1220; /* plus clair et plus joli */
+      --bordeaux-footer: #8b1e30;
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
@@ -363,7 +376,7 @@
       font-size: 26px; color: var(--grenat); margin-bottom: 6px;
     }
 
-    /* ================= BANDEAU 7 AVANTAGES ================= */
+    /* ================= BANDEAU 7 AVANTAGES (PLEINE LARGEUR) ================= */
     .trust-row {
       background: var(--rose-pale);
       border-top: 1px solid var(--bordure);
@@ -372,8 +385,8 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 16px;
-      max-width: 1440px;
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
     }
     .trust-item {
       display: flex; flex-direction: column; align-items: center;
@@ -463,7 +476,7 @@
     }
     .footer-brand .f-logo-sub {
       font-family: 'Montserrat', sans-serif; font-size: 8px;
-      letter-spacing: 5px; color: #e8c9ce; margin-top: 5px; display: block; font-weight: 600;
+      letter-spacing: 5px; color: #f0d5da; margin-top: 5px; display: block; font-weight: 600;
     }
     .footer-brand .f-addr { margin-top: 18px; font-size: 11px; color: #f0dfe2; }
     .footer-brand .f-addr strong {
@@ -477,15 +490,15 @@
     }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 8px; }
-    .footer-col a { color: #f2dee1; text-decoration: none; font-size: 11.5px; }
+    .footer-col a { color: #f8e8eb; text-decoration: none; font-size: 11.5px; }
     .footer-col a:hover { color: #fff; text-decoration: underline; }
     .footer-bottom {
       position: relative; z-index: 1; max-width: 1280px; margin: 0 auto;
-      border-top: 1px solid rgba(255,255,255,0.18); padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.22); padding-top: 18px;
       display: flex; justify-content: space-between; align-items: center;
       gap: 16px; flex-wrap: wrap; font-size: 10.5px; color: #f0dfe2;
     }
-    .footer-bottom .legal small { display: block; font-size: 9.5px; color: #e6cfd3; margin-top: 4px; }
+    .footer-bottom .legal small { display: block; font-size: 9.5px; color: #f0d5da; margin-top: 4px; }
     .footer-socials { display: flex; gap: 14px; align-items: center; }
     .footer-socials a { color: #fff; display: inline-flex; transition: transform .2s; }
     .footer-socials a:hover { transform: translateY(-2px); }
@@ -595,7 +608,7 @@
 
   <!-- ================= FAMILY CHIPS ================= -->
   <ul class="family-chips" id="familles">
-    <li><span class="chip active" onclick="toggleFamily(this,'')">Tous les hommes</span></li>
+    <li><span class="chip active" onclick="toggleFamily(this,'')">Tous les parfums</span></li>
     <li><span class="chip" onclick="toggleFamily(this,'Boisé')">Boisés</span></li>
     <li><span class="chip" onclick="toggleFamily(this,'Ambré')">Ambrés</span></li>
     <li><span class="chip" onclick="toggleFamily(this,'Cuir')">Cuirés</span></li>
@@ -666,7 +679,7 @@
     </div>
   </div>
 
-  <!-- ================= 7 AVANTAGES AMOUR ================= -->
+  <!-- ================= 7 AVANTAGES AMOUR (PLEINE LARGEUR) ================= -->
   <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -1053,3 +1066,4 @@
   </script>
 </body>
 </html>
+```
