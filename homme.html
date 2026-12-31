@@ -1,4 +1,6 @@
+Here is the updated **`homme.html`** with the 7-advantage light pink band moved **from the top of the page to the bottom**, placed **after the final perfumes and right before the dark burgundy footer**. The header, navigation, product grid, filters, cart, and footer remain intact (no yellow anywhere).
 
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,7 +15,6 @@
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
       --bordeaux-footer: #4a0b14;
-      --or: #7d1424; /* remplacé : plus de jaune, tout est bordeaux */
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
@@ -143,45 +144,6 @@
       padding: 0 5px;
     }
 
-    /* ================= BANDEAU 7 AVANTAGES ================= */
-    .trust-row {
-      background: var(--rose-pale);
-      border-top: 1px solid var(--bordure);
-      border-bottom: 1px solid var(--bordure);
-      padding: 20px 40px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 16px;
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-    .trust-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-    }
-    .trust-item svg {
-      width: 24px;
-      height: 24px;
-      color: var(--grenat);
-      stroke-width: 1.6;
-    }
-    .trust-item strong {
-      font-family: 'Poppins', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--noir);
-      letter-spacing: .2px;
-      line-height: 1.25;
-    }
-    .trust-item span {
-      font-size: 9.5px;
-      color: var(--gris-texte);
-      line-height: 1.35;
-    }
-
     /* ================= NAV ================= */
     nav {
       border-top: 1px solid var(--bordure);
@@ -252,7 +214,7 @@
     .shop-layout {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 32px 4.5% 80px;
+      padding: 32px 4.5% 60px;
       display: grid;
       grid-template-columns: 245px minmax(0, 1fr);
       gap: 28px;
@@ -566,6 +528,45 @@
     }
     .sg-cart:hover { background: var(--grenat-clair); color: #fff; }
 
+    /* ================= BANDEAU 7 AVANTAGES (NOW AT BOTTOM) ================= */
+    .trust-row {
+      background: var(--rose-pale);
+      border-top: 1px solid var(--bordure);
+      border-bottom: 1px solid var(--bordure);
+      padding: 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .trust-item svg {
+      width: 24px;
+      height: 24px;
+      color: var(--grenat);
+      stroke-width: 1.6;
+    }
+    .trust-item strong {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--noir);
+      letter-spacing: .2px;
+      line-height: 1.25;
+    }
+    .trust-item span {
+      font-size: 9.5px;
+      color: var(--gris-texte);
+      line-height: 1.35;
+    }
+
     /* ================= CART DRAWER ================= */
     #cartDrawer {
       position: fixed;
@@ -836,13 +837,13 @@
       .footer-grid > div:nth-child(5) { grid-column: 1 / -1; }
     }
     @media (max-width: 1050px) {
-      .shop-layout { grid-template-columns: 1fr; padding: 25px 20px 60px; }
+      .shop-layout { grid-template-columns: 1fr; padding: 25px 20px 50px; }
       .filters-sidebar { position: static; max-height: none; }
       .header-search { display: none; }
       header, footer { padding-left: 24px; padding-right: 24px; }
       .logo-box { position: static; transform: none; }
       .page-hero h1 { font-size: 44px; }
-      .trust-row { grid-template-columns: repeat(3, 1fr); padding: 18px 24px; }
+      .trust-row { grid-template-columns: repeat(3, 1fr); padding: 20px 24px; }
     }
     @media (max-width: 820px) {
       .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
@@ -860,7 +861,7 @@
       nav > ul > li > a { font-size: 10px; padding: 11px 0; }
       .page-hero { padding: 36px 16px 32px; }
       .page-hero h1 { font-size: 36px; }
-      .shop-layout { padding: 18px 14px 55px; }
+      .shop-layout { padding: 18px 14px 45px; }
       .grid { grid-template-columns: 1fr; gap: 14px; }
       .sg-media { height: 210px; padding: 8px; }
       .sg-body { padding: 12px; }
@@ -899,7 +900,6 @@
       </div>
     </div>
 
-    <!-- NAV -->
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
@@ -913,45 +913,6 @@
       </ul>
     </nav>
   </header>
-
-  <!-- ================= 7 AVANTAGES AMOUR ================= -->
-  <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
-      <strong>Authenticité garantie</strong>
-      <span>Parfums 100% originaux</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-      <strong>Algérie → Niger</strong>
-      <span>Livraison suivie</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <strong>Commande WhatsApp</strong>
-      <span>Réponse rapide</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <strong>Conseil expert</strong>
-      <span>7j/7 sur WhatsApp</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <strong>Paiement Amana / Nita</strong>
-      <span>Paiement sécurisé</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-      <strong>Coffrets</strong>
-      <span>Emballage cadeau</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7"/><path d="M8 12h5"/></svg>
-      <strong>Guide Cadeaux</strong>
-      <span>Idées parfumées</span>
-    </div>
-  </section>
 
   <!-- ================= HERO ================= -->
   <section class="page-hero">
@@ -1022,10 +983,48 @@
     </div>
   </div>
 
+  <!-- ================= 7 AVANTAGES AMOUR (NOW UNDER PRODUCTS, BEFORE FOOTER) ================= -->
+  <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      <strong>Authenticité garantie</strong>
+      <span>Parfums 100% originaux</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <strong>Algérie → Niger</strong>
+      <span>Livraison suivie</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <strong>Commande WhatsApp</strong>
+      <span>Réponse rapide</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <strong>Conseil expert</strong>
+      <span>7j/7 sur WhatsApp</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <strong>Paiement Amana / Nita</strong>
+      <span>Paiement sécurisé</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      <strong>Coffrets</strong>
+      <span>Emballage cadeau</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7"/><path d="M8 12h5"/></svg>
+      <strong>Guide Cadeaux</strong>
+      <span>Idées parfumées</span>
+    </div>
+  </section>
+
   <!-- ================= FOOTER BORDEAUX ================= -->
   <footer>
     <div class="footer-grid">
-      <!-- Marque + Contact AMOUR -->
       <div class="footer-brand">
         <div class="f-logo">AMOUR</div>
         <span class="f-logo-sub">PARFUMERIE</span>
