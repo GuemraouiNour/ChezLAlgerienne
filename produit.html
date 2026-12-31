@@ -4,105 +4,343 @@
   <meta charset="UTF-8">
   <title>Fiche Parfum | AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bordeaux:#6d1424; --fond:#fcf9f9; --bordure:#eee5e5; --or:#c9972b; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--fond); color:#1f1f1f; font-family:'Montserrat',sans-serif; font-size:15px; }
-    .top-bar { background:linear-gradient(135deg,#4a0a14,#6d1424 55%,#8f2436); color:#fff; font-size:13px; padding:11px 70px; display:flex; justify-content:center; }
-    header { background:#fff; padding:0 60px; border-bottom:1px solid #f3ebeb; }
-    .header-main { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
-    .logo-title { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:700; color:var(--bordeaux); text-decoration:none; }
-    .btn-header { background:var(--bordeaux); color:#fff; text-decoration:none; font-size:14px; padding:12px 22px; border-radius:50px; }
-    .breadcrumb { max-width:1250px; margin:0 auto; padding:20px 40px 10px; font-size:13px; color:#888; }
-    .product-page { max-width:1250px; margin:0 auto; padding:15px 40px 60px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:55px; }
-    .product-left { background:#fff; border:1px solid #f0e8e8; min-height:540px; display:flex; align-items:center; justify-content:center; padding:30px; }
-    .product-left img { max-width:85%; max-height:460px; object-fit:contain; }
-    .product-title { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:600; color:var(--bordeaux); margin-bottom:6px; }
-    .product-brand { font-size:14px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:#555; margin-bottom:10px; }
-    .product-size { display:inline-block; font-size:13px; font-weight:600; color:var(--bordeaux); background:#f7f0f0; padding:6px 14px; border-radius:4px; margin-bottom:14px; }
-    .price-line { font-size:26px; font-weight:700; color:var(--bordeaux); margin-bottom:16px; }
-    .old-price { font-size:16px; color:#999; text-decoration:line-through; margin-right:10px; font-weight:400; }
-    .buy-row { display:flex; margin-bottom:24px; }
-    .qty-control { display:flex; align-items:center; border:1px solid var(--bordeaux); padding:0 12px; gap:14px; font-weight:600; color:var(--bordeaux); }
-    .qty-control button { background:none; border:none; font-size:18px; cursor:pointer; padding:8px; color:var(--bordeaux); }
-    .btn-buy { flex-grow:1; background:var(--bordeaux); color:#fff; border:none; font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; cursor:pointer; padding:15px; }
-    .delivery-box { background:#fff; border:1px solid var(--bordure); padding:16px; font-size:14px; color:#555; margin-bottom:20px; }
-    .desc-box { font-size:15px; color:#444; line-height:1.8; margin-bottom:20px; }
-    .pyramid-box { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; border-top:1px solid var(--bordure); padding-top:16px; text-align:center; margin-bottom:20px; }
-    .pyramid-col span { display:block; font-size:12px; font-weight:700; text-transform:uppercase; color:var(--bordeaux); margin-bottom:4px; }
-    .pyramid-col p { font-size:13px; color:#555; }
-    .btn-wa { display:flex; justify-content:center; width:100%; background:#25D366; color:#fff; text-decoration:none; font-size:15px; font-weight:700; padding:15px; border-radius:4px; }
-    .other-fragrances { max-width:1250px; margin:0 auto 60px; padding:0 40px; }
-    .other-title { text-align:center; font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--bordeaux); margin-bottom:24px; }
-    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-    .other-card { background:#fff; border:1px solid #f0e8e8; padding:18px; text-align:center; cursor:pointer; }
-    footer { text-align:center; padding:28px; background:var(--bordeaux); color:#fff; font-size:14px; }
-    @media (max-width:900px) { .product-page { grid-template-columns:1fr; padding:20px; } .other-grid { grid-template-columns:1fr 1fr; } }
+    :root {
+      --grenat: #5b0e1a;
+      --grenat-clair: #7d1424;
+      --or: #7d1424;
+      --ivoire: #fbf8f5;
+      --noir: #0f0d0d;
+      --gris: #6f6a67;
+      --bordure: #ece3df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--ivoire);
+      color: var(--noir);
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+    .top-bar {
+      background: linear-gradient(135deg,#2a060c,#5b0e1a 45%,#7d1424 75%,#8f2436);
+      color: #f8e9ec;
+      font-size: 11px;
+      padding: 12px 70px;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    header {
+      background: #fff;
+      padding: 18px 70px;
+      border-bottom: 1px solid var(--bordure);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 7px;
+      color: var(--grenat);
+      text-decoration: none;
+    }
+    .btn-header {
+      background: var(--grenat);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 40px;
+    }
+
+    .breadcrumb {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 22px 30px 10px;
+      font-size: 12px;
+      color: #888;
+    }
+    .breadcrumb a { color: #888; text-decoration: none; }
+
+    .product-page {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 10px 30px 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .product-left {
+      background: #fff;
+      border: 1px solid var(--bordure);
+      border-radius: 4px;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .product-left img {
+      max-width: 90%;
+      max-height: 460px;
+      object-fit: contain;
+    }
+
+    .product-right { padding-top: 6px; }
+    .product-brand {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--grenat-clair);
+      margin-bottom: 6px;
+    }
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 600;
+      color: var(--grenat);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .product-size {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--grenat);
+      background: #f6ebed;
+      padding: 5px 12px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+    .product-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--grenat);
+      margin-bottom: 6px;
+    }
+    .old-price {
+      font-size: 16px;
+      color: #a9a19d;
+      text-decoration: line-through;
+      margin-left: 10px;
+      font-weight: 400;
+    }
+    .product-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+      margin: 16px 0 22px;
+    }
+
+    /* ===== NOTES TÊTE / CŒUR / BASE ===== */
+    .notes-list {
+      border-left: 3px solid var(--grenat);
+      padding: 6px 0 6px 18px;
+      margin-bottom: 26px;
+    }
+    .notes-list p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.9;
+      margin-bottom: 4px;
+    }
+    .notes-list p strong {
+      font-weight: 600;
+      color: var(--grenat);
+    }
+
+    .buy-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--bordure);
+      padding: 0 12px;
+      height: 48px;
+      gap: 16px;
+      font-weight: 600;
+    }
+    .qty-control button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--grenat);
+    }
+    .btn-buy {
+      background: var(--grenat);
+      color: #fff;
+      border: none;
+      height: 48px;
+      padding: 0 32px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-buy:hover { background: var(--grenat-clair); }
+
+    .delivery-box {
+      background: #fff;
+      border: 1px solid var(--bordure);
+      padding: 16px;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+    .btn-wa {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 48px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 40px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #3d0810;
+      color: #f4e9eb;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .product-page { grid-template-columns: 1fr; padding: 15px 20px 50px; }
+      .product-left { min-height: 340px; }
+      header { padding: 16px 24px; }
+      .top-bar { padding: 10px 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="top-bar"><span>Une attention, une émotion, un parfum.</span></div>
+
+  <div class="top-bar">✦ Une attention, une émotion, un parfum ✦</div>
+
   <header>
-    <div class="header-main">
-      <a href="index.html" class="logo-title">AMOUR</a>
-      <a href="https://wa.me/22789004343" class="btn-header">Parlons parfum</a>
-    </div>
+    <a href="index.html" class="logo-title">AMOUR</a>
+    <a href="https://wa.me/22789004343" target="_blank" class="btn-header">Parlons parfum 💬</a>
   </header>
 
-  <div class="breadcrumb"><a href="index.html">Accueil</a> / <a href="parfums.html">Parfums</a> / <span id="bcBrand">Marque</span> / <span id="bcName">Parfum</span></div>
+  <div class="breadcrumb">
+    <a href="index.html">Accueil</a> / <a href="homme.html">Parfums Homme</a> / <span id="bcName">Parfum</span>
+  </div>
 
   <main class="product-page">
-    <div class="product-left"><img id="pImg" src="image1.jpg" alt="Parfum"></div>
+    <div class="product-left">
+      <img id="pImg" src="" alt="Parfum">
+    </div>
+
     <div class="product-right">
+      <div class="product-brand" id="pBrand">MARQUE</div>
       <h1 class="product-title" id="pName">Nom du parfum</h1>
-      <div class="product-brand" id="pBrand">Marque</div>
       <div class="product-size" id="pSize">100 ml</div>
-      <div class="price-line" id="pPrice">0 FCFA</div>
+
+      <div class="product-price">
+        <span id="pPrice">0 FCFA</span>
+        <span class="old-price" id="pOld"></span>
+      </div>
+
+      <p class="product-desc" id="pDesc"></p>
+
+      <!-- NOTES TÊTE / CŒUR / BASE -->
+      <div class="notes-list" id="notesList">
+        <p><strong>Tête :</strong> <span id="pTete">—</span></p>
+        <p><strong>Cœur :</strong> <span id="pCoeur">—</span></p>
+        <p><strong>Base :</strong> <span id="pBase">—</span></p>
+      </div>
+
       <div class="buy-row">
-        <div class="qty-control"><button onclick="changeQty(-1)">−</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
-        <button class="btn-buy" onclick="orderWhatsApp()">COMMANDER</button>
+        <div class="qty-control">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn-buy" onclick="orderWhatsApp()">Ajouter au panier</button>
       </div>
-      <div class="delivery-box">Livraison estimée à environ une semaine. Paiement Amana ou Nita disponible.</div>
-      <p class="desc-box" id="pDesc">Description du parfum.</p>
-      <div class="pyramid-box">
-        <div class="pyramid-col"><span>Tête</span><p id="pTop">—</p></div>
-        <div class="pyramid-col"><span>Cœur</span><p id="pHeart">—</p></div>
-        <div class="pyramid-col"><span>Fond</span><p id="pBase">—</p></div>
+
+      <div class="delivery-box">
+        Livraison estimée à environ une semaine · Paiement Amana / Nita disponible.
       </div>
-      <a id="waBtn" href="#" target="_blank" class="btn-wa">📲 Commander sur WhatsApp →</a>
+
+      <a id="waBtn" href="#" target="_blank" class="btn-wa">Commander sur WhatsApp →</a>
     </div>
   </main>
-
-  <section class="other-fragrances" id="otherSection" style="display:none;">
-    <h2 class="other-title" id="otherTitle"></h2>
-    <div class="other-grid" id="otherGrid"></div>
-  </section>
 
   <footer>© 2025 AMOUR | PARFUMERIE</footer>
 
   <script>
-    const data = JSON.parse(localStorage.getItem('amour_product') || '{}');
-    if (data.nom) {
-      document.getElementById('pName').textContent = data.nom;
-      document.getElementById('bcName').textContent = data.nom;
-      document.getElementById('pBrand').textContent = (data.marque || '').toUpperCase();
-      document.getElementById('bcBrand').textContent = data.marque || '';
-      document.getElementById('pSize').textContent = data.size || '100 ml';
-      document.getElementById('pImg').src = data.img || 'image1.jpg';
-      document.getElementById('pDesc').textContent = data.desc || '';
-      document.getElementById('pTop').textContent = data.tete || '—';
-      document.getElementById('pHeart').textContent = data.coeur || '—';
-      document.getElementById('pBase').textContent = data.fond || '—';
-      if (data.ancien) document.getElementById('pPrice').innerHTML = '<span class="old-price">' + data.ancien + '</span>' + data.prix;
-      else document.getElementById('pPrice').textContent = data.prix;
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name) || '';
     }
+
+    const saved = JSON.parse(localStorage.getItem('amour_product') || '{}');
+    const data = {
+      nom: getParam('nom') || saved.nom || 'Nom du parfum',
+      marque: getParam('marque') || saved.marque || 'Marque',
+      prix: getParam('prix') || saved.prix || '0 FCFA',
+      ancien: getParam('ancien') || saved.ancien || '',
+      img: getParam('img') || saved.img || '',
+      size: getParam('size') || saved.size || '100 ml',
+      desc: getParam('desc') || saved.desc || '',
+      tete: getParam('tete') || saved.tete || '',
+      coeur: getParam('coeur') || saved.coeur || '',
+      base: getParam('base') || saved.base || ''
+    };
+
+    document.title = data.nom + ' | AMOUR';
+    document.getElementById('pName').textContent = data.nom;
+    document.getElementById('bcName').textContent = data.nom;
+    document.getElementById('pBrand').textContent = data.marque.toUpperCase();
+    document.getElementById('pSize').textContent = data.size;
+    document.getElementById('pPrice').textContent = data.prix;
+    document.getElementById('pOld').textContent = data.ancien || '';
+    document.getElementById('pDesc').textContent = data.desc || '';
+    document.getElementById('pTete').textContent = data.tete || '—';
+    document.getElementById('pCoeur').textContent = data.coeur || '—';
+    document.getElementById('pBase').textContent = data.base || '—';
+
+    if (data.img) document.getElementById('pImg').src = data.img;
+
     let qty = 1;
-    function changeQty(d) { qty = Math.max(1, qty + d); document.getElementById('qty').textContent = qty; }
+    function changeQty(d) {
+      qty = Math.max(1, qty + d);
+      document.getElementById('qty').textContent = qty;
+    }
+
     function orderWhatsApp() {
-      const msg = `Bonjour AMOUR, je souhaite commander ${qty} x ${document.getElementById('pName').textContent} (${document.getElementById('pSize').textContent}) au prix de ${document.getElementById('pPrice').textContent}.`;
+      const msg = `Bonjour AMOUR, je souhaite commander ${qty} x ${data.nom} (${data.marque}) — ${data.size} au prix de ${data.prix}.`;
       window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
     }
+
+    document.getElementById('waBtn').href =
+      'https://wa.me/22789004343?text=' +
+      encodeURIComponent(`Bonjour AMOUR, je souhaite commander ${data.nom} (${data.marque}) — ${data.size} au prix de ${data.prix}.`);
   </script>
+
 </body>
 </html>
