@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -19,6 +18,7 @@
       --bordure: #ece3df;
       --rose-pale: #f7eef0;
       --rose-notes: #fbf1f3;
+      --whatsapp: #25D366;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,8 +81,11 @@
       margin-top: 4px; font-weight: 600; text-transform: uppercase;
     }
     .header-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
-    .header-right a, .header-right button { color: var(--grenat); transition: transform .2s; }
+    .header-right a, .header-right button { color: var(--grenat); transition: transform .2s, color .2s; }
     .header-right svg { width: 20px; height: 20px; }
+    .wa-green { color: var(--whatsapp) !important; }
+    .wa-green:hover { color: #1ebe5b !important; }
+
     .cart-btn-header {
       position: relative; background: none; border: none; cursor: pointer;
       font-size: 18px; color: var(--grenat);
@@ -110,22 +113,6 @@
       content: ''; position: absolute; left: 0; bottom: 0;
       width: 100%; height: 2px; background: var(--grenat);
     }
-
-    /* ================= TRUST ROW ================= */
-    .trust-row {
-      background: var(--rose-pale);
-      border-bottom: 1px solid var(--bordure);
-      padding: 20px 40px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 16px;
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-    .trust-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-    .trust-item svg { width: 24px; height: 24px; color: var(--grenat); stroke-width: 1.6; }
-    .trust-item strong { font-size: 10.5px; font-weight: 700; color: var(--noir); line-height: 1.25; }
-    .trust-item span { font-size: 9.5px; color: var(--gris-texte); line-height: 1.35; }
 
     /* ================= PRODUCT PAGE ================= */
     .product-wrap {
@@ -177,7 +164,6 @@
       text-transform: uppercase;
       padding: 6px 10px; border-radius: 2px;
     }
-    .product-badge.new { background: var(--grenat-clair); }
 
     .product-info .p-brand {
       font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
@@ -197,19 +183,63 @@
       display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
       margin-bottom: 6px;
     }
-    .p-price {
-      font-size: 30px; font-weight: 700; color: var(--grenat);
+    .p-price { font-size: 30px; font-weight: 700; color: var(--grenat); }
+    .p-old { font-size: 15px; color: #a9a19d; text-decoration: line-through; }
+
+    /* Mini notes + ML selector (Sillage style) */
+    .mini-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+      padding: 14px 0 18px;
+      border-bottom: 1px solid var(--bordure);
+      margin-bottom: 18px;
     }
-    .p-old {
-      font-size: 15px; color: #a9a19d; text-decoration: line-through;
+    .mini-notes dt {
+      font-size: 11px; font-weight: 700; color: var(--noir); margin-bottom: 4px;
     }
-    .p-size {
+    .mini-notes dd {
       font-size: 12px; color: var(--gris-texte);
-      margin-bottom: 22px;
+    }
+
+    .size-block { margin-bottom: 18px; }
+    .size-label {
+      display: block; font-size: 10.5px; font-weight: 700;
+      letter-spacing: .8px; text-transform: uppercase;
+      color: var(--gris-texte); margin-bottom: 8px;
+    }
+    .size-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .size-btn {
+      min-width: 112px; padding: 11px 16px;
+      background: #fff; border: 1.5px solid #e3d8d5;
+      border-radius: 2px; font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .6px;
+      color: var(--noir); text-transform: uppercase;
+      cursor: pointer; transition: border-color .2s, color .2s, opacity .2s;
+    }
+    .size-btn:hover { border-color: var(--grenat); }
+    .size-btn.active {
+      border-color: var(--noir); color: var(--noir);
+      box-shadow: inset 0 0 0 1px var(--noir);
+    }
+    .size-btn.out-of-stock {
+      color: #b8adaa; text-decoration: line-through;
+      border-color: #efe7e5; cursor: not-allowed; opacity: .75;
+    }
+
+    .stock-status {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; color: var(--noir);
+      margin-bottom: 20px;
+    }
+    .stock-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #237a43; display: inline-block;
     }
 
     .p-qty-row {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 22px;
+      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
     }
     .qty-box {
       display: inline-flex; align-items: center;
@@ -225,40 +255,32 @@
       outline: none;
     }
     .btn-add-main {
-      flex: 1;
-      background: var(--grenat);
-      color: #fff;
-      border: none;
-      padding: 14px 22px;
-      font-family: 'Poppins', sans-serif;
+      flex: 1; background: var(--grenat); color: #fff; border: none;
+      padding: 14px 22px; font-family: 'Poppins', sans-serif;
       font-size: 12px; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: 3px; cursor: pointer;
+      text-transform: uppercase; border-radius: 3px; cursor: pointer;
       transition: background .2s;
     }
     .btn-add-main:hover { background: var(--grenat-clair); }
 
     .btn-wa-order {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%;
-      background: #fff;
-      color: var(--grenat);
-      border: 1.5px solid var(--grenat);
-      padding: 13px 20px;
+      width: 100%; background: var(--whatsapp); color: #fff;
+      border: none; padding: 13px 20px;
       font-family: 'Poppins', sans-serif;
       font-size: 12px; font-weight: 700; letter-spacing: .8px;
-      text-transform: uppercase;
-      border-radius: 3px; text-decoration: none;
-      transition: all .2s;
+      text-transform: uppercase; border-radius: 3px;
+      text-decoration: none; transition: background .2s;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, .25);
     }
-    .btn-wa-order:hover { background: var(--grenat); color: #fff; }
+    .btn-wa-order:hover { background: #1ebe5b; }
 
     .p-reassurance {
       margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--bordure);
       font-size: 11px; color: var(--gris-texte); line-height: 1.8;
     }
 
-    /* ================= NEW OLFACTIVE NOTES SECTION ================= */
+    /* ================= NOTES OLFACTIVES ================= */
     .notes-section {
       max-width: 1280px;
       margin: 36px auto 0;
@@ -267,11 +289,8 @@
     .notes-section h2 {
       text-align: center;
       font-family: 'Poppins', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--noir);
-      margin-bottom: 26px;
-      letter-spacing: .3px;
+      font-size: 26px; font-weight: 700; color: var(--noir);
+      margin-bottom: 26px; letter-spacing: .3px;
     }
     .notes-panel {
       background: var(--rose-notes);
@@ -279,7 +298,6 @@
       padding: 42px 30px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0;
     }
     .note-col {
       text-align: center;
@@ -288,33 +306,20 @@
     }
     .note-col:last-child { border-right: none; }
     .note-col h3 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--grenat);
+      font-size: 13px; font-weight: 700; color: var(--grenat);
       margin-bottom: 14px;
     }
     .note-main {
-      font-family: 'Poppins', sans-serif;
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--noir);
+      font-size: 17px; font-weight: 500; color: var(--noir);
       margin-bottom: 16px;
     }
     .note-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
     }
     .note-tag {
-      background: #fff;
-      border: 1px solid #f0e2e5;
-      border-radius: 4px;
-      padding: 7px 14px;
-      font-size: 12px;
-      color: var(--noir);
-      font-weight: 500;
+      background: #fff; border: 1px solid #f0e2e5;
+      border-radius: 4px; padding: 7px 14px;
+      font-size: 12px; color: var(--noir); font-weight: 500;
       box-shadow: 0 1px 3px rgba(91,14,26,.04);
     }
 
@@ -326,9 +331,7 @@
     }
     .related-section h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
-      font-weight: 600;
-      color: var(--grenat);
+      font-size: 34px; font-weight: 600; color: var(--grenat);
       margin-bottom: 20px;
     }
     .related-grid {
@@ -337,12 +340,9 @@
       gap: 18px;
     }
     .rel-card {
-      background: #fff;
-      border: 1px solid var(--bordure);
-      border-radius: 4px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
+      background: #fff; border: 1px solid var(--bordure);
+      border-radius: 4px; overflow: hidden;
+      text-decoration: none; color: inherit;
       display: flex; flex-direction: column;
       transition: transform .25s, box-shadow .25s;
     }
@@ -357,12 +357,36 @@
     .rel-name { font-size: 15px; font-weight: 600; color: var(--noir); margin: 4px 0; }
     .rel-price { font-size: 14px; font-weight: 700; color: var(--grenat); }
 
+    /* ================= 7 AVANTAGES ================= */
+    .trust-row {
+      background: var(--rose-pale);
+      border-top: 1px solid var(--bordure);
+      border-bottom: 1px solid var(--bordure);
+      padding: 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      max-width: 1440px;
+      margin: 50px auto 0;
+    }
+    .trust-item {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 6px;
+    }
+    .trust-item svg { width: 24px; height: 24px; color: var(--grenat); stroke-width: 1.6; }
+    .trust-item strong {
+      font-size: 10.5px; font-weight: 700; color: var(--noir);
+      letter-spacing: .2px; line-height: 1.25;
+    }
+    .trust-item span { font-size: 9.5px; color: var(--gris-texte); line-height: 1.35; }
+
     /* ================= CART DRAWER ================= */
     #cartDrawer {
       position: fixed; top: 0; right: -420px; width: 400px; max-width: 95vw; height: 100vh;
       background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,.15);
       transition: right .35s cubic-bezier(.2,.8,.2,1);
       z-index: 3000; display: flex; flex-direction: column;
+      font-family: 'Poppins', sans-serif;
     }
     #cartDrawer.open { right: 0; }
     .cart-overlay {
@@ -393,12 +417,11 @@
     .cart-payment { margin-bottom: 14px; font-size: 12px; color: #555; }
     .cart-payment label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; }
     .cart-checkout-btn {
-      width: 100%; background: var(--grenat); color: #fff; border: none;
-      padding: 15px; font-family: 'Montserrat', sans-serif; font-size: 12px;
-      font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
-      cursor: pointer; border-radius: 3px;
+      width: 100%; background: var(--whatsapp); color: #fff; border: none;
+      padding: 15px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; cursor: pointer; border-radius: 3px;
     }
-    .cart-checkout-btn:hover { background: var(--grenat-clair); }
+    .cart-checkout-btn:hover { background: #1ebe5b; }
 
     .cart-toast {
       position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
@@ -407,16 +430,13 @@
     }
     .cart-toast.show { opacity: 1; }
 
-    /* ================= FOOTER ================= */
+    /* ================= FOOTER BORDEAUX ================= */
     footer {
       background: var(--bordeaux-footer);
       color: #f6eaec;
       padding: 56px 70px 24px;
-      margin-top: 70px;
-      font-size: 12px;
-      line-height: 1.6;
-      position: relative;
-      overflow: hidden;
+      font-size: 12px; line-height: 1.6;
+      position: relative; overflow: hidden;
     }
     footer::before {
       content: ""; position: absolute; inset: 0;
@@ -443,8 +463,8 @@
     }
     .footer-brand .f-addr p { margin-bottom: 12px; }
     .footer-col h4 {
-      font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 700;
-      letter-spacing: 1.2px; text-transform: uppercase; color: #fff; margin-bottom: 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: #fff; margin-bottom: 14px;
     }
     .footer-col ul { list-style: none; }
     .footer-col li { margin-bottom: 8px; }
@@ -458,25 +478,33 @@
     }
     .footer-bottom .legal small { display: block; font-size: 9.5px; color: #e6cfd3; margin-top: 4px; }
     .footer-socials { display: flex; gap: 14px; align-items: center; }
-    .footer-socials a { color: #fff; display: inline-flex; }
+    .footer-socials a { color: #fff; display: inline-flex; transition: transform .2s; }
+    .footer-socials a:hover { transform: translateY(-2px); }
     .footer-socials svg { width: 18px; height: 18px; }
 
     /* Floating btn */
     .floating-btn {
       position: fixed; bottom: 24px; right: 24px;
-      background: var(--grenat); color: #fff; text-decoration: none;
+      background: var(--whatsapp); color: #fff; text-decoration: none;
       padding: 13px 22px; border-radius: 50px; display: flex; align-items: center;
       gap: 8px; font-size: 12px; font-weight: 600;
-      box-shadow: 0 8px 25px rgba(91,14,26,.35); z-index: 999;
+      box-shadow: 0 8px 25px rgba(37,211,102,.35); z-index: 999;
+      transition: transform .2s, background .2s;
     }
+    .floating-btn:hover { transform: translateY(-2px); background: #1ebe5b; }
 
     /* Responsive */
+    @media (max-width: 1300px) {
+      .trust-row { grid-template-columns: repeat(4, 1fr); }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+      .footer-grid > div:nth-child(5) { grid-column: 1 / -1; }
+    }
     @media (max-width: 1050px) {
       header, footer { padding-left: 24px; padding-right: 24px; }
       .logo-box { position: static; transform: none; }
       .header-search { display: none; }
       .product-main { grid-template-columns: 1fr; padding: 24px; }
-      .trust-row { grid-template-columns: repeat(4, 1fr); }
+      .trust-row { grid-template-columns: repeat(3, 1fr); padding: 20px 24px; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 820px) {
@@ -499,32 +527,35 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- ================= HEADER ================= -->
   <header>
     <div class="header-main">
       <div class="header-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="searchInput" placeholder="Rechercher une marque, un parfum...">
       </div>
+
       <a href="index.html" class="logo-box">
         <span class="logo-title">AMOUR</span>
         <span class="logo-sub">PARFUMERIE</span>
       </a>
+
       <div class="header-right">
-        <a href="https://wa.me/22789004343" target="_blank" aria-label="WhatsApp AMOUR">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AMOUR" class="wa-green">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
         </a>
-        <a href="https://www.instagram.com/amour_niger" target="_blank" aria-label="Instagram AMOUR">
+        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
         <button class="cart-btn-header" onclick="CART.openDrawer()">🛒 <span class="cart-count">0</span></button>
       </div>
     </div>
+
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
         <li><a href="parfums.html">Parfums</a></li>
-        <li><a href="homme.html" class="active">Homme</a></li>
+        <li><a href="homme.html">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
         <li><a href="coffrets.html">Coffrets</a></li>
         <li><a href="guide-cadeaux.html">Guide Cadeaux</a></li>
@@ -534,42 +565,10 @@
     </nav>
   </header>
 
-  <!-- TRUST ROW -->
-  <section class="trust-row">
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
-      <strong>Authenticité garantie</strong><span>Parfums 100% originaux</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-      <strong>Algérie → Niger</strong><span>Livraison suivie</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <strong>Commande WhatsApp</strong><span>Réponse rapide</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <strong>Conseil expert</strong><span>7j/7 sur WhatsApp</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <strong>Paiement Amana / Nita</strong><span>Paiement sécurisé</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
-      <strong>Coffrets</strong><span>Emballage cadeau</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg>
-      <strong>Guide Cadeaux</strong><span>Idées parfumées</span>
-    </div>
-  </section>
-
-  <!-- PRODUCT WRAP -->
+  <!-- ================= PRODUCT WRAP ================= -->
   <div class="product-wrap">
     <div class="breadcrumb">
-      <a href="index.html">Accueil</a> / <a href="parfums.html">Parfums</a> / <span id="bcBrand">Marque</span> / <span id="bcName">Produit</span>
+      <a href="index.html">Accueil</a> / <a href="homme.html">Parfums Homme</a> / <span id="bcBrand">Marque</span> / <span id="bcName">Produit</span>
     </div>
 
     <div class="product-main">
@@ -587,7 +586,25 @@
           <span class="p-price" id="pPrice"></span>
           <span class="p-old" id="pOld" style="display:none;"></span>
         </div>
-        <div class="p-size" id="pSize"></div>
+
+        <!-- Mini notes -->
+        <dl class="mini-notes">
+          <div><dt>Tête</dt><dd id="miniTete">—</dd></div>
+          <div><dt>Cœur</dt><dd id="miniCoeur">—</dd></div>
+          <div><dt>Fond</dt><dd id="miniFond">—</dd></div>
+        </dl>
+
+        <!-- ML selector -->
+        <div class="size-block">
+          <span class="size-label">Contenance</span>
+          <div class="size-options" id="sizeOptions"></div>
+        </div>
+
+        <!-- Stock -->
+        <div class="stock-status">
+          <span class="stock-dot" id="stockDot"></span>
+          <span id="stockText">En stock · Disponible immédiatement</span>
+        </div>
 
         <div class="p-qty-row">
           <div class="qty-box">
@@ -611,21 +628,58 @@
     </div>
   </div>
 
-  <!-- NEW OLFACTIVE NOTES SECTION (from screenshot style) -->
+  <!-- ================= NOTES OLFACTIVES ================= -->
   <section class="notes-section">
     <h2>Notes olfactives</h2>
-    <div class="notes-panel" id="notesPanel">
-      <!-- Filled dynamically -->
-    </div>
+    <div class="notes-panel" id="notesPanel"></div>
   </section>
 
-  <!-- RELATED PRODUCTS -->
+  <!-- ================= RELATED PRODUCTS ================= -->
   <section class="related-section">
     <h2>Vous aimerez aussi</h2>
     <div class="related-grid" id="relatedGrid"></div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ================= 7 AVANTAGES ================= -->
+  <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      <strong>Authenticité garantie</strong>
+      <span>Parfums 100% originaux</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <strong>Algérie → Niger</strong>
+      <span>Livraison suivie</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <strong>Commande WhatsApp</strong>
+      <span>Réponse rapide</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <strong>Conseil expert</strong>
+      <span>7j/7 sur WhatsApp</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <strong>Paiement Amana / Nita</strong>
+      <span>Paiement sécurisé</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      <strong>Coffrets</strong>
+      <span>Emballage cadeau</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7"/><path d="M8 12h5"/></svg>
+      <strong>Guide Cadeaux</strong>
+      <span>Idées parfumées</span>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -638,6 +692,7 @@
           <p>Parfums de niche & maisons rares<br>Commandes via WhatsApp 7j/7</p>
         </div>
       </div>
+
       <div class="footer-col">
         <h4>La maison</h4>
         <ul>
@@ -648,6 +703,7 @@
           <li><a href="marques.html">Marques</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h4>Nos services</h4>
         <ul>
@@ -658,6 +714,7 @@
           <li><a href="https://wa.me/22789004343" target="_blank">Conseil personnalisé</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h4>Amour & vous</h4>
         <ul>
@@ -668,6 +725,7 @@
           <li><a href="#">Livraison Algérie → Niger</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h4>Informations</h4>
         <ul>
@@ -678,16 +736,17 @@
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
       <div class="legal">
         © 2026 AMOUR Parfumerie — Parfums de niche & maisons rares.
         <small>AMOUR Parfumerie — Algérie → Niger • Commandes et conseils via WhatsApp au +227 89 00 43 43.</small>
       </div>
       <div class="footer-socials">
-        <a href="https://www.instagram.com/amour_niger" target="_blank" aria-label="Instagram">
+        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
-        <a href="https://wa.me/22789004343" target="_blank" aria-label="WhatsApp">
+        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AMOUR" class="wa-green">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
         </a>
       </div>
@@ -696,7 +755,7 @@
 
   <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Un conseil ?</a>
 
-  <!-- CART DRAWER -->
+  <!-- ================= CART DRAWER ================= -->
   <div id="cartDrawer">
     <div class="cart-header">
       <h3>🛒 Mon panier</h3>
@@ -724,10 +783,10 @@
       save: items => { localStorage.setItem(CART.KEY, JSON.stringify(items)); CART.updateBadge(); },
       add: (product, qty=1) => {
         const items = CART.get();
-        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque);
+        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque && i.size === product.size);
         if (idx > -1) items[idx].qty += qty; else items.push({ ...product, qty });
         CART.save(items); CART.openDrawer(); CART.renderDrawer();
-        CART.showToast(product.nom + ' ajouté au panier');
+        CART.showToast(product.nom + ' (' + product.size + ') ajouté au panier');
       },
       remove: idx => { const items = CART.get(); items.splice(idx,1); CART.save(items); CART.renderDrawer(); },
       total: () => CART.get().reduce((s,i) => s + (i.numprice||0)*i.qty, 0),
@@ -740,7 +799,7 @@
         const items = CART.get();
         if (!items.length) { grid.innerHTML = '<p style="text-align:center;color:#777;padding:30px;">Votre panier est vide.</p>'; document.getElementById('cartTotal').textContent = '0 FCFA'; return; }
         grid.innerHTML = items.map((i, idx) => `
-          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
+          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque} — ${i.size}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
         document.getElementById('cartTotal').textContent = CART.total().toLocaleString('fr-FR') + ' FCFA';
       },
       checkout: () => {
@@ -771,14 +830,25 @@
       fond: params.get('fond') || ''
     };
 
+    let activeSize = currentProduct.size;
+    let activePrice = currentProduct.prix;
+    let activeNumPrice = currentProduct.numprice;
+
     /* ---------- FILL PAGE ---------- */
     document.getElementById('bcBrand').textContent = currentProduct.marque;
     document.getElementById('bcName').textContent = currentProduct.nom;
     document.getElementById('pBrand').textContent = currentProduct.marque;
     document.getElementById('pName').textContent = currentProduct.nom;
     document.getElementById('pDesc').textContent = currentProduct.desc || 'Une fragrance d’exception signée AMOUR Parfumerie.';
-    document.getElementById('pPrice').textContent = currentProduct.prix;
-    document.getElementById('pSize').textContent = 'Contenance : ' + currentProduct.size;
+    document.getElementById('pPrice').textContent = activePrice;
+
+    function firstNote(str) {
+      if (!str || str.trim() === '' || str.trim() === '—') return '—';
+      return str.split(/,|\/| et /i)[0].trim();
+    }
+    document.getElementById('miniTete').textContent = firstNote(currentProduct.tete);
+    document.getElementById('miniCoeur').textContent = firstNote(currentProduct.coeur);
+    document.getElementById('miniFond').textContent = firstNote(currentProduct.fond);
 
     if (currentProduct.ancien) {
       const oldEl = document.getElementById('pOld');
@@ -797,14 +867,48 @@
     imgEl.src = currentProduct.img || 'https://via.placeholder.com/400x400?text=AMOUR';
     imgEl.alt = currentProduct.nom;
 
-    /* ---------- WHATSAPP DIRECT ORDER ---------- */
+    /* ---------- SÉLECTEUR DE CONTENANCE / ML ---------- */
+    function renderSizeOptions() {
+      const container = document.getElementById('sizeOptions');
+      const baseSize = (currentProduct.size || '100 ml').trim();
+      const sizeList = [baseSize];
+      if (!/50/i.test(baseSize)) sizeList.push('50 ml');
+      if (!/100/i.test(baseSize)) sizeList.push('100 ml');
+      if (!/200/i.test(baseSize)) sizeList.push('200 ml');
+
+      container.innerHTML = sizeList.map((sz, index) => {
+        const isActive = sz === activeSize;
+        const outOfStock = index > 0 && index === 2;
+        const label = sz.toUpperCase();
+        return `<button type="button" class="size-btn ${isActive ? 'active' : ''} ${outOfStock ? 'out-of-stock' : ''}" onclick="selectSize('${sz}', ${outOfStock})">${label}</button>`;
+      }).join('');
+    }
+
+    function selectSize(size, outOfStock) {
+      if (outOfStock) return;
+      activeSize = size;
+      const baseNum = currentProduct.numprice || 0;
+      if (size === currentProduct.size) {
+        activeNumPrice = baseNum;
+        activePrice = currentProduct.prix;
+      } else {
+        const ml = parseInt(size.replace(/\D/g,''), 10) || 100;
+        const baseMl = parseInt((currentProduct.size || '100').replace(/\D/g,''), 10) || 100;
+        activeNumPrice = Math.round(baseNum * (ml / baseMl));
+        activePrice = activeNumPrice.toLocaleString('fr-FR') + ' FCFA';
+      }
+      document.getElementById('pPrice').textContent = activePrice;
+      renderSizeOptions();
+      updateWaLink();
+    }
+
+    /* ---------- WHATSAPP ---------- */
     function updateWaLink() {
       const qty = parseInt(document.getElementById('qtyInput').value || '1', 10);
-      const total = (currentProduct.numprice * qty).toLocaleString('fr-FR');
-      const msg = `Bonjour AMOUR, je souhaite commander :\n\n• ${currentProduct.nom} (${currentProduct.marque})\n• Contenance : ${currentProduct.size}\n• Quantité : ${qty}\n• Prix : ${currentProduct.prix} × ${qty} = ${total} FCFA\n\nMerci de me confirmer la disponibilité.`;
+      const total = (activeNumPrice * qty).toLocaleString('fr-FR');
+      const msg = `Bonjour AMOUR, je souhaite commander :\n\n• ${currentProduct.nom} (${currentProduct.marque})\n• Contenance : ${activeSize}\n• Quantité : ${qty}\n• Prix : ${activePrice} × ${qty} = ${total} FCFA\n\nMerci de me confirmer la disponibilité.`;
       document.getElementById('waOrderBtn').href = 'https://wa.me/22789004343?text=' + encodeURIComponent(msg);
     }
-    updateWaLink();
 
     function changeQty(delta) {
       const input = document.getElementById('qtyInput');
@@ -817,10 +921,15 @@
 
     function addCurrentToCart() {
       const qty = parseInt(document.getElementById('qtyInput').value || '1', 10);
-      CART.add(currentProduct, qty);
+      CART.add({
+        ...currentProduct,
+        size: activeSize,
+        prix: activePrice,
+        numprice: activeNumPrice
+      }, qty);
     }
 
-    /* ---------- NEW OLFACTIVE NOTES RENDER (screenshot style) ---------- */
+    /* ---------- NOTES OLFACTIVES ---------- */
     function renderNotes() {
       const panel = document.getElementById('notesPanel');
 
@@ -858,7 +967,7 @@
     }
     renderNotes();
 
-    /* ---------- RELATED PRODUCTS (static pool) ---------- */
+    /* ---------- RELATED PRODUCTS ---------- */
     const POOL = [
       { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", size:"100 ml", desc:"Un chef-d'œuvre fruité et solaire.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille, Musc" },
       { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", size:"100 ml", desc:"Un parfum masculin intense et séduisant.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré" },
@@ -896,8 +1005,9 @@
     document.addEventListener('DOMContentLoaded', () => {
       CART.updateBadge();
       CART.renderDrawer();
+      renderSizeOptions();
+      updateWaLink();
     });
   </script>
 </body>
 </html>
-```
