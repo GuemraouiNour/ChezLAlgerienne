@@ -1,3 +1,7 @@
+Voici le fichier **`homme.html`** complet et corrigé pour **AMOUR Parfumerie**.  
+Il reprend la structure du bandeau clair à 7 avantages et du grand footer bordeaux foncé (style Sillage), **sans aucun jaune** (uniquement blanc, ivoire et bordeaux), avec **les informations propres à AMOUR** (Algérie → Niger, +227 89 00 43 43, @amour_niger, Amana/Nita, etc.). Le clic sur un produit envoie bien toutes les données (nom, marque, prix, image, size, desc, notes Tête/Cœur/Fond) vers `produit.html`.
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,12 +15,13 @@
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
-      --or: #7d1424;
-      --or-clair: #b77a87;
+      --bordeaux-footer: #4a0b14;
+      --or: #7d1424; /* remplacé : plus de jaune, tout est bordeaux */
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
       --bordure: #ece3df;
+      --rose-pale: #f7eef0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,20 +35,9 @@
       overflow-x: hidden;
     }
 
-    .top-bar {
-      background: linear-gradient(135deg, #2a060c 0%, #5b0e1a 45%, #7d1424 75%, #8f2436 100%);
-      color: #f8e9ec;
-      font-size: 11px;
-      padding: 12px 70px;
-      display: flex;
-      justify-content: center;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
+    /* ================= HEADER ================= */
     header {
-      background: rgba(255,255,255,0.96);
+      background: rgba(255,255,255,0.97);
       backdrop-filter: blur(12px);
       padding: 0 70px;
       border-bottom: 1px solid var(--bordure);
@@ -56,8 +50,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 0 16px;
+      padding: 16px 0 14px;
       gap: 24px;
+      position: relative;
     }
     .header-search {
       display: flex;
@@ -65,13 +60,13 @@
       gap: 10px;
       border: 1px solid var(--bordure);
       background: #faf6f4;
-      padding: 12px 18px;
-      border-radius: 40px;
-      width: 380px;
+      padding: 10px 16px;
+      border-radius: 4px;
+      width: 320px;
       transition: border-color .2s, box-shadow .2s;
     }
     .header-search:focus-within {
-      border-color: var(--or);
+      border-color: var(--grenat);
       box-shadow: 0 0 0 3px rgba(125, 20, 36, 0.12);
     }
     .header-search input {
@@ -79,11 +74,11 @@
       background: transparent;
       outline: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       width: 100%;
       color: var(--noir);
     }
-    .header-search svg { width: 16px; height: 16px; color: #8a7f7b; }
+    .header-search svg { width: 15px; height: 15px; color: #8a7f7b; }
 
     .logo-box {
       text-decoration: none;
@@ -92,10 +87,13 @@
       flex-direction: column;
       align-items: center;
       line-height: 1;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
     }
     .logo-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
+      font-size: 40px;
       font-weight: 600;
       letter-spacing: 8px;
       color: var(--grenat);
@@ -105,41 +103,37 @@
       font-size: 8px;
       letter-spacing: 5px;
       color: var(--grenat-clair);
-      margin-top: 5px;
+      margin-top: 4px;
       font-weight: 600;
       text-transform: uppercase;
     }
 
-    .header-right { display: flex; align-items: center; gap: 18px; }
-    .insta-link { color: var(--grenat); transition: transform .2s; }
-    .insta-link:hover { transform: scale(1.1); }
-    .insta-link svg { width: 20px; height: 20px; }
-    .whatsapp-link {
-      color: #25D366;
-      display: inline-flex;
+    .header-right {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: transform .2s;
+      gap: 16px;
+      margin-left: auto;
     }
-    .whatsapp-link:hover { transform: scale(1.1); }
-    .whatsapp-link svg { width: 22px; height: 22px; }
+    .header-right a, .header-right button {
+      color: var(--grenat);
+      transition: transform .2s, color .2s;
+    }
+    .header-right a:hover, .header-right button:hover { transform: scale(1.08); color: var(--grenat-clair); }
+    .header-right svg { width: 20px; height: 20px; }
 
     .cart-btn-header {
       position: relative;
       background: none;
       border: none;
       cursor: pointer;
+      font-size: 18px;
       color: var(--grenat);
-      font-size: 20px;
-      transition: transform .2s;
     }
-    .cart-btn-header:hover { transform: scale(1.1); }
     .cart-count {
       position: absolute;
       top: -6px;
       right: -10px;
-      background: var(--or);
+      background: var(--grenat);
       color: #fff;
       font-size: 10px;
       font-weight: 700;
@@ -152,20 +146,50 @@
       padding: 0 5px;
     }
 
-    .btn-header {
-      background: var(--grenat);
-      color: #fff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 40px;
-      letter-spacing: .8px;
-      transition: background .2s, transform .2s;
+    /* ================= BANDEAU 7 AVANTAGES ================= */
+    .trust-row {
+      background: var(--rose-pale);
+      border-top: 1px solid var(--bordure);
+      border-bottom: 1px solid var(--bordure);
+      padding: 20px 40px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      max-width: 1440px;
+      margin: 0 auto;
     }
-    .btn-header:hover { background: var(--grenat-clair); transform: translateY(-1px); }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .trust-item svg {
+      width: 24px;
+      height: 24px;
+      color: var(--grenat);
+      stroke-width: 1.6;
+    }
+    .trust-item strong {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--noir);
+      letter-spacing: .2px;
+      line-height: 1.25;
+    }
+    .trust-item span {
+      font-size: 9.5px;
+      color: var(--gris-texte);
+      line-height: 1.35;
+    }
 
-    nav { border-top: 1px solid var(--bordure); }
+    /* ================= NAV ================= */
+    nav {
+      border-top: 1px solid var(--bordure);
+      background: #fff;
+    }
     nav ul {
       list-style: none;
       display: flex;
@@ -178,11 +202,11 @@
       display: block;
       text-decoration: none;
       color: var(--noir);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      padding: 16px 0;
+      padding: 14px 0;
       position: relative;
       transition: color .2s;
     }
@@ -193,13 +217,14 @@
       position: absolute;
       left: 0; bottom: 0;
       width: 100%; height: 2px;
-      background: var(--or);
+      background: var(--grenat);
     }
 
+    /* ================= HERO ================= */
     .page-hero {
       background: linear-gradient(135deg, #f7f0ee 0%, #f2e7e5 60%, #eadedb 100%);
       text-align: center;
-      padding: 64px 20px 68px;
+      padding: 58px 20px 62px;
       border-bottom: 1px solid var(--bordure);
     }
     .hero-tag {
@@ -208,14 +233,14 @@
       letter-spacing: 3px;
       color: var(--grenat-clair);
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .page-hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 58px;
+      font-size: 56px;
       font-weight: 500;
       color: var(--grenat);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.05;
     }
     .page-hero p {
@@ -226,6 +251,7 @@
       line-height: 1.8;
     }
 
+    /* ================= SHOP ================= */
     .shop-layout {
       max-width: 1440px;
       margin: 0 auto;
@@ -384,7 +410,7 @@
     }
     .sg-card:hover {
       transform: translateY(-4px);
-      border-color: var(--or);
+      border-color: var(--grenat);
       box-shadow: 0 12px 28px rgba(91, 14, 26, 0.10);
     }
 
@@ -430,7 +456,7 @@
       border-radius: 2px;
       line-height: 1;
     }
-    .sg-badge-new { background: var(--or); color: #1a1412; }
+    .sg-badge-new { background: var(--grenat-clair); color: #fff; }
 
     .sg-body {
       padding: 14px 15px 16px;
@@ -468,7 +494,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .9px;
-      color: var(--or);
+      color: var(--grenat);
       margin-top: 5px;
       text-transform: uppercase;
     }
@@ -541,8 +567,9 @@
       visibility: visible;
       transform: translateY(0);
     }
-    .sg-cart:hover { background: var(--or); color: #1a1412; }
+    .sg-cart:hover { background: var(--grenat-clair); color: #fff; }
 
+    /* ================= CART DRAWER ================= */
     #cartDrawer {
       position: fixed;
       top: 0;
@@ -666,16 +693,120 @@
     }
     .cart-toast.show { opacity: 1; }
 
+    /* ================= FOOTER BORDEAUX FONCÉ ================= */
     footer {
-      text-align: center;
-      padding: 30px;
-      background: var(--grenat-profond);
-      color: #f4e9eb;
+      background: var(--bordeaux-footer);
+      color: #f6eaec;
+      padding: 56px 70px 24px;
       font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
     }
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+    .footer-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr;
+      gap: 36px;
+      max-width: 1280px;
+      margin: 0 auto 40px;
+    }
+    .footer-brand .f-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: 7px;
+      color: #fff;
+      line-height: 1;
+    }
+    .footer-brand .f-logo-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      letter-spacing: 5px;
+      color: #e8c9ce;
+      margin-top: 5px;
+      display: block;
+      font-weight: 600;
+    }
+    .footer-brand .f-addr {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #f0dfe2;
+    }
+    .footer-brand .f-addr strong {
+      display: block;
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .footer-brand .f-addr p { margin-bottom: 12px; }
 
+    .footer-col h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a {
+      color: #f2dee1;
+      text-decoration: none;
+      font-size: 11.5px;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: #fff; text-decoration: underline; }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: #f0dfe2;
+    }
+    .footer-bottom .legal { line-height: 1.6; }
+    .footer-bottom .legal small {
+      display: block;
+      font-size: 9.5px;
+      color: #e6cfd3;
+      margin-top: 4px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .footer-socials a {
+      color: #fff;
+      display: inline-flex;
+      transition: transform .2s;
+    }
+    .footer-socials a:hover { transform: translateY(-2px); }
+    .footer-socials svg { width: 18px; height: 18px; }
+
+    /* ================= BOUTON FLOTTANT ================= */
     .floating-btn {
       position: fixed;
       bottom: 24px;
@@ -683,7 +814,7 @@
       background: var(--grenat);
       color: #fff;
       text-decoration: none;
-      padding: 14px 24px;
+      padding: 13px 22px;
       border-radius: 50px;
       display: flex;
       align-items: center;
@@ -697,30 +828,37 @@
     }
     .floating-btn:hover { transform: translateY(-2px); background: var(--grenat-clair); }
 
+    /* ================= RESPONSIVE ================= */
     @media (hover: none) {
       .sg-cart { opacity: 1; visibility: visible; transform: translateY(0); }
     }
     @media (max-width: 1300px) {
       .grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .trust-row { grid-template-columns: repeat(4, 1fr); }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
+      .footer-grid > div:nth-child(5) { grid-column: 1 / -1; }
     }
     @media (max-width: 1050px) {
       .shop-layout { grid-template-columns: 1fr; padding: 25px 20px 60px; }
       .filters-sidebar { position: static; max-height: none; }
       .header-search { display: none; }
-      header, .top-bar { padding-left: 24px; padding-right: 24px; }
-      .page-hero h1 { font-size: 46px; }
+      header, footer { padding-left: 24px; padding-right: 24px; }
+      .logo-box { position: static; transform: none; }
+      .page-hero h1 { font-size: 44px; }
+      .trust-row { grid-template-columns: repeat(3, 1fr); padding: 18px 24px; }
     }
     @media (max-width: 820px) {
       .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
       .sg-media { height: 220px; }
       nav ul { gap: 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:nth-child(5) { grid-column: auto; }
+      .trust-row { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
-      .top-bar { font-size: 9px; letter-spacing: 1px; }
       .header-main { gap: 10px; }
-      .logo-title { font-size: 30px; letter-spacing: 5px; }
-      .header-right { gap: 12px; }
-      .btn-header { padding: 9px 11px; font-size: 10px; }
+      .logo-title { font-size: 28px; letter-spacing: 5px; }
+      .header-right { gap: 10px; }
       nav ul { gap: 12px; }
       nav > ul > li > a { font-size: 10px; padding: 11px 0; }
       .page-hero { padding: 36px 16px 32px; }
@@ -732,37 +870,39 @@
       .toolbar { flex-direction: column; align-items: stretch; }
       .search-box { width: 100%; }
       .toolbar-right { justify-content: space-between; }
+      .trust-row { grid-template-columns: 1fr; padding: 14px 16px; gap: 12px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar"><span>✦ Une attention, une émotion, un parfum ✦</span></div>
-
+  <!-- ================= HEADER ================= -->
   <header>
     <div class="header-main">
       <div class="header-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Rechercher un parfum...">
+        <input type="text" id="searchInput" placeholder="Rechercher une marque, un parfum...">
       </div>
+
       <a href="index.html" class="logo-box">
         <span class="logo-title">AMOUR</span>
         <span class="logo-sub">PARFUMERIE</span>
       </a>
+
       <div class="header-right">
-        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer"
-           class="whatsapp-link" aria-label="Contacter AMOUR sur WhatsApp au +227 89 00 43 43">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
-          </svg>
+        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AMOUR">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
         </a>
-        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" class="insta-link">
+        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
         <button class="cart-btn-header" onclick="CART.openDrawer()">🛒 <span class="cart-count">0</span></button>
-        <a href="https://wa.me/22789004343" target="_blank" class="btn-header">Parlons parfum 💬</a>
       </div>
     </div>
+
+    <!-- NAV -->
     <nav>
       <ul>
         <li><a href="index.html">Accueil</a></li>
@@ -770,27 +910,66 @@
         <li><a href="homme.html" class="active">Homme</a></li>
         <li><a href="femme.html">Femme</a></li>
         <li><a href="coffrets.html">Coffrets</a></li>
-        <li><a href="guide-cadeaux.html">🎁 Guide Cadeaux</a></li>
+        <li><a href="guide-cadeaux.html">Guide Cadeaux</a></li>
         <li><a href="promotions.html">Promotions</a></li>
         <li><a href="marques.html">Marques</a></li>
       </ul>
     </nav>
   </header>
 
+  <!-- ================= 7 AVANTAGES AMOUR ================= -->
+  <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      <strong>Authenticité garantie</strong>
+      <span>Parfums 100% originaux</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <strong>Algérie → Niger</strong>
+      <span>Livraison suivie</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <strong>Commande WhatsApp</strong>
+      <span>Réponse rapide</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <strong>Conseil expert</strong>
+      <span>7j/7 sur WhatsApp</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <strong>Paiement Amana / Nita</strong>
+      <span>Paiement sécurisé</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      <strong>Coffrets</strong>
+      <span>Emballage cadeau</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7"/><path d="M8 12h5"/></svg>
+      <strong>Guide Cadeaux</strong>
+      <span>Idées parfumées</span>
+    </div>
+  </section>
+
+  <!-- ================= HERO ================= -->
   <section class="page-hero">
     <div class="hero-tag">Collection Masculine</div>
     <h1>Parfums Homme</h1>
     <p>Des fragrances puissantes, élégantes et inoubliables. Une sélection exclusive pour l'homme qui affirme sa présence.</p>
   </section>
 
+  <!-- ================= SHOP ================= -->
   <div class="shop-layout filter-closed" id="shopLayout">
-
     <aside class="filters-sidebar">
       <div class="filter-top-bar">
         <h3>Filtres</h3>
         <button class="filter-hide-btn" onclick="toggleFilters()">Cacher ✕</button>
       </div>
-
       <div class="filter-block">
         <h4>Marque</h4>
         <div class="filter-chips">
@@ -805,7 +984,6 @@
           <button class="filter-chip" onclick="toggleBrand(this,'Assaf')">Assaf</button>
         </div>
       </div>
-
       <div class="filter-block">
         <h4>Prix</h4>
         <div class="filter-chips">
@@ -814,14 +992,12 @@
           <button class="filter-chip" onclick="togglePrice(this,'high')">150 000 +</button>
         </div>
       </div>
-
       <div class="filter-block">
         <h4>Nouveautés</h4>
         <div class="filter-chips">
           <button class="filter-chip" onclick="toggleNew(this)">Nouveautés</button>
         </div>
       </div>
-
       <div class="filter-block">
         <h4>Promotions</h4>
         <div class="filter-chips">
@@ -832,7 +1008,6 @@
 
     <div class="content-main">
       <button class="show-filters-btn" onclick="toggleFilters()">Afficher les filtres ☰</button>
-
       <div class="toolbar">
         <input type="text" class="search-box" id="searchBox" placeholder="Rechercher un parfum...">
         <div class="toolbar-right">
@@ -846,15 +1021,89 @@
           <span class="count" id="productCount"></span>
         </div>
       </div>
-
       <div class="grid" id="productGrid"></div>
     </div>
   </div>
 
-  <footer>© 2025 AMOUR | PARFUMERIE</footer>
+  <!-- ================= FOOTER BORDEAUX ================= -->
+  <footer>
+    <div class="footer-grid">
+      <!-- Marque + Contact AMOUR -->
+      <div class="footer-brand">
+        <div class="f-logo">AMOUR</div>
+        <span class="f-logo-sub">PARFUMERIE</span>
+        <div class="f-addr">
+          <strong>Algérie → Niger</strong>
+          <p>+227 89 00 43 43<br>@amour_niger</p>
+          <strong>AMOUR Parfumerie</strong>
+          <p>Parfums de niche & maisons rares<br>Commandes via WhatsApp 7j/7</p>
+        </div>
+      </div>
 
-  <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Parlons Parfum</a>
+      <div class="footer-col">
+        <h4>La maison</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parfums.html">Nos parfums</a></li>
+          <li><a href="homme.html">Homme</a></li>
+          <li><a href="femme.html">Femme</a></li>
+          <li><a href="marques.html">Marques</a></li>
+        </ul>
+      </div>
 
+      <div class="footer-col">
+        <h4>Nos services</h4>
+        <ul>
+          <li><a href="coffrets.html">Coffrets</a></li>
+          <li><a href="guide-cadeaux.html">Guide cadeaux</a></li>
+          <li><a href="promotions.html">Promotions</a></li>
+          <li><a href="https://wa.me/22789004343" target="_blank">Commande WhatsApp</a></li>
+          <li><a href="https://wa.me/22789004343" target="_blank">Conseil personnalisé</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Amour & vous</h4>
+        <ul>
+          <li><a href="https://wa.me/22789004343" target="_blank">Nous contacter</a></li>
+          <li><a href="https://www.instagram.com/amour_niger" target="_blank">Instagram @amour_niger</a></li>
+          <li><a href="#">Suivi de commande</a></li>
+          <li><a href="#">Questions fréquentes</a></li>
+          <li><a href="#">Livraison Algérie → Niger</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="legal">
+        © 2026 AMOUR Parfumerie — Parfums de niche & maisons rares.
+        <small>AMOUR Parfumerie — Algérie → Niger • Commandes et conseils via WhatsApp au +227 89 00 43 43.</small>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AMOUR">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOUTON FLOTTANT ================= -->
+  <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Un conseil ?</a>
+
+  <!-- ================= CART DRAWER ================= -->
   <div id="cartDrawer">
     <div class="cart-header">
       <h3>🛒 Mon panier</h3>
@@ -988,12 +1237,7 @@
         if (!old || old <= nw) return 0;
         return Math.round((old-nw)/old*100);
       },
-      renderCard: p => {
-        const disc = AMOUR.discountPercent(p);
-        let badges = '';
-        if (disc > 0) badges += `<span class="sg-badge">-${disc} %</span>`;
-        if (p.isNew) badges += `<span class="sg-badge sg-badge-new">NOUVEAUTÉ</span>`;
-
+      productUrl: p => {
         const params = new URLSearchParams({
           nom: p.nom || '',
           marque: p.marque || '',
@@ -1005,9 +1249,16 @@
           desc: p.desc || '',
           tete: p.tete || '',
           coeur: p.coeur || '',
-          base: p.fond || ''
+          fond: p.fond || ''
         });
-        const url = `produit.html?${params.toString()}`;
+        return `produit.html?${params.toString()}`;
+      },
+      renderCard: p => {
+        const disc = AMOUR.discountPercent(p);
+        let badges = '';
+        if (disc > 0) badges += `<span class="sg-badge">-${disc} %</span>`;
+        if (p.isNew) badges += `<span class="sg-badge sg-badge-new">NOUVEAUTÉ</span>`;
+        const url = AMOUR.productUrl(p);
         const shortDesc = (p.desc || '').split('.')[0];
 
         return `
@@ -1053,20 +1304,17 @@
       if (i > -1) selectedBrands.splice(i,1); else selectedBrands.push(b);
       applyFilters();
     }
-
     function togglePrice(btn, range) {
       btn.classList.toggle('active');
       const i = selectedPrices.indexOf(range);
       if (i > -1) selectedPrices.splice(i,1); else selectedPrices.push(range);
       applyFilters();
     }
-
     function toggleNew(btn) {
       btn.classList.toggle('active');
       onlyNew = btn.classList.contains('active');
       applyFilters();
     }
-
     function togglePromo(btn) {
       btn.classList.toggle('active');
       onlyPromo = btn.classList.contains('active');
@@ -1075,11 +1323,9 @@
 
     function applyFilters() {
       let list = [...HOMME_PRODUCTS];
-
       if (selectedBrands.length) list = list.filter(p => selectedBrands.includes(p.marque));
       if (onlyNew) list = list.filter(p => p.isNew);
       if (onlyPromo) list = list.filter(p => AMOUR.discountPercent(p) > 0);
-
       if (selectedPrices.length) {
         list = list.filter(p => {
           if (selectedPrices.includes('low') && p.numprice <= 70000) return true;
@@ -1088,10 +1334,8 @@
           return false;
         });
       }
-
       const q = document.getElementById('searchBox')?.value.toLowerCase().trim() || '';
       if (q) list = list.filter(p => (p.nom + ' ' + p.marque).toLowerCase().includes(q));
-
       currentList = list;
       applySort();
     }
@@ -1126,3 +1370,4 @@
   </script>
 </body>
 </html>
+```
