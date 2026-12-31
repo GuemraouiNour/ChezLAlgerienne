@@ -1,3 +1,10 @@
+Here is the complete, updated **`homme.html`** with the footer hearts refined:
+
+- **Signature-style heart outlines** (elegant thin outline, empty inside — no filled shapes) instead of cartoonish filled hearts.
+- **Very few hearts** — sparse, subtle, and **staggered/scattered** at different positions (not aligned in rows).
+- **Lighter, more refined** background pattern in the footer (`#c83e3e`), keeping the rest of the page clean.
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +18,7 @@
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
-      --bordeaux-footer: #9c2c2c;
+      --bordeaux-footer: #c83e3e;
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
@@ -381,12 +388,12 @@
     }
     .cart-toast.show { opacity: 1; }
 
-    /* ================= FOOTER AVEC MOTIF DE CŒURS ================= */
+    /* ================= FOOTER AVEC CŒURS SIGNATURE DISCRETS ================= */
     footer {
       background-color: var(--bordeaux-footer);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 50s-14-8.6-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10.4-14 19-14 19Z' fill='%23ffffff' fill-opacity='0.09'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 58c0-3.4 2.6-5.6 5.4-5.6 2.2 0 3.9 1.3 4.8 3 .9-1.7 2.6-3 4.8-3 2.8 0 5.4 2.2 5.4 5.6 0 4.8-6.1 8.7-10.2 11.4C48.1 66.7 42 62.8 42 58Z'/%3E%3Cpath d='M252 38c0-2.5 1.9-4.1 4-4.1 1.6 0 2.9 1 3.5 2.2.7-1.2 2-2.2 3.5-2.2 2.1 0 4 1.6 4 4.1 0 3.5-4.5 6.4-7.5 8.4-3-2-7.5-4.9-7.5-8.4Z'/%3E%3Cpath d='M158 162c0-2.9 2.2-4.8 4.6-4.8 1.9 0 3.4 1.2 4.1 2.6.8-1.4 2.2-2.6 4.1-2.6 2.4 0 4.6 1.9 4.6 4.8 0 4.1-5.2 7.4-8.7 9.8-3.5-2.4-8.7-5.7-8.7-9.8Z'/%3E%3Cpath d='M286 206c0-2.2 1.7-3.7 3.5-3.7 1.5 0 2.6.9 3.2 2 .6-1.1 1.7-2 3.2-2 1.8 0 3.5 1.5 3.5 3.7 0 3.2-4 5.7-6.7 7.5-2.7-1.8-6.7-4.3-6.7-7.5Z'/%3E%3Cpath d='M82 204c0-2.2 1.7-3.7 3.5-3.7 1.5 0 2.6.9 3.2 2 .6-1.1 1.7-2 3.2-2 1.8 0 3.5 1.5 3.5 3.7 0 3.2-4 5.7-6.7 7.5-2.7-1.8-6.7-4.3-6.7-7.5Z'/%3E%3C/g%3E%3C/svg%3E");
       background-repeat: repeat;
-      background-size: 72px 72px;
+      background-size: 340px 260px;
       color: #fff7f7;
       padding: 56px 70px 24px;
       font-size: 12px;
@@ -647,7 +654,7 @@
     </div>
   </section>
 
-  <!-- ================= FOOTER AVEC MOTIF DE CŒURS ================= -->
+  <!-- ================= FOOTER AVEC CŒURS SIGNATURE ================= -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -995,3 +1002,4 @@
   </script>
 </body>
 </html>
+```
