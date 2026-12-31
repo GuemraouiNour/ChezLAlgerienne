@@ -11,7 +11,7 @@
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
-      --bordeaux-footer: #c83e3e; /* <-- COULEUR DU FOOTER MODIFIÉE ICI */
+      --bordeaux-footer: #9c2c2c;
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
@@ -134,80 +134,47 @@
       border-bottom: 1px solid var(--bordure);
     }
     .hero-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--grenat-clair);
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      font-size: 10px; font-weight: 700; letter-spacing: 3px;
+      color: var(--grenat-clair); text-transform: uppercase; margin-bottom: 10px;
     }
     .page-hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 56px;
-      font-weight: 500;
-      color: var(--grenat);
-      margin-bottom: 10px;
-      line-height: 1.05;
+      font-size: 56px; font-weight: 500; color: var(--grenat);
+      margin-bottom: 10px; line-height: 1.05;
     }
     .page-hero p {
-      font-size: 14px;
-      color: var(--gris-texte);
-      max-width: 580px;
-      margin: 0 auto;
-      line-height: 1.8;
+      font-size: 14px; color: var(--gris-texte);
+      max-width: 580px; margin: 0 auto; line-height: 1.8;
     }
 
     /* ================= FAMILY CHIPS ================= */
     .family-chips {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 22px 4.5% 6px;
+      list-style: none; display: flex; flex-wrap: wrap; gap: 8px;
+      max-width: 1440px; margin: 0 auto; padding: 22px 4.5% 6px;
     }
     .chip {
-      display: inline-block;
-      padding: 7px 14px;
-      background: #fff;
-      border: 1px solid #e2d6d3;
-      border-radius: 40px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #3a3533;
-      text-decoration: none;
-      transition: all .2s;
-      cursor: pointer;
+      display: inline-block; padding: 7px 14px; background: #fff;
+      border: 1px solid #e2d6d3; border-radius: 40px;
+      font-size: 11.5px; font-weight: 500; color: #3a3533;
+      text-decoration: none; transition: all .2s; cursor: pointer;
     }
     .chip:hover, .chip.active {
-      background: var(--grenat);
-      border-color: var(--grenat);
-      color: #fff;
+      background: var(--grenat); border-color: var(--grenat); color: #fff;
     }
 
     /* ================= SHOP LAYOUT ================= */
     .shop-layout {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 4.5% 56px;
-      display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
+      max-width: 1440px; margin: 0 auto; padding: 18px 4.5% 56px;
+      display: grid; grid-template-columns: 245px minmax(0, 1fr);
+      gap: 28px; align-items: start;
     }
     .shop-layout.filter-closed { grid-template-columns: 1fr; }
     .shop-layout.filter-closed .filters-sidebar { display: none; }
 
     .filters-sidebar {
-      background: #fff;
-      border: 1px solid var(--bordure);
-      border-radius: 4px;
-      padding: 20px;
-      position: sticky;
-      top: 128px;
-      max-height: calc(100vh - 148px);
-      overflow-y: auto;
+      background: #fff; border: 1px solid var(--bordure); border-radius: 4px;
+      padding: 20px; position: sticky; top: 128px;
+      max-height: calc(100vh - 148px); overflow-y: auto;
       box-shadow: 0 6px 20px rgba(91,14,26,.04);
     }
     .filter-top-bar {
@@ -256,42 +223,25 @@
     .count { font-size: 12px; color: var(--gris-texte); white-space: nowrap; }
 
     /* ================= PRODUCT GRID ================= */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .sg-card {
-      position: relative;
-      background: #fff;
-      border: 1px solid #e9dede;
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      position: relative; background: #fff; border: 1px solid #e9dede;
+      border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 2px 8px rgba(15, 13, 13, 0.04);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .sg-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--grenat);
+      transform: translateY(-4px); border-color: var(--grenat);
       box-shadow: 0 12px 28px rgba(91, 14, 26, 0.10);
     }
     .sg-media {
-      position: relative;
-      background: #fff;
-      height: 235px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow: hidden;
-      cursor: pointer;
+      position: relative; background: #fff; height: 235px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; overflow: hidden; cursor: pointer;
     }
     .sg-media img {
       width: 100%; height: 100%; object-fit: contain;
-      background: #fff; display: block;
-      transition: transform .45s ease;
+      background: #fff; display: block; transition: transform .45s ease;
     }
     .sg-card:hover .sg-media img { transform: scale(1.06); }
 
@@ -300,16 +250,13 @@
       display: flex; flex-direction: column; gap: 6px; z-index: 3;
     }
     .sg-badge {
-      background: var(--grenat); color: #fff;
-      font-size: 10px; font-weight: 700; letter-spacing: .6px;
-      text-transform: uppercase; padding: 5px 8px; border-radius: 2px; line-height: 1;
+      background: var(--grenat); color: #fff; font-size: 10px; font-weight: 700;
+      letter-spacing: .6px; text-transform: uppercase; padding: 5px 8px;
+      border-radius: 2px; line-height: 1;
     }
     .sg-badge-new { background: var(--grenat-clair); color: #fff; }
 
-    .sg-body {
-      padding: 14px 15px 16px;
-      display: flex; flex-direction: column; flex: 1;
-    }
+    .sg-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
     .sg-family {
       font-size: 12.5px; font-style: italic; color: #6f6a67;
       margin-bottom: 8px; line-height: 1.4; min-height: 18px;
@@ -363,17 +310,14 @@
       font-size: 26px; color: var(--grenat); margin-bottom: 6px;
     }
 
-    /* ================= BANDEAU 7 AVANTAGES (PLEINE LARGEUR) ================= */
+    /* ================= BANDEAU 7 AVANTAGES ================= */
     .trust-row {
       background: var(--rose-pale);
       border-top: 1px solid var(--bordure);
       border-bottom: 1px solid var(--bordure);
       padding: 26px 40px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 16px;
-      width: 100%;
-      margin: 0;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px;
+      width: 100%; margin: 0;
     }
     .trust-item {
       display: flex; flex-direction: column; align-items: center;
@@ -437,20 +381,18 @@
     }
     .cart-toast.show { opacity: 1; }
 
-    /* ================= FOOTER ================= */
+    /* ================= FOOTER AVEC MOTIF DE CŒURS ================= */
     footer {
-      background: var(--bordeaux-footer);
+      background-color: var(--bordeaux-footer);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 50s-14-8.6-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10.4-14 19-14 19Z' fill='%23ffffff' fill-opacity='0.09'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 72px 72px;
       color: #fff7f7;
       padding: 56px 70px 24px;
       font-size: 12px;
       line-height: 1.6;
       position: relative;
       overflow: hidden;
-    }
-    footer::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-      background-size: 26px 26px; pointer-events: none;
     }
     .footer-grid {
       position: relative; z-index: 1;
@@ -666,7 +608,7 @@
     </div>
   </div>
 
-  <!-- ================= 7 AVANTAGES AMOUR (PLEINE LARGEUR) ================= -->
+  <!-- ================= 7 AVANTAGES AMOUR ================= -->
   <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -705,7 +647,7 @@
     </div>
   </section>
 
-  <!-- ================= FOOTER BORDEAUX (#c83e3e) ================= -->
+  <!-- ================= FOOTER AVEC MOTIF DE CŒURS ================= -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
