@@ -11,8 +11,8 @@
       --grenat: #5b0e1a;
       --grenat-clair: #7d1424;
       --grenat-profond: #3d0810;
-      --or: #7d1424; /* accent grenat, sans jaune */
-      --or-clair: #b77a87; /* rose grenat doux */
+      --or: #7d1424;
+      --or-clair: #b77a87;
       --ivoire: #fbf8f5;
       --blanc: #ffffff;
       --gris-texte: #6f6a67;
@@ -30,7 +30,6 @@
       overflow-x: hidden;
     }
 
-    /* ===== EN-TÊTE & COULEURS D'ORIGINE AMOUR ===== */
     .top-bar {
       background: linear-gradient(135deg, #2a060c 0%, #5b0e1a 45%, #7d1424 75%, #8f2436 100%);
       color: #f8e9ec;
@@ -197,14 +196,11 @@
       background: var(--or);
     }
 
-    /* ===== BANDEAU SUPÉRIEUR ROSE CLAIR (ANCIENNE VERSION) ===== */
     .page-hero {
       background: linear-gradient(135deg, #f7f0ee 0%, #f2e7e5 60%, #eadedb 100%);
       text-align: center;
       padding: 64px 20px 68px;
       border-bottom: 1px solid var(--bordure);
-      position: relative;
-      overflow: hidden;
     }
     .hero-tag {
       font-size: 10px;
@@ -230,7 +226,6 @@
       line-height: 1.8;
     }
 
-    /* ===== STRUCTURE SILLAGE (FILTRES, PRÉSENTATION & GRILLE) ===== */
     .shop-layout {
       max-width: 1440px;
       margin: 0 auto;
@@ -376,7 +371,6 @@
       gap: 18px;
     }
 
-    /* ===== CARTES PRODUITS SILLAGE + TAILLES DEMANDÉES ===== */
     .sg-card {
       position: relative;
       background: #fff;
@@ -445,7 +439,6 @@
       flex: 1;
     }
 
-    /* Description : 13px */
     .sg-family {
       font-family: 'Poppins', sans-serif;
       font-size: 13px;
@@ -463,16 +456,13 @@
       gap: 10px;
       cursor: pointer;
     }
-    /* Nom du parfum : 17px */
     .sg-name {
       font-family: 'Poppins', sans-serif;
       font-size: 17px;
       font-weight: 600;
       color: var(--noir);
       line-height: 1.25;
-      letter-spacing: 0;
     }
-    /* Marque : 11px */
     .sg-brand {
       font-family: 'Poppins', sans-serif;
       font-size: 11px;
@@ -490,13 +480,11 @@
       text-decoration: line-through;
       margin-bottom: 2px;
     }
-    /* Prix : 16px */
     .sg-now {
       font-family: 'Poppins', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--grenat);
-      letter-spacing: .2px;
     }
 
     .sg-pyramid {
@@ -518,7 +506,6 @@
       color: var(--grenat);
       margin-bottom: 3px;
     }
-    /* Notes Tête, Cœur et Fond : 12px */
     .sg-py-col p {
       font-family: 'Poppins', sans-serif;
       font-size: 12px;
@@ -556,7 +543,6 @@
     }
     .sg-cart:hover { background: var(--or); color: #1a1412; }
 
-    /* ===== PANIER DRAWER ===== */
     #cartDrawer {
       position: fixed;
       top: 0;
@@ -1007,8 +993,23 @@
         let badges = '';
         if (disc > 0) badges += `<span class="sg-badge">-${disc} %</span>`;
         if (p.isNew) badges += `<span class="sg-badge sg-badge-new">NOUVEAUTÉ</span>`;
-        const url = `produit.html?nom=${encodeURIComponent(p.nom)}&marque=${encodeURIComponent(p.marque)}`;
+
+        const params = new URLSearchParams({
+          nom: p.nom || '',
+          marque: p.marque || '',
+          prix: p.prix || '',
+          numprice: p.numprice || '',
+          ancien: p.ancien || '',
+          img: p.img || '',
+          size: p.size || '',
+          desc: p.desc || '',
+          tete: p.tete || '',
+          coeur: p.coeur || '',
+          base: p.fond || ''
+        });
+        const url = `produit.html?${params.toString()}`;
         const shortDesc = (p.desc || '').split('.')[0];
+
         return `
         <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-size="${p.size}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-new="${p.isNew ? '1' : '0'}">
           <div class="sg-media" onclick="location.href='${url}'">
