@@ -255,11 +255,10 @@
       border-radius: 2px; line-height: 1;
     }
     .sg-badge-new { background: var(--grenat-clair); color: #fff; }
-    .sg-badge-type { background: #2b2320; color: #fff; }
 
     .sg-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
     .sg-family {
-      font-size: 11.5px; font-style: italic; color: #6f6a67;
+      font-size: 12.5px; font-style: italic; color: #6f6a67;
       margin-bottom: 8px; line-height: 1.4; min-height: 18px;
     }
     .sg-topline {
@@ -277,16 +276,6 @@
       text-decoration: line-through; margin-bottom: 2px;
     }
     .sg-now { font-size: 15.5px; font-weight: 700; color: var(--grenat); }
-
-    .sg-type-row {
-      margin-top: 10px; display: flex; align-items: center; gap: 6px;
-    }
-    .sg-type-badge {
-      display: inline-block; font-size: 10px; font-weight: 700;
-      letter-spacing: .6px; text-transform: uppercase;
-      color: var(--grenat); background: var(--rose-pale);
-      border: 1px solid #edd6da; padding: 4px 8px; border-radius: 2px;
-    }
 
     .sg-pyramid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -772,66 +761,66 @@
 
   <script>
     const HOMME_PRODUCTS = [
-      { nom:"Pure XS", marque:"Paco Rabanne", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"purexshommepacorabanne.jpg", type:"Eau de Toilette", desc:"L'excès à l'état pur : un coup de fouet gingembré et épicé sur un fond de vanille sensuelle et de myrrhe fumée.", tete:"Gingembre, Thym", coeur:"Vanille, Cannelle", fond:"Myrrhe, Cèdre", famille:"Épice" },
-      { nom:"Reef 33", marque:"Reef Perfumes", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"reef33.jpg", type:"Extrait de Parfum", desc:"Élégance orientale et modernité : le safran précieux rencontre un oud noble adouci par le romarin.", tete:"Safran", coeur:"Romarin", fond:"Oud", famille:"Oud" },
-      { nom:"Spicebomb Dark Leather", marque:"Viktor & Rolf", prix:"85 000 FCFA", numprice:85000, ancien:"105 000 FCFA", img:"spicebomb.jpg", type:"Eau de Parfum", desc:"Une présence puissante et énigmatique mêlant cuir fumé, tabac et épices sombres sur un lit de vétiver.", tete:"Cuir, Tabac", coeur:"Cannelle, Safran", fond:"Vétiver", famille:"Cuir" },
-      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", type:"Eau de Parfum", desc:"Un parfum masculin intense et séduisant : la cardamome éclate sur un cœur gourmand de toffee et de vanille.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré", famille:"Ambré" },
-      { nom:"Noir Al Majed Oud", marque:"Al Majed Oud", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"noiralmajed.jpg", type:"Extrait de Parfum", desc:"Un parfum mixte, intense et mystérieux associant framboise juteuse, iris poudré et cuir précieux.", tete:"Framboise, Iris", coeur:"Cuir, Bois", fond:"Ambre", famille:"Oud" },
-      { nom:"Orange du Brésil", marque:"Xerjoff", prix:"205 000 FCFA", numprice:205000, ancien:"245 000 FCFA", img:"orangedubresil.jpg", type:"Eau de Parfum", desc:"Un cocktail de fruits précieux et solaire : l'orange sanguine et le melon se déposent sur un musc blanc velouté.", tete:"Orange", coeur:"Melon", fond:"Musc blanc", famille:"Frais" },
-      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", type:"Extrait de Parfum", desc:"Un chef-d'œuvre fruité et solaire où les agrumes de Sicile dansent avec les fruits méditerranéens, la vanille et le musc.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille & Musc", famille:"Frais" },
-      { nom:"Decas", marque:"Xerjoff", prix:"175 000 FCFA", numprice:175000, ancien:"195 000 FCFA", img:"decas.jpg", type:"Extrait de Parfum", desc:"Une élégance qui se porte : mandarine pétillante, tubéreuse charnelle et tabac vanillé pour une signature impériale.", tete:"Mandarine", coeur:"Tubéreuse", fond:"Tabac, Vanille", famille:"Ambré" },
-      { nom:"Torino 23", marque:"Xerjoff", prix:"135 000 FCFA", numprice:135000, ancien:"155 000 FCFA", img:"torino23.jpg", type:"Eau de Parfum", desc:"Un parfum de caractère : bouquet floral frais, épices vives et fond boisé raffiné.", tete:"Fleurs", coeur:"Épices fraîches", fond:"Boisé", famille:"Boisé" },
-      { nom:"Torino 25", marque:"Xerjoff", prix:"125 000 FCFA", numprice:125000, ancien:"175 000 FCFA", img:"torino25.jpg", type:"Eau de Parfum", desc:"L'élégance de la victoire : pamplemousse acidulé, safran cuiré et vétiver racé.", tete:"Pamplemousse", coeur:"Safran, Cuir", fond:"Vétiver", famille:"Cuir" },
-      { nom:"Ouverture", marque:"Xerjoff", prix:"115 000 FCFA", numprice:115000, ancien:"135 000 FCFA", img:"ouverture.jpg", type:"Eau de Parfum", desc:"L'élégance n'a pas de genre : bergamote lumineuse, rose et cannelle sur un fond d'ambre chaleureux.", tete:"Bergamote", coeur:"Rose, Cannelle", fond:"Ambre", famille:"Ambré" },
-      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", type:"Eau de Toilette", desc:"Une fraîcheur boisée et élégante de lavande et bouleau, adoucie par la violette et le musc vanillé.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille", famille:"Boisé" },
-      { nom:"The Scent Private Accord", marque:"Hugo Boss", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"bossthescent.jpg", type:"Eau de Parfum", desc:"Cacao, café et sensualité : un gourmand masculin enveloppant sur fond de vanille et de cuir.", tete:"Cacao", coeur:"Café", fond:"Vanille, Cuir", famille:"Gourmand" },
-      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", type:"Eau de Parfum", desc:"Un voyage olfactif riche en cuir : cardamome épicée, cuir souple, vétiver et oud précieux.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud", famille:"Cuir" },
-      { nom:"Perseveranza", marque:"Xerjoff", prix:"275 000 FCFA", numprice:275000, ancien:"295 000 FCFA", img:"perseveranza.jpg", type:"Extrait de Parfum", desc:"Une signature riche et persévérante : cerise noire, patchouli profond et cuir noble.", tete:"Cerise", coeur:"Patchouli", fond:"Cuir", famille:"Cuir" },
-      { nom:"Xerjoff Lamborghini", marque:"Xerjoff", prix:"310 000 FCFA", numprice:310000, ancien:"350 000 FCFA", img:"lamborghini.jpg", type:"Extrait de Parfum", desc:"L'alliance du luxe et de la puissance : citron éclatant, épices fines et cuir boisé.", tete:"Citron", coeur:"Épices", fond:"Cuir, Bois", famille:"Cuir" },
-      { nom:"Tabac Sahara", marque:"Guerlain", prix:"125 000 FCFA", numprice:125000, ancien:"155 000 FCFA", img:"tabacsahara.jpg", type:"Eau de Parfum", desc:"La puissance du tabac fumé : encens mystique, framboise acidulée, tabac et myrrhe.", tete:"Encens", coeur:"Framboise", fond:"Tabac, Myrrhe", famille:"Ambré" },
-      { nom:"Woody Leather", marque:"Clive Christian", prix:"265 000 FCFA", numprice:265000, ancien:"285 000 FCFA", img:"woodyleather.jpg", type:"Extrait de Parfum", desc:"La noblesse du cuir : mandarine, safran, tabac blond et oud précieux.", tete:"Mandarine, Safran", coeur:"Tabac", fond:"Oud, Cuir", famille:"Cuir" },
-      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", type:"Eau de Parfum", desc:"Fraîcheur intense de menthe poivrée et résine d'oliban sur un fond d'ambre et de bois.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois", famille:"Frais" },
-      { nom:"Honour Man", marque:"Amouage", prix:"215 000 FCFA", numprice:215000, ancien:"250 000 FCFA", img:"honour.jpg", type:"Eau de Parfum", desc:"Élégant, puissant et distingué : poivre rose, encens sacré, oud et cuir.", tete:"Poivre rose", coeur:"Encens", fond:"Oud, Cuir", famille:"Oud" },
-      { nom:"Interlude Man", marque:"Amouage", prix:"240 000 FCFA", numprice:240000, ancien:"265 000 FCFA", img:"interlude.jpg", type:"Eau de Parfum", desc:"Un parfum masculin et magnétique : origan aromatique, encens fumé, oud et ambre.", tete:"Origan", coeur:"Encens", fond:"Oud, Ambre", famille:"Ambré" },
-      { nom:"Liquid Brun", marque:"French Avenue", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"liquidbrun.jpg", type:"Extrait de Parfum", desc:"Un gourmand épicé et enveloppant : épices chaudes, fleur d'oranger, vanille et praliné.", tete:"Épices", coeur:"Fleur d'oranger", fond:"Vanille, Praliné", famille:"Gourmand" },
-      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", type:"Eau de Parfum", desc:"Une vanille Bourbon majestueuse portée par la bergamote, le santal et le musc.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc", famille:"Ambré" },
-      { nom:"Ambra Calabria", marque:"Nishane", prix:"105 000 FCFA", numprice:105000, ancien:"160 000 FCFA", img:"ambracalabria.jpg", type:"Extrait de Parfum", desc:"Un extrait de parfum précieux : bergamote fraîche, ambre chaud, bois et musc.", tete:"Bergamote", coeur:"Ambre", fond:"Bois, Musc", famille:"Ambré" },
-      { nom:"Sultan Vetiver", marque:"Nishane", prix:"120 000 FCFA", numprice:120000, ancien:"", img:"sultanvetiver.jpg", type:"Extrait de Parfum", desc:"Vétiver majestueux et boisé, relevé de bergamote et enveloppé d'ambre.", tete:"Bergamote", coeur:"Vétiver", fond:"Bois, Ambre", famille:"Boisé" },
-      { nom:"Safran Cologne", marque:"Nishane", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"safrancologne.jpg", type:"Extrait de Parfum", desc:"Une Cologne intense au safran précieux, épices et bois nobles.", tete:"Safran", coeur:"Épices", fond:"Bois", famille:"Épice" },
-      { nom:"Unutamam", marque:"Nishane", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"unutamam.jpg", type:"Extrait de Parfum", desc:"Aromatique, fumé et boisé, avec une touche caramel inattendue.", tete:"Aromatique", coeur:"Fumé", fond:"Caramel, Bois", famille:"Boisé" },
-      { nom:"Casamorati 1888", marque:"Xerjoff", prix:"110 000 FCFA", numprice:110000, ancien:"150 000 FCFA", img:"casamorati1888.jpg", type:"Eau de Parfum", desc:"Épices précieuses et bouquet floral sur un fond boisé ambré.", tete:"Épices", coeur:"Floral", fond:"Boisé ambré", famille:"Boisé" },
-      { nom:"Vanilla Cake", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"vanillacake.jpg", type:"Eau de Parfum", desc:"Une vanille crémeuse et gourmande, sublimée par le bois et le musc.", tete:"Vanille", coeur:"Gourmand", fond:"Bois, Musc", isNew:true, famille:"Gourmand" },
-      { nom:"Montana", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"montana.jpg", type:"Eau de Parfum", desc:"Une signature de caractère : épices, cuir et bois.", tete:"Épices", coeur:"Cuir", fond:"Bois", isNew:true, famille:"Cuir" },
-      { nom:"Falcon Leather", marque:"Matière Première", prix:"155 000 FCFA", numprice:155000, ancien:"195 000 FCFA", img:"falconleather.jpg", type:"Eau de Parfum", desc:"Une signature mixte et mystérieuse : cuir, épices et bois.", tete:"Cuir", coeur:"Épices", fond:"Bois", famille:"Cuir" },
-      { nom:"Stronger With You Tobacco", marque:"Emporio Armani", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"strongertobacco.jpg", type:"Eau de Parfum", desc:"Le charme du tabac : tabac blond, épices douces et vanille.", tete:"Tabac", coeur:"Épices", fond:"Vanille", isNew:true, famille:"Ambré" },
-      { nom:"Montblanc Explorer", marque:"Montblanc", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"explorer.jpg", type:"Eau de Toilette", desc:"Une fraîcheur élégante : bergamote, poivre rose, vétiver et cuir.", tete:"Bergamote", coeur:"Poivre rose", fond:"Vétiver, Cuir", famille:"Frais" },
-      { nom:"Lune Féline", marque:"Atelier des Ors", prix:"225 000 FCFA", numprice:225000, ancien:"255 000 FCFA", img:"lunefeline.jpg", type:"Eau de Parfum", desc:"Une vanille sombre et addictive, ambrée et boisée.", tete:"Vanille", coeur:"Ambre", fond:"Bois", famille:"Ambré" },
-      { nom:"Aube Rubis", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"auberubis.jpg", type:"Eau de Parfum", desc:"Un départ fruité et lumineux de cassis et pamplemousse sur violette, patchouli et vétiver.", tete:"Cassis, Pamplemousse", coeur:"Violette", fond:"Patchouli, Vétiver", famille:"Frais" },
-      { nom:"Cuir Sacré", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"cuirsacre.jpg", type:"Eau de Parfum", desc:"Le caractère du cuir : safran, encens et bois.", tete:"Cuir, Safran", coeur:"Encens", fond:"Bois", famille:"Cuir" },
-      { nom:"Larmes du Désert", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"larmesdudesert.jpg", type:"Eau de Parfum", desc:"Quand l'encens rencontre l'or : encens, bois et ambre.", tete:"Encens", coeur:"Or, Bois", fond:"Ambre", famille:"Ambré" },
-      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", type:"Extrait de Parfum", desc:"Une pêche veloutée sur fleurs blanches et vanille.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille", famille:"Gourmand" },
-      { nom:"B-612", marque:"Nishane", prix:"110 000 FCFA", numprice:110000, ancien:"165 000 FCFA", img:"nishaneb612.jpg", type:"Extrait de Parfum", desc:"Une fragrance inspirée du Petit Prince : lavande, cèdre et patchouli.", tete:"Lavande", coeur:"Cèdre", fond:"Patchouli", famille:"Boisé" },
-      { nom:"Amorod", marque:"Thameen", prix:"110 000 FCFA", numprice:110000, ancien:"155 000 FCFA", img:"amorod.jpg", type:"Extrait de Parfum", desc:"Un parfum riche et raffiné : fruits, épices, ambre et oud.", tete:"Fruits", coeur:"Épices", fond:"Ambre, Oud", famille:"Oud" },
-      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", type:"Eau de Parfum", desc:"Une fraîcheur épicée et boisée sur fond de musc.", tete:"Épices", coeur:"Bois", fond:"Musc", famille:"Boisé" },
-      { nom:"Rose Magnetic", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"rosemagnetic.jpg", type:"Eau de Parfum", desc:"Une rose fraîche et fruitée sublimée par la vanille.", tete:"Rose", coeur:"Fruits", fond:"Vanille", famille:"Frais" },
-      { nom:"The Musc", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"themusc.jpg", type:"Eau de Parfum", desc:"Une peau délicatement parfumée : musc, fleurs et bois.", tete:"Musc", coeur:"Fleurs", fond:"Bois", famille:"Frais" },
-      { nom:"Patchouli Mania", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"patchoulimania.jpg", type:"Eau de Parfum", desc:"Un patchouli profond associé à la noisette, au cacao et au vétiver.", tete:"Noisette", coeur:"Cacao", fond:"Patchouli, Vétiver", famille:"Boisé" },
-      { nom:"Musk Mubakhar", marque:"Arabian Oud", prix:"110 000 FCFA", numprice:110000, ancien:"135 000 FCFA", img:"muskmubakhar.jpg", type:"Extrait de Parfum", desc:"Encens, bois fumés et musc velouté.", tete:"Encens", coeur:"Bois fumés", fond:"Musc velouté", famille:"Oud" },
-      { nom:"Allure Homme Édition Blanche", marque:"Chanel", prix:"115 000 FCFA", numprice:115000, ancien:"125 000 FCFA", img:"allureblanche.jpg", type:"Eau de Parfum", desc:"Fraîcheur citronnée et vanille crémeuse sur fond boisé.", tete:"Citron", coeur:"Vanille", fond:"Bois", famille:"Frais" },
-      { nom:"Midsummer Dream", marque:"Roja Parfums", prix:"255 000 FCFA", numprice:255000, ancien:"285 000 FCFA", img:"roja.jpg", type:"Extrait de Parfum", desc:"Un rêve de luxe : fruits, fleurs, bois et musc.", tete:"Fruits", coeur:"Fleurs", fond:"Bois, Musc", famille:"Ambré" },
-      { nom:"Red Rodeo", marque:"The Talented Table", prix:"35 000 FCFA", numprice:35000, ancien:"45 000 FCFA", img:"redrodeo.jpg", type:"Eau de Toilette", desc:"Une fragrance audacieuse : épices, bois et ambre.", tete:"Épices", coeur:"Bois", fond:"Ambre", famille:"Épice" },
-      { nom:"L.12.12 Original Aqua", marque:"Lacoste", prix:"65 000 FCFA", numprice:65000, ancien:"75 000 FCFA", img:"lacosteaqua.jpg", type:"Eau de Toilette", desc:"La fraîcheur a une signature : agrumes, notes aquatiques et bois.", tete:"Agrumes", coeur:"Aquatique", fond:"Boisé", famille:"Frais" },
-      { nom:"Y L'Elixir", marque:"Yves Saint Laurent", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"yslelixir.jpg", type:"Eau de Parfum", desc:"Une lavande élégante, de l'oud et de l'encens.", tete:"Lavande", coeur:"Oud", fond:"Encens", famille:"Ambré" },
-      { nom:"Legend Elixir", marque:"Montblanc", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"legendelixir.jpg", type:"Eau de Parfum", desc:"Une élégance masculine discrète : lavande, iris, épices, vanille et ambre.", tete:"Lavande", coeur:"Iris, Épices", fond:"Vanille, Ambre", famille:"Ambré" },
-      { nom:"Acqua di Giò EDP", marque:"Giorgio Armani", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"acquadigio.jpg", type:"Eau de Parfum", desc:"Fraîcheur marine et agrumes sur fond boisé.", tete:"Agrumes", coeur:"Notes marines", fond:"Boisé", famille:"Frais" },
-      { nom:"Wild Colt", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"wildcolt.jpg", type:"Eau de Parfum", desc:"Fraîcheur aromatique et cuirée : aromatique, épices et cuir.", tete:"Aromatique", coeur:"Épices", fond:"Cuir", famille:"Cuir" },
-      { nom:"Strike Black", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"strikeblack.jpg", type:"Eau de Parfum", desc:"Ananas fruité et épices sur fond d'agrumes.", tete:"Ananas", coeur:"Agrumes", fond:"Épices", famille:"Frais" },
-      { nom:"Glitch", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"glitch.jpg", type:"Eau de Parfum", desc:"Framboise juteuse et vanille sur fleur d'oranger.", tete:"Framboise", coeur:"Fleur d'oranger", fond:"Vanille", famille:"Gourmand" },
-      { nom:"Stronger With You Amber", marque:"Emporio Armani", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"strongeramber.jpg", type:"Eau de Parfum", desc:"Lavande fraîche et ambre sensuel sur vanille.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" },
-      { nom:"No 4 Après L'Amour", marque:"Thomas Kosmala", prix:"95 000 FCFA", numprice:95000, ancien:"", img:"kosmala4.jpg", type:"Extrait de Parfum", desc:"Agrumes pétillants et épices sur bois et musc.", tete:"Agrumes", coeur:"Épices", fond:"Bois, Musc", famille:"Frais" },
-      { nom:"Light Blue Forever", marque:"Dolce & Gabbana", prix:"95 000 FCFA", numprice:95000, ancien:"100 000 FCFA", img:"lightblueforever.jpg", type:"Eau de Toilette", desc:"Fraîcheur méditerranéenne : citron, pomme et cèdre.", tete:"Citron", coeur:"Pomme", fond:"Cèdre", famille:"Frais" },
-      { nom:"Scandal Intense", marque:"Jean Paul Gaultier", prix:"110 000 FCFA", numprice:110000, ancien:"", img:"scandalintense.jpg", type:"Eau de Parfum", desc:"Un caractère audacieux : sauge aromatique, cuir et vétiver.", tete:"Sauge aromatique", coeur:"Cuir", fond:"Vétiver", famille:"Cuir" },
-      { nom:"Boss Collection", marque:"Hugo Boss", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"bosscollection.jpg", type:"Eau de Parfum", desc:"Le luxe discret : lavande, ambre et vanille.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" }
+      { nom:"Pure XS", marque:"Paco Rabanne", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"purexshommepacorabanne.jpg", size:"100 ml", desc:"L'excès à l'état pur : un coup de fouet gingembré et épicé sur un fond de vanille sensuelle et de myrrhe fumée.", tete:"Gingembre, Thym", coeur:"Vanille, Cannelle", fond:"Myrrhe, Cèdre", famille:"Épice" },
+      { nom:"Reef 33", marque:"Reef Perfumes", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"reef33.jpg", size:"100 ml", desc:"Élégance orientale et modernité : le safran précieux rencontre un oud noble adouci par le romarin.", tete:"Safran", coeur:"Romarin", fond:"Oud", famille:"Oud" },
+      { nom:"Spicebomb Dark Leather", marque:"Viktor & Rolf", prix:"85 000 FCFA", numprice:85000, ancien:"105 000 FCFA", img:"spicebomb.jpg", size:"100 ml", desc:"Une présence puissante et énigmatique mêlant cuir fumé, tabac et épices sombres sur un lit de vétiver.", tete:"Cuir, Tabac", coeur:"Cannelle, Safran", fond:"Vétiver", famille:"Cuir" },
+      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", size:"100 ml", desc:"Un parfum masculin intense et séduisant : la cardamome éclate sur un cœur gourmand de toffee et de vanille.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré", famille:"Ambré" },
+      { nom:"Noir Al Majed Oud", marque:"Al Majed Oud", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"noiralmajed.jpg", size:"100 ml", desc:"Un parfum mixte, intense et mystérieux associant framboise juteuse, iris poudré et cuir précieux.", tete:"Framboise, Iris", coeur:"Cuir, Bois", fond:"Ambre", famille:"Oud" },
+      { nom:"Orange du Brésil", marque:"Xerjoff", prix:"205 000 FCFA", numprice:205000, ancien:"245 000 FCFA", img:"orangedubresil.jpg", size:"100 ml", desc:"Un cocktail de fruits précieux et solaire : l'orange sanguine et le melon se déposent sur un musc blanc velouté.", tete:"Orange", coeur:"Melon", fond:"Musc blanc", famille:"Frais" },
+      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", size:"100 ml", desc:"Un chef-d'œuvre fruité et solaire où les agrumes de Sicile dansent avec les fruits méditerranéens, la vanille et le musc.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille & Musc", famille:"Frais" },
+      { nom:"Decas", marque:"Xerjoff", prix:"175 000 FCFA", numprice:175000, ancien:"195 000 FCFA", img:"decas.jpg", size:"100 ml", desc:"Une élégance qui se porte : mandarine pétillante, tubéreuse charnelle et tabac vanillé pour une signature impériale.", tete:"Mandarine", coeur:"Tubéreuse", fond:"Tabac, Vanille", famille:"Ambré" },
+      { nom:"Torino 23", marque:"Xerjoff", prix:"135 000 FCFA", numprice:135000, ancien:"155 000 FCFA", img:"torino23.jpg", size:"50 ml", desc:"Un parfum de caractère : bouquet floral frais, épices vives et fond boisé raffiné.", tete:"Fleurs", coeur:"Épices fraîches", fond:"Boisé", famille:"Boisé" },
+      { nom:"Torino 25", marque:"Xerjoff", prix:"125 000 FCFA", numprice:125000, ancien:"175 000 FCFA", img:"torino25.jpg", size:"50 ml", desc:"L'élégance de la victoire : pamplemousse acidulé, safran cuiré et vétiver racé.", tete:"Pamplemousse", coeur:"Safran, Cuir", fond:"Vétiver", famille:"Cuir" },
+      { nom:"Ouverture", marque:"Xerjoff", prix:"115 000 FCFA", numprice:115000, ancien:"135 000 FCFA", img:"ouverture.jpg", size:"50 ml", desc:"L'élégance n'a pas de genre : bergamote lumineuse, rose et cannelle sur un fond d'ambre chaleureux.", tete:"Bergamote", coeur:"Rose, Cannelle", fond:"Ambre", famille:"Ambré" },
+      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", size:"200 ml", desc:"Une fraîcheur boisée et élégante de lavande et bouleau, adoucie par la violette et le musc vanillé.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille", famille:"Boisé" },
+      { nom:"The Scent Private Accord", marque:"Hugo Boss", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"bossthescent.jpg", size:"100 ml", desc:"Cacao, café et sensualité : un gourmand masculin enveloppant sur fond de vanille et de cuir.", tete:"Cacao", coeur:"Café", fond:"Vanille, Cuir", famille:"Gourmand" },
+      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", size:"100 ml", desc:"Un voyage olfactif riche en cuir : cardamome épicée, cuir souple, vétiver et oud précieux.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud", famille:"Cuir" },
+      { nom:"Perseveranza", marque:"Xerjoff", prix:"275 000 FCFA", numprice:275000, ancien:"295 000 FCFA", img:"perseveranza.jpg", size:"100 ml", desc:"Une signature riche et persévérante : cerise noire, patchouli profond et cuir noble.", tete:"Cerise", coeur:"Patchouli", fond:"Cuir", famille:"Cuir" },
+      { nom:"Xerjoff Lamborghini", marque:"Xerjoff", prix:"310 000 FCFA", numprice:310000, ancien:"350 000 FCFA", img:"lamborghini.jpg", size:"100 ml", desc:"L'alliance du luxe et de la puissance : citron éclatant, épices fines et cuir boisé.", tete:"Citron", coeur:"Épices", fond:"Cuir, Bois", famille:"Cuir" },
+      { nom:"Tabac Sahara", marque:"Guerlain", prix:"125 000 FCFA", numprice:125000, ancien:"155 000 FCFA", img:"tabacsahara.jpg", size:"75 ml", desc:"La puissance du tabac fumé : encens mystique, framboise acidulée, tabac et myrrhe.", tete:"Encens", coeur:"Framboise", fond:"Tabac, Myrrhe", famille:"Ambré" },
+      { nom:"Woody Leather", marque:"Clive Christian", prix:"265 000 FCFA", numprice:265000, ancien:"285 000 FCFA", img:"woodyleather.jpg", size:"50 ml", desc:"La noblesse du cuir : mandarine, safran, tabac blond et oud précieux.", tete:"Mandarine, Safran", coeur:"Tabac", fond:"Oud, Cuir", famille:"Cuir" },
+      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", size:"100 ml", desc:"Fraîcheur intense de menthe poivrée et résine d'oliban sur un fond d'ambre et de bois.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois", famille:"Frais" },
+      { nom:"Honour Man", marque:"Amouage", prix:"215 000 FCFA", numprice:215000, ancien:"250 000 FCFA", img:"honour.jpg", size:"100 ml", desc:"Élégant, puissant et distingué : poivre rose, encens sacré, oud et cuir.", tete:"Poivre rose", coeur:"Encens", fond:"Oud, Cuir", famille:"Oud" },
+      { nom:"Interlude Man", marque:"Amouage", prix:"240 000 FCFA", numprice:240000, ancien:"265 000 FCFA", img:"interlude.jpg", size:"100 ml", desc:"Un parfum masculin et magnétique : origan aromatique, encens fumé, oud et ambre.", tete:"Origan", coeur:"Encens", fond:"Oud, Ambre", famille:"Ambré" },
+      { nom:"Liquid Brun", marque:"French Avenue", prix:"55 000 FCFA", numprice:55000, ancien:"", img:"liquidbrun.jpg", size:"100 ml", desc:"Un gourmand épicé et enveloppant : épices chaudes, fleur d'oranger, vanille et praliné.", tete:"Épices", coeur:"Fleur d'oranger", fond:"Vanille, Praliné", famille:"Gourmand" },
+      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", size:"125 ml", desc:"Une vanille Bourbon majestueuse portée par la bergamote, le santal et le musc.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc", famille:"Ambré" },
+      { nom:"Ambra Calabria", marque:"Nishane", prix:"105 000 FCFA", numprice:105000, ancien:"160 000 FCFA", img:"ambracalabria.jpg", size:"50 ml", desc:"Un extrait de parfum précieux : bergamote fraîche, ambre chaud, bois et musc.", tete:"Bergamote", coeur:"Ambre", fond:"Bois, Musc", famille:"Ambré" },
+      { nom:"Sultan Vetiver", marque:"Nishane", prix:"120 000 FCFA", numprice:120000, ancien:"", img:"sultanvetiver.jpg", size:"50 ml", desc:"Vétiver majestueux et boisé, relevé de bergamote et enveloppé d'ambre.", tete:"Bergamote", coeur:"Vétiver", fond:"Bois, Ambre", famille:"Boisé" },
+      { nom:"Safran Cologne", marque:"Nishane", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"safrancologne.jpg", size:"50 ml", desc:"Une Cologne intense au safran précieux, épices et bois nobles.", tete:"Safran", coeur:"Épices", fond:"Bois", famille:"Épice" },
+      { nom:"Unutamam", marque:"Nishane", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"unutamam.jpg", size:"30 ml", desc:"Aromatique, fumé et boisé, avec une touche caramel inattendue.", tete:"Aromatique", coeur:"Fumé", fond:"Caramel, Bois", famille:"Boisé" },
+      { nom:"Casamorati 1888", marque:"Xerjoff", prix:"110 000 FCFA", numprice:110000, ancien:"150 000 FCFA", img:"casamorati1888.jpg", size:"100 ml", desc:"Épices précieuses et bouquet floral sur un fond boisé ambré.", tete:"Épices", coeur:"Floral", fond:"Boisé ambré", famille:"Boisé" },
+      { nom:"Vanilla Cake", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"vanillacake.jpg", size:"100 ml", desc:"Une vanille crémeuse et gourmande, sublimée par le bois et le musc.", tete:"Vanille", coeur:"Gourmand", fond:"Bois, Musc", isNew:true, famille:"Gourmand" },
+      { nom:"Montana", marque:"Montale", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"montana.jpg", size:"100 ml", desc:"Une signature de caractère : épices, cuir et bois.", tete:"Épices", coeur:"Cuir", fond:"Bois", isNew:true, famille:"Cuir" },
+      { nom:"Falcon Leather", marque:"Matière Première", prix:"155 000 FCFA", numprice:155000, ancien:"195 000 FCFA", img:"falconleather.jpg", size:"100 ml", desc:"Une signature mixte et mystérieuse : cuir, épices et bois.", tete:"Cuir", coeur:"Épices", fond:"Bois", famille:"Cuir" },
+      { nom:"Stronger With You Tobacco", marque:"Emporio Armani", prix:"85 000 FCFA", numprice:85000, ancien:"", img:"strongertobacco.jpg", size:"100 ml", desc:"Le charme du tabac : tabac blond, épices douces et vanille.", tete:"Tabac", coeur:"Épices", fond:"Vanille", isNew:true, famille:"Ambré" },
+      { nom:"Montblanc Explorer", marque:"Montblanc", prix:"65 000 FCFA", numprice:65000, ancien:"85 000 FCFA", img:"explorer.jpg", size:"100 ml", desc:"Une fraîcheur élégante : bergamote, poivre rose, vétiver et cuir.", tete:"Bergamote", coeur:"Poivre rose", fond:"Vétiver, Cuir", famille:"Frais" },
+      { nom:"Lune Féline", marque:"Atelier des Ors", prix:"225 000 FCFA", numprice:225000, ancien:"255 000 FCFA", img:"lunefeline.jpg", size:"100 ml", desc:"Une vanille sombre et addictive, ambrée et boisée.", tete:"Vanille", coeur:"Ambre", fond:"Bois", famille:"Ambré" },
+      { nom:"Aube Rubis", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"auberubis.jpg", size:"100 ml", desc:"Un départ fruité et lumineux de cassis et pamplemousse sur violette, patchouli et vétiver.", tete:"Cassis, Pamplemousse", coeur:"Violette", fond:"Patchouli, Vétiver", famille:"Frais" },
+      { nom:"Cuir Sacré", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"cuirsacre.jpg", size:"100 ml", desc:"Le caractère du cuir : safran, encens et bois.", tete:"Cuir, Safran", coeur:"Encens", fond:"Bois", famille:"Cuir" },
+      { nom:"Larmes du Désert", marque:"Atelier des Ors", prix:"155 000 FCFA", numprice:155000, ancien:"185 000 FCFA", img:"larmesdudesert.jpg", size:"100 ml", desc:"Quand l'encens rencontre l'or : encens, bois et ambre.", tete:"Encens", coeur:"Or, Bois", fond:"Ambre", famille:"Ambré" },
+      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", size:"50 ml", desc:"Une pêche veloutée sur fleurs blanches et vanille.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille", famille:"Gourmand" },
+      { nom:"B-612", marque:"Nishane", prix:"110 000 FCFA", numprice:110000, ancien:"165 000 FCFA", img:"nishaneb612.jpg", size:"50 ml", desc:"Une fragrance inspirée du Petit Prince : lavande, cèdre et patchouli.", tete:"Lavande", coeur:"Cèdre", fond:"Patchouli", famille:"Boisé" },
+      { nom:"Amorod", marque:"Thameen", prix:"110 000 FCFA", numprice:110000, ancien:"155 000 FCFA", img:"amorod.jpg", size:"100 ml", desc:"Un parfum riche et raffiné : fruits, épices, ambre et oud.", tete:"Fruits", coeur:"Épices", fond:"Ambre, Oud", famille:"Oud" },
+      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", size:"150 ml", desc:"Une fraîcheur épicée et boisée sur fond de musc.", tete:"Épices", coeur:"Bois", fond:"Musc", famille:"Boisé" },
+      { nom:"Rose Magnetic", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"rosemagnetic.jpg", size:"100 ml", desc:"Une rose fraîche et fruitée sublimée par la vanille.", tete:"Rose", coeur:"Fruits", fond:"Vanille", famille:"Frais" },
+      { nom:"The Musc", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"themusc.jpg", size:"100 ml", desc:"Une peau délicatement parfumée : musc, fleurs et bois.", tete:"Musc", coeur:"Fleurs", fond:"Bois", famille:"Frais" },
+      { nom:"Patchouli Mania", marque:"Essential Parfums", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"patchoulimania.jpg", size:"100 ml", desc:"Un patchouli profond associé à la noisette, au cacao et au vétiver.", tete:"Noisette", coeur:"Cacao", fond:"Patchouli, Vétiver", famille:"Boisé" },
+      { nom:"Musk Mubakhar", marque:"Arabian Oud", prix:"110 000 FCFA", numprice:110000, ancien:"135 000 FCFA", img:"muskmubakhar.jpg", size:"100 ml", desc:"Encens, bois fumés et musc velouté.", tete:"Encens", coeur:"Bois fumés", fond:"Musc velouté", famille:"Oud" },
+      { nom:"Allure Homme Édition Blanche", marque:"Chanel", prix:"115 000 FCFA", numprice:115000, ancien:"125 000 FCFA", img:"allureblanche.jpg", size:"100 ml", desc:"Fraîcheur citronnée et vanille crémeuse sur fond boisé.", tete:"Citron", coeur:"Vanille", fond:"Bois", famille:"Frais" },
+      { nom:"Midsummer Dream", marque:"Roja Parfums", prix:"255 000 FCFA", numprice:255000, ancien:"285 000 FCFA", img:"roja.jpg", size:"100 ml", desc:"Un rêve de luxe : fruits, fleurs, bois et musc.", tete:"Fruits", coeur:"Fleurs", fond:"Bois, Musc", famille:"Ambré" },
+      { nom:"Red Rodeo", marque:"The Talented Table", prix:"35 000 FCFA", numprice:35000, ancien:"45 000 FCFA", img:"redrodeo.jpg", size:"50 ml", desc:"Une fragrance audacieuse : épices, bois et ambre.", tete:"Épices", coeur:"Bois", fond:"Ambre", famille:"Épice" },
+      { nom:"L.12.12 Original Aqua", marque:"Lacoste", prix:"65 000 FCFA", numprice:65000, ancien:"75 000 FCFA", img:"lacosteaqua.jpg", size:"100 ml", desc:"La fraîcheur a une signature : agrumes, notes aquatiques et bois.", tete:"Agrumes", coeur:"Aquatique", fond:"Boisé", famille:"Frais" },
+      { nom:"Y L'Elixir", marque:"Yves Saint Laurent", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"yslelixir.jpg", size:"60 ml", desc:"Une lavande élégante, de l'oud et de l'encens.", tete:"Lavande", coeur:"Oud", fond:"Encens", famille:"Ambré" },
+      { nom:"Legend Elixir", marque:"Montblanc", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"legendelixir.jpg", size:"100 ml", desc:"Une élégance masculine discrète : lavande, iris, épices, vanille et ambre.", tete:"Lavande", coeur:"Iris, Épices", fond:"Vanille, Ambre", famille:"Ambré" },
+      { nom:"Acqua di Giò EDP", marque:"Giorgio Armani", prix:"105 000 FCFA", numprice:105000, ancien:"125 000 FCFA", img:"acquadigio.jpg", size:"100 ml", desc:"Fraîcheur marine et agrumes sur fond boisé.", tete:"Agrumes", coeur:"Notes marines", fond:"Boisé", famille:"Frais" },
+      { nom:"Wild Colt", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"wildcolt.jpg", size:"100 ml", desc:"Fraîcheur aromatique et cuirée : aromatique, épices et cuir.", tete:"Aromatique", coeur:"Épices", fond:"Cuir", famille:"Cuir" },
+      { nom:"Strike Black", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"strikeblack.jpg", size:"100 ml", desc:"Ananas fruité et épices sur fond d'agrumes.", tete:"Ananas", coeur:"Agrumes", fond:"Épices", famille:"Frais" },
+      { nom:"Glitch", marque:"Assaf", prix:"65 000 FCFA", numprice:65000, ancien:"", img:"glitch.jpg", size:"125 ml", desc:"Framboise juteuse et vanille sur fleur d'oranger.", tete:"Framboise", coeur:"Fleur d'oranger", fond:"Vanille", famille:"Gourmand" },
+      { nom:"Stronger With You Amber", marque:"Emporio Armani", prix:"95 000 FCFA", numprice:95000, ancien:"110 000 FCFA", img:"strongeramber.jpg", size:"100 ml", desc:"Lavande fraîche et ambre sensuel sur vanille.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" },
+      { nom:"No 4 Après L'Amour", marque:"Thomas Kosmala", prix:"95 000 FCFA", numprice:95000, ancien:"", img:"kosmala4.jpg", size:"100 ml", desc:"Agrumes pétillants et épices sur bois et musc.", tete:"Agrumes", coeur:"Épices", fond:"Bois, Musc", famille:"Frais" },
+      { nom:"Light Blue Forever", marque:"Dolce & Gabbana", prix:"95 000 FCFA", numprice:95000, ancien:"100 000 FCFA", img:"lightblueforever.jpg", size:"100 ml", desc:"Fraîcheur méditerranéenne : citron, pomme et cèdre.", tete:"Citron", coeur:"Pomme", fond:"Cèdre", famille:"Frais" },
+      { nom:"Scandal Intense", marque:"Jean Paul Gaultier", prix:"110 000 FCFA", numprice:110000, ancien:"", img:"scandalintense.jpg", size:"100 ml", desc:"Un caractère audacieux : sauge aromatique, cuir et vétiver.", tete:"Sauge aromatique", coeur:"Cuir", fond:"Vétiver", famille:"Cuir" },
+      { nom:"Boss Collection", marque:"Hugo Boss", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"bosscollection.jpg", size:"50 ml", desc:"Le luxe discret : lavande, ambre et vanille.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" }
     ];
 
     /* 6 rows x 4 columns = 24 perfumes per page */
@@ -845,7 +834,7 @@
       save: items => { localStorage.setItem(CART.KEY, JSON.stringify(items)); CART.updateBadge(); },
       add: (product, qty=1) => {
         const items = CART.get();
-        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque);
+        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque && i.size === product.size);
         if (idx > -1) items[idx].qty += qty; else items.push({ ...product, qty });
         CART.save(items); CART.openDrawer(); CART.renderDrawer();
         CART.showToast(product.nom + ' ajouté au panier');
@@ -861,14 +850,14 @@
         const items = CART.get();
         if (!items.length) { grid.innerHTML = '<p style="text-align:center;color:#777;padding:30px;">Votre panier est vide.</p>'; document.getElementById('cartTotal').textContent = '0 FCFA'; return; }
         grid.innerHTML = items.map((i, idx) => `
-          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque} • ${i.type || ''}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
+          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque} • ${i.size || ''}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
         document.getElementById('cartTotal').textContent = CART.total().toLocaleString('fr-FR') + ' FCFA';
       },
       checkout: () => {
         const items = CART.get();
         if (!items.length) { alert('Votre panier est vide.'); return; }
         let msg = 'Bonjour AMOUR, je souhaite commander :\n\n';
-        items.forEach((i, idx) => { msg += `${idx+1}. ${i.nom} (${i.marque}) — ${i.type || 'Parfum'} × ${i.qty} = ${((i.numprice||0)*i.qty).toLocaleString('fr-FR')} FCFA\n`; });
+        items.forEach((i, idx) => { msg += `${idx+1}. ${i.nom} (${i.marque}) — ${i.size || '100 ml'} × ${i.qty} = ${((i.numprice||0)*i.qty).toLocaleString('fr-FR')} FCFA\n`; });
         msg += `\n*Total : ${CART.total().toLocaleString('fr-FR')} FCFA*\nMode de paiement : Paiement à la livraison`;
         window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
       }
@@ -878,7 +867,7 @@
     function addToCart(btn) {
       const card = btn.closest('.sg-card'); if (!card) return;
       const d = card.dataset;
-      CART.add({ nom:d.name, marque:d.brand, prix:d.price, numprice:parseInt(d.numprice||0), img:d.img, type:d.type });
+      CART.add({ nom:d.name, marque:d.brand, prix:d.price, numprice:parseInt(d.numprice||0), img:d.img, size:d.size });
     }
 
     const AMOUR = {
@@ -897,7 +886,7 @@
           numprice: p.numprice || '',
           ancien: p.ancien || '',
           img: p.img || '',
-          type: p.type || 'Eau de Parfum',
+          size: p.size || '100 ml',
           desc: p.desc || '',
           tete: p.tete || '',
           coeur: p.coeur || '',
@@ -913,7 +902,7 @@
         const url = AMOUR.productUrl(p);
 
         return `
-        <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-type="${p.type || 'Eau de Parfum'}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-new="${p.isNew ? '1' : '0'}" data-famille="${p.famille || ''}">
+        <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-size="${p.size || '100 ml'}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-new="${p.isNew ? '1' : '0'}" data-famille="${p.famille || ''}">
           <div class="sg-media" onclick="location.href='${url}'">
             <div class="sg-badges">${badges}</div>
             <img src="${p.img}" alt="${p.nom}" loading="lazy">
@@ -930,9 +919,6 @@
                 ${p.ancien ? `<span class="sg-old">${p.ancien}</span>` : ''}
                 <span class="sg-now">${p.prix}</span>
               </div>
-            </div>
-            <div class="sg-type-row">
-              <span class="sg-type-badge">${p.type || 'Eau de Parfum'}</span>
             </div>
             <div class="sg-pyramid">
               <div class="sg-py-col"><span>Tête</span><p>${p.tete || '—'}</p></div>
