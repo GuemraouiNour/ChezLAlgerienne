@@ -97,11 +97,11 @@
     .wa-green { color: var(--whatsapp) !important; }
     .wa-green:hover { color: #1ebe5b !important; }
 
-    .cart-btn-header, .wish-btn-header {
+    .cart-btn-header {
       position: relative; background: none; border: none; cursor: pointer;
-      font-size: 18px; color: var(--grenat); display: inline-flex; align-items: center;
+      font-size: 18px; color: var(--grenat);
     }
-    .cart-count, .wish-count {
+    .cart-count {
       position: absolute; top: -6px; right: -10px;
       background: var(--grenat); color: #fff; font-size: 10px; font-weight: 700;
       min-width: 18px; height: 18px; border-radius: 9px;
@@ -222,7 +222,7 @@
     }
     .count { font-size: 12px; color: var(--gris-texte); white-space: nowrap; }
 
-    /* ================= PRODUCT GRID ================= */
+    /* ================= PRODUCT GRID : 4 columns x 6 rows = 24 ================= */
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .sg-card {
       position: relative; background: #fff; border: 1px solid #e9dede;
@@ -257,28 +257,10 @@
     .sg-badge-new { background: var(--grenat-clair); color: #fff; }
     .sg-badge-type { background: #2b2320; color: #fff; }
 
-    /* Heart bottom-right like screenshot */
-    .sg-heart-btn {
-      position: absolute; bottom: 10px; right: 10px; z-index: 5;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(255,255,255,0.92); border: 1px solid #eee4e2;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: all .2s; color: var(--grenat);
-    }
-    .sg-heart-btn:hover { transform: scale(1.1); border-color: var(--grenat); }
-    .sg-heart-btn svg { width: 16px; height: 16px; fill: none; stroke: var(--grenat); stroke-width: 1.8; }
-    .sg-heart-btn.active svg { fill: var(--grenat); stroke: var(--grenat); }
-
     .sg-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
     .sg-family {
-      font-size: 12px; font-style: italic; color: #6f6a67;
-      margin-bottom: 6px; line-height: 1.4; min-height: 18px;
-    }
-    .sg-concentration {
-      display: inline-block; font-size: 10px; font-weight: 700;
-      letter-spacing: .6px; text-transform: uppercase;
-      color: var(--grenat); background: var(--rose-pale);
-      padding: 3px 7px; border-radius: 2px; margin-bottom: 8px; width: fit-content;
+      font-size: 11.5px; font-style: italic; color: #6f6a67;
+      margin-bottom: 8px; line-height: 1.4; min-height: 18px;
     }
     .sg-topline {
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -296,9 +278,14 @@
     }
     .sg-now { font-size: 15.5px; font-weight: 700; color: var(--grenat); }
 
-    .sg-desc {
-      font-size: 11.5px; color: #5b5552; line-height: 1.5;
-      margin: 10px 0 12px; padding-top: 8px; border-top: 1px dashed #efe5e2;
+    .sg-type-row {
+      margin-top: 10px; display: flex; align-items: center; gap: 6px;
+    }
+    .sg-type-badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      letter-spacing: .6px; text-transform: uppercase;
+      color: var(--grenat); background: var(--rose-pale);
+      border: 1px solid #edd6da; padding: 4px 8px; border-radius: 2px;
     }
 
     .sg-pyramid {
@@ -324,7 +311,7 @@
     .sg-card:hover .sg-cart { opacity: 1; visibility: visible; transform: translateY(0); }
     .sg-cart:hover { background: var(--grenat-clair); color: #fff; }
 
-    /* ================= PAGINATION (Picture 1 style) ================= */
+    /* ================= PAGINATION ================= */
     .pagination {
       display: flex; justify-content: center; align-items: center;
       gap: 26px; margin: 44px 0 10px; padding: 18px 0;
@@ -337,9 +324,7 @@
       transition: color .2s;
     }
     .pagination button:hover:not(.active) { color: var(--grenat); }
-    .pagination button.active {
-      font-weight: 700; color: var(--noir);
-    }
+    .pagination button.active { font-weight: 700; color: var(--noir); }
     .pagination button.active::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: 0;
       height: 2px; background: #a82020;
@@ -376,28 +361,27 @@
     }
     .trust-item span { font-size: 9.5px; color: var(--gris-texte); line-height: 1.35; }
 
-    /* ================= CART & WISHLIST DRAWERS ================= */
-    #cartDrawer, #wishDrawer {
+    /* ================= CART DRAWER ================= */
+    #cartDrawer {
       position: fixed; top: 0; right: -420px; width: 400px; max-width: 95vw; height: 100vh;
       background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,.15);
       transition: right .35s cubic-bezier(.2,.8,.2,1);
       z-index: 3000; display: flex; flex-direction: column;
       font-family: 'Poppins', sans-serif;
     }
-    #cartDrawer.open, #wishDrawer.open { right: 0; }
-    .cart-overlay, .wish-overlay {
+    #cartDrawer.open { right: 0; }
+    .cart-overlay {
       position: fixed; inset: 0; background: rgba(15,13,13,.45);
       opacity: 0; visibility: hidden; transition: .3s; z-index: 2999;
     }
-    #cartDrawer.open ~ .cart-overlay,
-    #wishDrawer.open ~ .wish-overlay { opacity: 1; visibility: visible; }
+    #cartDrawer.open ~ .cart-overlay { opacity: 1; visibility: visible; }
     .cart-header {
       padding: 22px 24px; border-bottom: 1px solid var(--bordure);
       display: flex; justify-content: space-between; align-items: center;
     }
     .cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--grenat); }
     .cart-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--grenat); }
-    #cartItems, #wishItems { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    #cartItems { flex: 1; overflow-y: auto; padding: 16px 24px; }
     .cart-item {
       display: flex; gap: 12px; padding: 12px 0;
       border-bottom: 1px solid #f3ebeb; align-items: center;
@@ -436,10 +420,8 @@
       background-size: 340px 260px;
       color: #fff7f7;
       padding: 56px 70px 24px;
-      font-size: 12px;
-      line-height: 1.6;
-      position: relative;
-      overflow: hidden;
+      font-size: 12px; line-height: 1.6;
+      position: relative; overflow: hidden;
     }
     .footer-grid {
       position: relative; z-index: 1;
@@ -555,7 +537,6 @@
         <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
-        <button class="wish-btn-header" onclick="WISH.openDrawer()" aria-label="Wishlist">♡ <span class="wish-count">0</span></button>
         <button class="cart-btn-header" onclick="CART.openDrawer()">🛒 <span class="cart-count">0</span></button>
       </div>
     </div>
@@ -651,12 +632,12 @@
         </div>
       </div>
       <div class="grid" id="productGrid"></div>
-      <!-- Pagination after 6 products -->
+      <!-- Pagination after 6 rows x 4 = 24 products -->
       <div class="pagination" id="pagination"></div>
     </div>
   </div>
 
-  <!-- ================= 7 AVANTAGES AMOUR ================= -->
+  <!-- ================= 7 AVANTAGES ================= -->
   <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
     <div class="trust-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -787,17 +768,6 @@
     </div>
   </div>
   <div class="cart-overlay" onclick="CART.closeDrawer()"></div>
-
-  <!-- ================= WISHLIST DRAWER ================= -->
-  <div id="wishDrawer">
-    <div class="cart-header">
-      <h3>♡ Ma Wishlist</h3>
-      <button class="cart-close" onclick="WISH.closeDrawer()">✕</button>
-    </div>
-    <div id="wishItems"></div>
-  </div>
-  <div class="wish-overlay" onclick="WISH.closeDrawer()"></div>
-
   <div class="cart-toast" id="cartToast"></div>
 
   <script>
@@ -864,11 +834,11 @@
       { nom:"Boss Collection", marque:"Hugo Boss", prix:"95 000 FCFA", numprice:95000, ancien:"125 000 FCFA", img:"bosscollection.jpg", type:"Eau de Parfum", desc:"Le luxe discret : lavande, ambre et vanille.", tete:"Lavande", coeur:"Ambre", fond:"Vanille", famille:"Ambré" }
     ];
 
-    const ITEMS_PER_PAGE = 6;
+    /* 6 rows x 4 columns = 24 perfumes per page */
+    const ITEMS_PER_PAGE = 24;
     let currentPage = 1;
     let currentList = [...HOMME_PRODUCTS];
 
-    // ================= CART =================
     const CART = {
       KEY:'amour_cart',
       get: () => { try { return JSON.parse(localStorage.getItem(CART.KEY) || '[]'); } catch { return []; } },
@@ -905,61 +875,10 @@
     };
     CART.showToast = msg => { const t = document.getElementById('cartToast'); if (!t) return; t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2200); };
 
-    // ================= WISHLIST =================
-    const WISH = {
-      KEY: 'amour_wishlist',
-      get: () => { try { return JSON.parse(localStorage.getItem(WISH.KEY) || '[]'); } catch { return []; } },
-      save: items => { localStorage.setItem(WISH.KEY, JSON.stringify(items)); WISH.updateBadge(); },
-      has: (nom, marque) => WISH.get().some(i => i.nom === nom && i.marque === marque),
-      toggle: (product, btn) => {
-        let items = WISH.get();
-        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque);
-        if (idx > -1) {
-          items.splice(idx, 1);
-          btn?.classList.remove('active');
-          CART.showToast(product.nom + ' retiré des favoris');
-        } else {
-          items.push(product);
-          btn?.classList.add('active');
-          CART.showToast(product.nom + ' ajouté aux favoris ❤️');
-        }
-        WISH.save(items); WISH.renderDrawer();
-      },
-      remove: (nom, marque) => {
-        let items = WISH.get().filter(i => !(i.nom === nom && i.marque === marque));
-        WISH.save(items); WISH.renderDrawer(); renderGrid(currentList);
-      },
-      count: () => WISH.get().length,
-      updateBadge: () => { const c = WISH.count(); document.querySelectorAll('.wish-count').forEach(el => { el.textContent = c; el.style.display = c > 0 ? 'inline-flex' : 'none'; }); },
-      openDrawer: () => document.getElementById('wishDrawer')?.classList.add('open'),
-      closeDrawer: () => document.getElementById('wishDrawer')?.classList.remove('open'),
-      renderDrawer: () => {
-        const grid = document.getElementById('wishItems'); if (!grid) return;
-        const items = WISH.get();
-        if (!items.length) { grid.innerHTML = '<p style="text-align:center;color:#777;padding:30px;">Votre wishlist est vide.</p>'; return; }
-        grid.innerHTML = items.map(i => `
-          <div class="cart-item">
-            <img src="${i.img}" alt="${i.nom}">
-            <div class="cart-item-info">
-              <div class="cart-item-name">${i.nom}</div>
-              <div class="cart-item-brand">${i.marque} • ${i.type || ''}</div>
-              <div class="cart-item-price">${i.prix}</div>
-            </div>
-            <button class="cart-item-remove" onclick="WISH.remove('${i.nom.replace(/'/g,"\\'")}','${i.marque.replace(/'/g,"\\'")}')">✕</button>
-          </div>`).join('');
-      }
-    };
-
     function addToCart(btn) {
       const card = btn.closest('.sg-card'); if (!card) return;
       const d = card.dataset;
       CART.add({ nom:d.name, marque:d.brand, prix:d.price, numprice:parseInt(d.numprice||0), img:d.img, type:d.type });
-    }
-
-    function toggleWishCard(btn) {
-      const card = btn.closest('.sg-card'); if (!card) return;
-      const d = card.dataset;
-      WISH.toggle({ nom:d.name, marque:d.brand, prix:d.price, numprice:parseInt(d.numprice||0), img:d.img, type:d.type }, btn);
     }
 
     const AMOUR = {
@@ -978,7 +897,7 @@
           numprice: p.numprice || '',
           ancien: p.ancien || '',
           img: p.img || '',
-          type: p.type || '',
+          type: p.type || 'Eau de Parfum',
           desc: p.desc || '',
           tete: p.tete || '',
           coeur: p.coeur || '',
@@ -992,7 +911,6 @@
         if (disc > 0) badges += `<span class="sg-badge">-${disc} %</span>`;
         if (p.isNew) badges += `<span class="sg-badge sg-badge-new">NOUVEAUTÉ</span>`;
         const url = AMOUR.productUrl(p);
-        const isFav = WISH.has(p.nom, p.marque);
 
         return `
         <article class="sg-card" data-name="${p.nom}" data-brand="${p.marque}" data-price="${p.prix}" data-numprice="${p.numprice}" data-old="${p.ancien || ''}" data-type="${p.type || 'Eau de Parfum'}" data-img="${p.img}" data-desc="${p.desc}" data-top="${p.tete}" data-heart="${p.coeur}" data-base="${p.fond}" data-new="${p.isNew ? '1' : '0'}" data-famille="${p.famille || ''}">
@@ -1000,13 +918,9 @@
             <div class="sg-badges">${badges}</div>
             <img src="${p.img}" alt="${p.nom}" loading="lazy">
             <button class="sg-cart" onclick="event.stopPropagation();addToCart(this)">🛒 Ajouter au panier</button>
-            <button class="sg-heart-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation();toggleWishCard(this)" aria-label="Ajouter aux favoris">
-              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            </button>
           </div>
           <div class="sg-body">
-            <div class="sg-family">${p.famille || 'Parfum'} • ${p.desc.split('.')[0]}</div>
-            <span class="sg-concentration">${p.type || 'Eau de Parfum'}</span>
+            <div class="sg-family">${p.famille || 'Parfum'}</div>
             <div class="sg-topline" onclick="location.href='${url}'">
               <div>
                 <div class="sg-name">${p.nom}</div>
@@ -1017,7 +931,9 @@
                 <span class="sg-now">${p.prix}</span>
               </div>
             </div>
-            <p class="sg-desc">${p.desc}</p>
+            <div class="sg-type-row">
+              <span class="sg-type-badge">${p.type || 'Eau de Parfum'}</span>
+            </div>
             <div class="sg-pyramid">
               <div class="sg-py-col"><span>Tête</span><p>${p.tete || '—'}</p></div>
               <div class="sg-py-col"><span>Cœur</span><p>${p.coeur || '—'}</p></div>
@@ -1147,8 +1063,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       CART.updateBadge();
       CART.renderDrawer();
-      WISH.updateBadge();
-      WISH.renderDrawer();
       renderPage();
       document.getElementById('searchInput')?.addEventListener('input', applyFilters);
     });
