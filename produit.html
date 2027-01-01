@@ -32,7 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* HEADER */
+    /* ================= HEADER ================= */
     header {
       background: rgba(255,255,255,0.97);
       backdrop-filter: blur(12px);
@@ -105,7 +105,7 @@
       width: 100%; height: 2px; background: var(--grenat);
     }
 
-    /* PRODUCT PAGE */
+    /* ================= PRODUCT PAGE ================= */
     .product-wrap { max-width: 1280px; margin: 0 auto; padding: 36px 4.5% 60px; }
     .breadcrumb { font-size: 11px; color: var(--gris-texte); margin-bottom: 24px; letter-spacing: .4px; }
     .breadcrumb a { color: var(--grenat); text-decoration: none; }
@@ -146,15 +146,19 @@
     .product-info h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 44px; font-weight: 600; color: var(--noir);
-      line-height: 1.05; margin-bottom: 10px;
+      line-height: 1.05; margin-bottom: 8px;
     }
-    .p-concentration-badge {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      letter-spacing: .8px; text-transform: uppercase;
-      color: var(--grenat); background: var(--rose-pale);
-      border: 1px solid #edd6da; padding: 5px 11px;
-      border-radius: 3px; margin-bottom: 14px;
+
+    /* Like screenshot: EAU DE PARFUM subtle uppercase right above ML buttons */
+    .p-concentration-inline {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #7a716d;
+      margin-bottom: 10px;
     }
+
     .product-info .p-desc {
       font-size: 14px; color: var(--gris-texte);
       line-height: 1.8; margin-bottom: 18px;
@@ -174,20 +178,24 @@
     .mini-notes dt { font-size: 11px; font-weight: 700; color: var(--noir); margin-bottom: 4px; }
     .mini-notes dd { font-size: 12px; color: var(--gris-texte); }
 
-    /* Concentration info block (replaces Contenance / 100 ML) */
-    .concentration-block {
-      margin-bottom: 18px; padding: 12px 14px;
-      background: #faf6f4; border: 1px solid var(--bordure);
-      border-radius: 3px;
+    /* ML selector like screenshot: no "Contenance" label, just 50 ML / 100 ML boxes */
+    .size-block { margin-bottom: 18px; }
+    .size-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .size-btn {
+      min-width: 112px; padding: 11px 16px;
+      background: #fff; border: 1px solid #e3d8d5;
+      border-radius: 2px; font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .6px;
+      color: var(--noir); text-transform: uppercase;
+      cursor: pointer; transition: border-color .2s, color .2s, opacity .2s;
     }
-    .concentration-label {
-      display: block; font-size: 10.5px; font-weight: 700;
-      letter-spacing: .8px; text-transform: uppercase;
-      color: var(--gris-texte); margin-bottom: 4px;
+    .size-btn:hover { border-color: var(--grenat); }
+    .size-btn.active {
+      border: 1.5px solid #000; color: #000;
     }
-    .concentration-value {
-      font-size: 14px; font-weight: 700; color: var(--grenat);
-      text-transform: uppercase; letter-spacing: .6px;
+    .size-btn.out-of-stock {
+      color: #b8adaa; text-decoration: line-through;
+      border-color: #efe7e5; cursor: not-allowed; opacity: .75;
     }
 
     .stock-status {
@@ -234,7 +242,7 @@
       font-size: 11px; color: var(--gris-texte); line-height: 1.8;
     }
 
-    /* NOTES */
+    /* ================= NOTES OLFACTIVES ================= */
     .notes-section { max-width: 1280px; margin: 36px auto 0; padding: 0 4.5%; }
     .notes-section h2 {
       text-align: center; font-family: 'Poppins', sans-serif;
@@ -257,7 +265,7 @@
       box-shadow: 0 1px 3px rgba(91,14,26,.04);
     }
 
-    /* RELATED */
+    /* ================= RELATED ================= */
     .related-section { max-width: 1280px; margin: 54px auto 0; padding: 0 4.5%; }
     .related-section h2 {
       font-family: 'Cormorant Garamond', serif;
@@ -290,7 +298,7 @@
     .trust-item strong { font-size: 10.5px; font-weight: 700; color: var(--noir); letter-spacing: .2px; line-height: 1.25; }
     .trust-item span { font-size: 9.5px; color: var(--gris-texte); line-height: 1.35; }
 
-    /* DRAWERS */
+    /* ================= DRAWERS ================= */
     #cartDrawer, #wishDrawer {
       position: fixed; top: 0; right: -420px; width: 400px; max-width: 95vw; height: 100vh;
       background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,.15);
@@ -483,10 +491,10 @@
         <div class="p-brand" id="pBrand"></div>
         <h1 id="pName"></h1>
 
-        <!-- Concentration instead of Contenance -->
-        <div class="p-concentration-badge" id="pConcentrationBadge">Eau de Parfum</div>
+        <!-- EAU DE PARFUM / EXTRAIT DE PARFUM / EAU DE TOILETTE shown ONLY here -->
+        <div class="p-concentration-inline" id="pConcentrationInline">Eau de Parfum</div>
 
-        <!-- Full Description ONLY here on produit.html -->
+        <!-- Full description ONLY here on produit.html -->
         <p class="p-desc" id="pDesc"></p>
 
         <div class="p-price-row">
@@ -500,10 +508,9 @@
           <div><dt>Fond</dt><dd id="miniFond">—</dd></div>
         </dl>
 
-        <!-- Concentration block (replaces Contenance 100 ML / 50 ML) -->
-        <div class="concentration-block">
-          <span class="concentration-label">Concentration</span>
-          <span class="concentration-value" id="pConcentrationText">Eau de Parfum</span>
+        <!-- ML boxes directly like your screenshot (50 ML / 100 ML) -->
+        <div class="size-block">
+          <div class="size-options" id="sizeOptions"></div>
         </div>
 
         <div class="stock-status">
@@ -614,10 +621,10 @@
       save: items => { localStorage.setItem(CART.KEY, JSON.stringify(items)); CART.updateBadge(); },
       add: (product, qty=1) => {
         const items = CART.get();
-        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque);
+        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque && i.size === product.size);
         if (idx > -1) items[idx].qty += qty; else items.push({ ...product, qty });
         CART.save(items); CART.openDrawer(); CART.renderDrawer();
-        CART.showToast(product.nom + ' ajouté au panier');
+        CART.showToast(product.nom + ' (' + product.size + ') ajouté au panier');
       },
       remove: idx => { const items = CART.get(); items.splice(idx,1); CART.save(items); CART.renderDrawer(); },
       total: () => CART.get().reduce((s,i) => s + (i.numprice||0)*i.qty, 0),
@@ -630,14 +637,14 @@
         const items = CART.get();
         if (!items.length) { grid.innerHTML = '<p style="text-align:center;color:#777;padding:30px;">Votre panier est vide.</p>'; document.getElementById('cartTotal').textContent = '0 FCFA'; return; }
         grid.innerHTML = items.map((i, idx) => `
-          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque} — ${i.type || ''}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
+          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque} — ${i.size}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
         document.getElementById('cartTotal').textContent = CART.total().toLocaleString('fr-FR') + ' FCFA';
       },
       checkout: () => {
         const items = CART.get();
         if (!items.length) { alert('Votre panier est vide.'); return; }
         let msg = 'Bonjour AMOUR, je souhaite commander :\n\n';
-        items.forEach((i, idx) => { msg += `${idx+1}. ${i.nom} (${i.marque}) — ${i.type || 'Parfum'} × ${i.qty} = ${((i.numprice||0)*i.qty).toLocaleString('fr-FR')} FCFA\n`; });
+        items.forEach((i, idx) => { msg += `${idx+1}. ${i.nom} (${i.marque}) — ${i.size} × ${i.qty} = ${((i.numprice||0)*i.qty).toLocaleString('fr-FR')} FCFA\n`; });
         msg += `\n*Total : ${CART.total().toLocaleString('fr-FR')} FCFA*\nMode de paiement : Paiement à la livraison`;
         window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
       },
@@ -674,7 +681,7 @@
             <img src="${i.img}" alt="${i.nom}">
             <div class="cart-item-info">
               <div class="cart-item-name">${i.nom}</div>
-              <div class="cart-item-brand">${i.marque} • ${i.type || ''}</div>
+              <div class="cart-item-brand">${i.marque} • ${i.size || ''}</div>
               <div class="cart-item-price">${i.prix}</div>
             </div>
             <button class="cart-item-remove" onclick="WISH.remove('${i.nom.replace(/'/g,"\\'")}','${i.marque.replace(/'/g,"\\'")}')">✕</button>
@@ -691,22 +698,37 @@
       numprice: parseInt(params.get('numprice') || '0', 10),
       ancien: params.get('ancien') || '',
       img: params.get('img') || '',
-      type: params.get('type') || 'Eau de Parfum',
+      size: params.get('size') || '100 ml',
       desc: params.get('desc') || '',
       tete: params.get('tete') || '',
       coeur: params.get('coeur') || '',
       fond: params.get('fond') || ''
     };
 
-    /* FILL */
+    let activeSize = currentProduct.size;
+    let activePrice = currentProduct.prix;
+    let activeNumPrice = currentProduct.numprice;
+
+    /* Concentration determination from product name/size if not passed */
+    function getConcentration(p) {
+      const n = (p.nom + ' ' + p.marque).toLowerCase();
+      if (n.includes('extrait') || n.includes('elixir') || n.includes('oud') || n.includes('amouage') || n.includes('xerjoff') || n.includes('nishane')) {
+        return 'Extrait de Parfum';
+      }
+      if (n.includes('toilette') || n.includes('aqua') || n.includes('boss bottled night') || n.includes('explorer') || n.includes('l.12.12') || n.includes('light blue') || n.includes('acqua di giò')) {
+        return 'Eau de Toilette';
+      }
+      return 'Eau de Parfum';
+    }
+
+    /* FILL PAGE */
     document.getElementById('bcBrand').textContent = currentProduct.marque;
     document.getElementById('bcName').textContent = currentProduct.nom;
     document.getElementById('pBrand').textContent = currentProduct.marque;
     document.getElementById('pName').textContent = currentProduct.nom;
     document.getElementById('pDesc').textContent = currentProduct.desc || 'Une fragrance d’exception signée AMOUR Parfumerie.';
-    document.getElementById('pPrice').textContent = currentProduct.prix;
-    document.getElementById('pConcentrationBadge').textContent = currentProduct.type;
-    document.getElementById('pConcentrationText').textContent = currentProduct.type;
+    document.getElementById('pPrice').textContent = activePrice;
+    document.getElementById('pConcentrationInline').textContent = getConcentration(currentProduct);
 
     function firstNote(str) {
       if (!str || str.trim() === '' || str.trim() === '—') return '—';
@@ -733,25 +755,49 @@
     imgEl.src = currentProduct.img || 'https://via.placeholder.com/400x400?text=AMOUR';
     imgEl.alt = currentProduct.nom;
 
-    /* WISHLIST BUTTON SYNC */
-    function syncWishBtn() {
-      const btn = document.getElementById('pWishBtn');
-      if (!btn) return;
-      btn.classList.toggle('active', WISH.has(currentProduct.nom, currentProduct.marque));
+    /* ML SELECTOR (screenshot style: 50 ML | 100 ML with black border on active) */
+    function renderSizeOptions() {
+      const container = document.getElementById('sizeOptions');
+      const baseSize = (currentProduct.size || '100 ml').trim().toLowerCase();
+      const sizeList = ['50 ml', '100 ml'];
+      if (baseSize.includes('200')) sizeList.push('200 ml');
+      if (baseSize.includes('30')) sizeList.unshift('30 ml');
+      if (baseSize.includes('125')) sizeList.push('125 ml');
+      if (baseSize.includes('150')) sizeList.push('150 ml');
+      // keep unique
+      const uniqueSizes = [...new Set(sizeList)].slice(0, 3);
+
+      container.innerHTML = uniqueSizes.map((sz) => {
+        const isActive = sz.toLowerCase() === activeSize.toLowerCase();
+        const outOfStock = sz === uniqueSizes[2];
+        const label = sz.toUpperCase();
+        return `<button type="button" class="size-btn ${isActive ? 'active' : ''} ${outOfStock ? 'out-of-stock' : ''}" onclick="selectSize('${sz}', ${outOfStock})">${label}</button>`;
+      }).join('');
     }
-    function toggleCurrentWish() {
-      WISH.toggle({
-        nom: currentProduct.nom, marque: currentProduct.marque,
-        prix: currentProduct.prix, numprice: currentProduct.numprice,
-        img: currentProduct.img, type: currentProduct.type
-      });
+
+    function selectSize(size, outOfStock) {
+      if (outOfStock) return;
+      activeSize = size;
+      const baseNum = currentProduct.numprice || 0;
+      if (size.toLowerCase() === (currentProduct.size || '100 ml').toLowerCase()) {
+        activeNumPrice = baseNum;
+        activePrice = currentProduct.prix;
+      } else {
+        const ml = parseInt(size.replace(/\D/g,''), 10) || 100;
+        const baseMl = parseInt((currentProduct.size || '100').replace(/\D/g,''), 10) || 100;
+        activeNumPrice = Math.round(baseNum * (ml / baseMl));
+        activePrice = activeNumPrice.toLocaleString('fr-FR') + ' FCFA';
+      }
+      document.getElementById('pPrice').textContent = activePrice;
+      renderSizeOptions();
+      updateWaLink();
     }
 
     /* WHATSAPP */
     function updateWaLink() {
       const qty = parseInt(document.getElementById('qtyInput').value || '1', 10);
-      const total = (currentProduct.numprice * qty).toLocaleString('fr-FR');
-      const msg = `Bonjour AMOUR, je souhaite commander :\n\n• ${currentProduct.nom} (${currentProduct.marque})\n• Concentration : ${currentProduct.type}\n• Quantité : ${qty}\n• Prix : ${currentProduct.prix} × ${qty} = ${total} FCFA\n\nMerci de me confirmer la disponibilité.`;
+      const total = (activeNumPrice * qty).toLocaleString('fr-FR');
+      const msg = `Bonjour AMOUR, je souhaite commander :\n\n• ${currentProduct.nom} (${currentProduct.marque})\n• Contenance : ${activeSize.toUpperCase()}\n• Quantité : ${qty}\n• Prix : ${activePrice} × ${qty} = ${total} FCFA\n\nMerci de me confirmer la disponibilité.`;
       document.getElementById('waOrderBtn').href = 'https://wa.me/22789004343?text=' + encodeURIComponent(msg);
     }
 
@@ -766,7 +812,26 @@
 
     function addCurrentToCart() {
       const qty = parseInt(document.getElementById('qtyInput').value || '1', 10);
-      CART.add({ ...currentProduct }, qty);
+      CART.add({
+        ...currentProduct,
+        size: activeSize,
+        prix: activePrice,
+        numprice: activeNumPrice
+      }, qty);
+    }
+
+    /* WISHLIST BUTTON SYNC */
+    function syncWishBtn() {
+      const btn = document.getElementById('pWishBtn');
+      if (!btn) return;
+      btn.classList.toggle('active', WISH.has(currentProduct.nom, currentProduct.marque));
+    }
+    function toggleCurrentWish() {
+      WISH.toggle({
+        nom: currentProduct.nom, marque: currentProduct.marque,
+        prix: currentProduct.prix, numprice: currentProduct.numprice,
+        img: currentProduct.img, size: currentProduct.size
+      });
     }
 
     /* NOTES */
@@ -788,14 +853,14 @@
 
     /* RELATED */
     const POOL = [
-      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", type:"Extrait de Parfum", desc:"Un chef-d'œuvre fruité et solaire.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille, Musc" },
-      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", type:"Eau de Parfum", desc:"Un parfum masculin intense et séduisant.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré" },
-      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", type:"Eau de Parfum", desc:"Fraîcheur intense de menthe.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois" },
-      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", type:"Eau de Parfum", desc:"Une vanille Bourbon majestueuse.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc" },
-      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", type:"Eau de Toilette", desc:"Une fraîcheur boisée et élégante.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille" },
-      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", type:"Eau de Parfum", desc:"Un voyage olfactif riche en cuir.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud" },
-      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", type:"Extrait de Parfum", desc:"Une pêche veloutée.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille" },
-      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", type:"Eau de Parfum", desc:"Une fraîcheur épicée et boisée.", tete:"Épices", coeur:"Bois", fond:"Musc" }
+      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", size:"100 ml", desc:"Un chef-d'œuvre fruité et solaire.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille, Musc" },
+      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", size:"100 ml", desc:"Un parfum masculin intense et séduisant.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré" },
+      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", size:"100 ml", desc:"Fraîcheur intense de menthe.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois" },
+      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", size:"125 ml", desc:"Une vanille Bourbon majestueuse.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc" },
+      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", size:"200 ml", desc:"Une fraîcheur boisée et élégante.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille" },
+      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", size:"100 ml", desc:"Un voyage olfactif riche en cuir.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud" },
+      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", size:"50 ml", desc:"Une pêche veloutée.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille" },
+      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", size:"150 ml", desc:"Une fraîcheur épicée et boisée.", tete:"Épices", coeur:"Bois", fond:"Musc" }
     ];
 
     function renderRelated() {
@@ -804,7 +869,7 @@
       grid.innerHTML = filtered.map(p => {
         const q = new URLSearchParams({
           nom: p.nom, marque: p.marque, prix: p.prix, numprice: p.numprice,
-          ancien: p.ancien, img: p.img, type: p.type, desc: p.desc,
+          ancien: p.ancien, img: p.img, size: p.size, desc: p.desc,
           tete: p.tete, coeur: p.coeur, fond: p.fond
         });
         return `
@@ -823,6 +888,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       CART.updateBadge(); CART.renderDrawer();
       WISH.updateBadge(); WISH.renderDrawer(); syncWishBtn();
+      renderSizeOptions();
       updateWaLink();
     });
   </script>
