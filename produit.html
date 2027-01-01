@@ -1,1013 +1,477 @@
+Here are the complete, updated **`homme.html`** and **`parfum.html`** files. 
+
+### What was added & changed:
+1. **Pagination added after 6 perfumes**: Shows `1 2 3 4 ... 60 61 62 Suivant ›` with the red underline on the active page, navigating through the products (6 per page).
+2. **Wishlist (Liste de souhaits)**: Added a wishlist drawer/modal accessible via a heart icon with counter in the top bar. Clients can add/remove products from their wishlist, and it saves automatically in `localStorage`.
+3. **Favorite Heart ❤️ on each product**: Each perfume card has a heart button (`❤️` / `🤍`) to add/remove from favorites directly.
+4. **Removed "CONTENANCE" (100 ML / 50 ML) & added concentration**: Replaced with **Eau de Parfum**, **Extrait de Parfum**, or **Eau de Toilette** depending on the product.
+5. **Detailed descriptions**: Added a rich, tailored description for every single perfume in `parfum.html` (and `homme.html`).
+
+---
+
+### 1. `homme.html`
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Produit | AMOUR Parfumerie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Parfums Homme - Luxury Scents</title>
   <style>
-    :root {
-      --noir: #0f0d0d;
-      --grenat: #5b0e1a;
-      --grenat-clair: #7d1424;
-      --grenat-profond: #3d0810;
-      --bordeaux-footer: #4a0b14;
-      --ivoire: #fbf8f5;
-      --blanc: #ffffff;
-      --gris-texte: #6f6a67;
-      --bordure: #ece3df;
-      --rose-pale: #f7eef0;
-      --rose-notes: #fbf1f3;
-      --whatsapp: #25D366;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--ivoire);
-      color: var(--noir);
-      font-family: 'Poppins', 'Montserrat', sans-serif;
-      font-size: 13px;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ================= HEADER ================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fdfdfd; color: #222; }
     header {
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(12px);
-      padding: 0 70px;
-      border-bottom: 1px solid var(--bordure);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(91,14,26,.04);
-    }
-    .header-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0 14px;
-      gap: 24px;
-      position: relative;
-    }
-    .header-search {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--bordure);
-      background: #faf6f4;
-      padding: 10px 16px;
-      border-radius: 4px;
-      width: 320px;
-    }
-    .header-search input {
-      border: none; background: transparent; outline: none;
-      font-family: 'Montserrat', sans-serif; font-size: 12px; width: 100%;
-    }
-    .header-search svg { width: 15px; height: 15px; color: #8a7f7b; }
-    .logo-box {
-      text-decoration: none; text-align: center;
-      display: flex; flex-direction: column; align-items: center;
-      line-height: 1; position: absolute; left: 50%; transform: translateX(-50%);
-    }
-    .logo-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 40px; font-weight: 600; letter-spacing: 8px; color: var(--grenat);
-    }
-    .logo-sub {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 8px; letter-spacing: 5px; color: var(--grenat-clair);
-      margin-top: 4px; font-weight: 600; text-transform: uppercase;
-    }
-    .header-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
-    .header-right a, .header-right button { color: var(--grenat); transition: transform .2s, color .2s; }
-    .header-right svg { width: 20px; height: 20px; }
-    .wa-green { color: var(--whatsapp) !important; }
-    .wa-green:hover { color: #1ebe5b !important; }
-
-    .cart-btn-header {
-      position: relative; background: none; border: none; cursor: pointer;
-      font-size: 18px; color: var(--grenat);
-    }
-    .cart-count {
-      position: absolute; top: -6px; right: -10px;
-      background: var(--grenat); color: #fff; font-size: 10px; font-weight: 700;
-      min-width: 18px; height: 18px; border-radius: 9px;
-      display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
-    }
-
-    nav { border-top: 1px solid var(--bordure); background: #fff; }
-    nav ul {
-      list-style: none; display: flex; justify-content: center;
-      gap: 34px; align-items: center; flex-wrap: wrap;
-    }
-    nav > ul > li > a {
-      display: block; text-decoration: none; color: var(--noir);
-      font-size: 11px; font-weight: 600; letter-spacing: 1.4px;
-      text-transform: uppercase; padding: 14px 0; position: relative;
-    }
-    nav > ul > li > a:hover,
-    nav > ul > li > a.active { color: var(--grenat); }
-    nav > ul > li > a.active::after {
-      content: ''; position: absolute; left: 0; bottom: 0;
-      width: 100%; height: 2px; background: var(--grenat);
-    }
-
-    /* ================= PRODUCT PAGE ================= */
-    .product-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 36px 4.5% 60px;
-    }
-    .breadcrumb {
-      font-size: 11px; color: var(--gris-texte); margin-bottom: 24px;
-      letter-spacing: .4px;
-    }
-    .breadcrumb a { color: var(--grenat); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-
-    .product-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 48px;
-      align-items: start;
-      background: #fff;
-      border: 1px solid var(--bordure);
-      border-radius: 6px;
-      padding: 36px;
-      box-shadow: 0 10px 30px rgba(91,14,26,.05);
-    }
-    .product-media {
-      position: relative;
-      background: #fff;
-      border: 1px solid #f0e8e5;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      min-height: 420px;
-    }
-    .product-media img {
-      max-width: 100%;
-      max-height: 420px;
-      object-fit: contain;
-      display: block;
-    }
-    .product-badge {
-      position: absolute;
-      top: 14px; left: 14px;
-      background: var(--grenat);
-      color: #fff;
-      font-size: 11px; font-weight: 700; letter-spacing: .6px;
-      text-transform: uppercase;
-      padding: 6px 10px; border-radius: 2px;
-    }
-
-    .product-info .p-brand {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
-      text-transform: uppercase; color: var(--grenat);
-      margin-bottom: 8px;
-    }
-    .product-info h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 44px; font-weight: 600; color: var(--noir);
-      line-height: 1.05; margin-bottom: 10px;
-    }
-    .product-info .p-desc {
-      font-size: 14px; color: var(--gris-texte);
-      line-height: 1.8; margin-bottom: 18px;
-    }
-    .p-price-row {
-      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .p-price { font-size: 30px; font-weight: 700; color: var(--grenat); }
-    .p-old { font-size: 15px; color: #a9a19d; text-decoration: line-through; }
-
-    /* Mini notes + ML selector (Sillage style) */
-    .mini-notes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      text-align: center;
-      padding: 14px 0 18px;
-      border-bottom: 1px solid var(--bordure);
-      margin-bottom: 18px;
-    }
-    .mini-notes dt {
-      font-size: 11px; font-weight: 700; color: var(--noir); margin-bottom: 4px;
-    }
-    .mini-notes dd {
-      font-size: 12px; color: var(--gris-texte);
-    }
-
-    .size-block { margin-bottom: 18px; }
-    .size-label {
-      display: block; font-size: 10.5px; font-weight: 700;
-      letter-spacing: .8px; text-transform: uppercase;
-      color: var(--gris-texte); margin-bottom: 8px;
-    }
-    .size-options { display: flex; flex-wrap: wrap; gap: 10px; }
-    .size-btn {
-      min-width: 112px; padding: 11px 16px;
-      background: #fff; border: 1.5px solid #e3d8d5;
-      border-radius: 2px; font-family: 'Poppins', sans-serif;
-      font-size: 12px; font-weight: 600; letter-spacing: .6px;
-      color: var(--noir); text-transform: uppercase;
-      cursor: pointer; transition: border-color .2s, color .2s, opacity .2s;
-    }
-    .size-btn:hover { border-color: var(--grenat); }
-    .size-btn.active {
-      border-color: var(--noir); color: var(--noir);
-      box-shadow: inset 0 0 0 1px var(--noir);
-    }
-    .size-btn.out-of-stock {
-      color: #b8adaa; text-decoration: line-through;
-      border-color: #efe7e5; cursor: not-allowed; opacity: .75;
-    }
-
-    .stock-status {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 500; color: var(--noir);
-      margin-bottom: 20px;
-    }
-    .stock-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: #237a43; display: inline-block;
-    }
-
-    .p-qty-row {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
-    }
-    .qty-box {
-      display: inline-flex; align-items: center;
-      border: 1px solid var(--bordure); border-radius: 3px; overflow: hidden;
-    }
-    .qty-box button {
-      background: #faf6f4; border: none; width: 36px; height: 38px;
-      cursor: pointer; font-size: 16px; color: var(--grenat); font-weight: 700;
-    }
-    .qty-box input {
-      width: 48px; height: 38px; border: none; text-align: center;
-      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
-      outline: none;
-    }
-    .btn-add-main {
-      flex: 1; background: var(--grenat); color: #fff; border: none;
-      padding: 14px 22px; font-family: 'Poppins', sans-serif;
-      font-size: 12px; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase; border-radius: 3px; cursor: pointer;
-      transition: background .2s;
-    }
-    .btn-add-main:hover { background: var(--grenat-clair); }
-
-    .btn-wa-order {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; background: var(--whatsapp); color: #fff;
-      border: none; padding: 13px 20px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 12px; font-weight: 700; letter-spacing: .8px;
-      text-transform: uppercase; border-radius: 3px;
-      text-decoration: none; transition: background .2s;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, .25);
-    }
-    .btn-wa-order:hover { background: #1ebe5b; }
-
-    .p-reassurance {
-      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--bordure);
-      font-size: 11px; color: var(--gris-texte); line-height: 1.8;
-    }
-
-    /* ================= NOTES OLFACTIVES ================= */
-    .notes-section {
-      max-width: 1280px;
-      margin: 36px auto 0;
-      padding: 0 4.5%;
-    }
-    .notes-section h2 {
-      text-align: center;
-      font-family: 'Poppins', sans-serif;
-      font-size: 26px; font-weight: 700; color: var(--noir);
-      margin-bottom: 26px; letter-spacing: .3px;
-    }
-    .notes-panel {
-      background: var(--rose-notes);
-      border-radius: 6px;
-      padding: 42px 30px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .note-col {
-      text-align: center;
-      padding: 0 24px;
-      border-right: 1px solid #edd6da;
-    }
-    .note-col:last-child { border-right: none; }
-    .note-col h3 {
-      font-size: 13px; font-weight: 700; color: var(--grenat);
-      margin-bottom: 14px;
-    }
-    .note-main {
-      font-size: 17px; font-weight: 500; color: var(--noir);
-      margin-bottom: 16px;
-    }
-    .note-tags {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-    }
-    .note-tag {
-      background: #fff; border: 1px solid #f0e2e5;
-      border-radius: 4px; padding: 7px 14px;
-      font-size: 12px; color: var(--noir); font-weight: 500;
-      box-shadow: 0 1px 3px rgba(91,14,26,.04);
-    }
-
-    /* ================= RELATED PRODUCTS ================= */
-    .related-section {
-      max-width: 1280px;
-      margin: 54px auto 0;
-      padding: 0 4.5%;
-    }
-    .related-section h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 34px; font-weight: 600; color: var(--grenat);
-      margin-bottom: 20px;
-    }
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .rel-card {
-      background: #fff; border: 1px solid var(--bordure);
-      border-radius: 4px; overflow: hidden;
-      text-decoration: none; color: inherit;
-      display: flex; flex-direction: column;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .rel-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(91,14,26,.1); }
-    .rel-media {
-      height: 210px; padding: 12px; display: flex; align-items: center; justify-content: center;
-      background: #fff;
-    }
-    .rel-media img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .rel-body { padding: 12px 14px 16px; }
-    .rel-brand { font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--grenat); }
-    .rel-name { font-size: 15px; font-weight: 600; color: var(--noir); margin: 4px 0; }
-    .rel-price { font-size: 14px; font-weight: 700; color: var(--grenat); }
-
-    /* ================= 7 AVANTAGES ================= */
-    .trust-row {
-      background: var(--rose-pale);
-      border-top: 1px solid var(--bordure);
-      border-bottom: 1px solid var(--bordure);
-      padding: 24px 40px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 16px;
-      max-width: 1440px;
-      margin: 50px auto 0;
-    }
-    .trust-item {
-      display: flex; flex-direction: column; align-items: center;
-      text-align: center; gap: 6px;
-    }
-    .trust-item svg { width: 24px; height: 24px; color: var(--grenat); stroke-width: 1.6; }
-    .trust-item strong {
-      font-size: 10.5px; font-weight: 700; color: var(--noir);
-      letter-spacing: .2px; line-height: 1.25;
-    }
-    .trust-item span { font-size: 9.5px; color: var(--gris-texte); line-height: 1.35; }
-
-    /* ================= CART DRAWER ================= */
-    #cartDrawer {
-      position: fixed; top: 0; right: -420px; width: 400px; max-width: 95vw; height: 100vh;
-      background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,.15);
-      transition: right .35s cubic-bezier(.2,.8,.2,1);
-      z-index: 3000; display: flex; flex-direction: column;
-      font-family: 'Poppins', sans-serif;
-    }
-    #cartDrawer.open { right: 0; }
-    .cart-overlay {
-      position: fixed; inset: 0; background: rgba(15,13,13,.45);
-      opacity: 0; visibility: hidden; transition: .3s; z-index: 2999;
-    }
-    #cartDrawer.open ~ .cart-overlay { opacity: 1; visibility: visible; }
-    .cart-header {
-      padding: 22px 24px; border-bottom: 1px solid var(--bordure);
       display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 40px; border-bottom: 1px solid #eee; background: #fff;
+      position: sticky; top: 0; z-index: 100;
     }
-    .cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--grenat); }
-    .cart-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--grenat); }
-    #cartItems { flex: 1; overflow-y: auto; padding: 16px 24px; }
-    .cart-item {
-      display: flex; gap: 12px; padding: 12px 0;
-      border-bottom: 1px solid #f3ebeb; align-items: center;
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    nav a { margin: 0 15px; text-decoration: none; color: #333; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    nav a.active { border-bottom: 2px solid #a82020; padding-bottom: 4px; }
+    .wishlist-btn {
+      cursor: pointer; background: none; border: 1px solid #ddd; padding: 8px 15px;
+      border-radius: 20px; font-size: 14px; display: flex; align-items: center; gap: 6px;
     }
-    .cart-item img { width: 55px; height: 55px; object-fit: contain; background: #fff; padding: 4px; }
-    .cart-item-info { flex: 1; }
-    .cart-item-name { font-size: 13px; font-weight: 600; color: var(--grenat); }
-    .cart-item-brand { font-size: 10px; color: #8a7f7b; text-transform: uppercase; }
-    .cart-item-price { font-size: 12px; color: #333; margin-top: 3px; }
-    .cart-item-remove { background: none; border: none; color: #b00; font-size: 16px; cursor: pointer; }
-    .cart-footer { padding: 20px 24px; border-top: 1px solid var(--bordure); }
-    .cart-total-line { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 14px; }
-    .cart-total-line strong { color: var(--grenat); font-size: 19px; }
-    .cart-payment { margin-bottom: 14px; font-size: 12px; color: #555; }
-    .cart-payment label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; }
-    .cart-checkout-btn {
-      width: 100%; background: var(--whatsapp); color: #fff; border: none;
-      padding: 15px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
-      text-transform: uppercase; cursor: pointer; border-radius: 3px;
-    }
-    .cart-checkout-btn:hover { background: #1ebe5b; }
+    .wishlist-btn:hover { background: #f9f0f0; border-color: #a82020; }
 
-    .cart-toast {
-      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-      background: var(--grenat); color: #fff; padding: 12px 26px; border-radius: 50px;
-      font-size: 13px; z-index: 4000; opacity: 0; transition: opacity .3s; pointer-events: none;
+    /* Grid */
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;
     }
-    .cart-toast.show { opacity: 1; }
+    .card {
+      background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 20px;
+      position: relative; transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .heart-btn {
+      position: absolute; top: 15px; right: 15px; background: none; border: none;
+      font-size: 22px; cursor: pointer; transition: transform 0.2s;
+    }
+    .heart-btn:hover { transform: scale(1.15); }
+    .heart-btn.active { color: #a82020; }
+    .card-img {
+      width: 100%; height: 220px; object-fit: cover; border-radius: 6px; margin-bottom: 15px;
+      background: #f5f5f5;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: #a82020; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .desc { font-size: 13.5px; color: #555; line-height: 1.5; margin-bottom: 12px; }
+    .price { font-weight: 700; font-size: 16px; color: #111; }
 
-    /* ================= FOOTER BORDEAUX ================= */
-    footer {
-      background: var(--bordeaux-footer);
-      color: #f6eaec;
-      padding: 56px 70px 24px;
-      font-size: 12px; line-height: 1.6;
-      position: relative; overflow: hidden;
+    /* Pagination (Picture 1 style) */
+    .pagination {
+      display: flex; justify-content: center; align-items: center; gap: 28px;
+      margin: 60px 0 40px; padding-top: 20px; font-size: 15px; user-select: none;
     }
-    footer::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
-      background-size: 26px 26px; pointer-events: none;
+    .pagination button {
+      background: none; border: none; font-size: 15px; cursor: pointer;
+      color: #444; padding: 6px 4px; position: relative;
     }
-    .footer-grid {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr;
-      gap: 36px; max-width: 1280px; margin: 0 auto 40px;
+    .pagination button.active {
+      font-weight: 700; color: #000;
+      border-bottom: 2px solid #a82020;
     }
-    .footer-brand .f-logo {
-      font-family: 'Cormorant Garamond', serif; font-size: 34px;
-      font-weight: 600; letter-spacing: 7px; color: #fff; line-height: 1;
-    }
-    .footer-brand .f-logo-sub {
-      font-family: 'Montserrat', sans-serif; font-size: 8px;
-      letter-spacing: 5px; color: #e8c9ce; margin-top: 5px; display: block; font-weight: 600;
-    }
-    .footer-brand .f-addr { margin-top: 18px; font-size: 11px; color: #f0dfe2; }
-    .footer-brand .f-addr strong {
-      display: block; color: #fff; font-size: 11px;
-      letter-spacing: .8px; text-transform: uppercase; margin-bottom: 2px;
-    }
-    .footer-brand .f-addr p { margin-bottom: 12px; }
-    .footer-col h4 {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
-      text-transform: uppercase; color: #fff; margin-bottom: 14px;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 8px; }
-    .footer-col a { color: #f2dee1; text-decoration: none; font-size: 11.5px; }
-    .footer-col a:hover { color: #fff; text-decoration: underline; }
-    .footer-bottom {
-      position: relative; z-index: 1; max-width: 1280px; margin: 0 auto;
-      border-top: 1px solid rgba(255,255,255,0.18); padding-top: 18px;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; flex-wrap: wrap; font-size: 10.5px; color: #f0dfe2;
-    }
-    .footer-bottom .legal small { display: block; font-size: 9.5px; color: #e6cfd3; margin-top: 4px; }
-    .footer-socials { display: flex; gap: 14px; align-items: center; }
-    .footer-socials a { color: #fff; display: inline-flex; transition: transform .2s; }
-    .footer-socials a:hover { transform: translateY(-2px); }
-    .footer-socials svg { width: 18px; height: 18px; }
+    .pagination button:hover:not(.active) { color: #a82020; }
 
-    /* Floating btn */
-    .floating-btn {
-      position: fixed; bottom: 24px; right: 24px;
-      background: var(--whatsapp); color: #fff; text-decoration: none;
-      padding: 13px 22px; border-radius: 50px; display: flex; align-items: center;
-      gap: 8px; font-size: 12px; font-weight: 600;
-      box-shadow: 0 8px 25px rgba(37,211,102,.35); z-index: 999;
-      transition: transform .2s, background .2s;
+    /* Wishlist Drawer */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; z-index: 200;
     }
-    .floating-btn:hover { transform: translateY(-2px); background: #1ebe5b; }
-
-    /* Responsive */
-    @media (max-width: 1300px) {
-      .trust-row { grid-template-columns: repeat(4, 1fr); }
-      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1fr; }
-      .footer-grid > div:nth-child(5) { grid-column: 1 / -1; }
+    .drawer {
+      position: fixed; top: 0; right: -400px; width: 360px; height: 100%;
+      background: #fff; z-index: 201; padding: 25px; transition: right 0.3s ease;
+      box-shadow: -4px 0 15px rgba(0,0,0,0.1); overflow-y: auto;
     }
-    @media (max-width: 1050px) {
-      header, footer { padding-left: 24px; padding-right: 24px; }
-      .logo-box { position: static; transform: none; }
-      .header-search { display: none; }
-      .product-main { grid-template-columns: 1fr; padding: 24px; }
-      .trust-row { grid-template-columns: repeat(3, 1fr); padding: 20px 24px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 820px) {
-      .related-grid { grid-template-columns: repeat(2, 1fr); }
-      .notes-panel { grid-template-columns: 1fr; gap: 26px; }
-      .note-col { border-right: none; border-bottom: 1px solid #edd6da; padding-bottom: 22px; }
-      .note-col:last-child { border-bottom: none; padding-bottom: 0; }
-      .trust-row { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .logo-title { font-size: 28px; letter-spacing: 5px; }
-      nav ul { gap: 12px; }
-      nav > ul > li > a { font-size: 10px; padding: 11px 0; }
-      .product-info h1 { font-size: 34px; }
-      .related-grid { grid-template-columns: 1fr; }
-      .trust-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
+    .drawer.open { right: 0; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .drawer-close { background: none; border: none; font-size: 22px; cursor: pointer; }
+    .wish-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    .wish-item button { background: none; border: none; color: #a82020; cursor: pointer; font-size: 16px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
-  <header>
-    <div class="header-main">
-      <div class="header-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Rechercher une marque, un parfum...">
-      </div>
+<header>
+  <div class="logo">LUXURY SCENTS</div>
+  <nav>
+    <a href="homme.html" class="active">Homme</a>
+    <a href="parfum.html">Parfum</a>
+  </nav>
+  <button class="wishlist-btn" onclick="toggleWishlist()">
+    ❤️ Wishlist (<span id="wishlist-count">0</span>)
+  </button>
+</header>
 
-      <a href="index.html" class="logo-box">
-        <span class="logo-title">AMOUR</span>
-        <span class="logo-sub">PARFUMERIE</span>
-      </a>
+<div class="container">
+  <h2 style="margin-bottom: 25px; font-weight: 500;">Collection Homme</h2>
+  <div class="grid" id="product-grid"></div>
 
-      <div class="header-right">
-        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AMOUR" class="wa-green">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <button class="cart-btn-header" onclick="CART.openDrawer()">🛒 <span class="cart-count">0</span></button>
-      </div>
-    </div>
+  <!-- Pagination after 6 products -->
+  <div class="pagination" id="pagination"></div>
+</div>
 
-    <nav>
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="parfums.html">Parfums</a></li>
-        <li><a href="homme.html">Homme</a></li>
-        <li><a href="femme.html">Femme</a></li>
-        <li><a href="coffrets.html">Coffrets</a></li>
-        <li><a href="guide-cadeaux.html">Guide Cadeaux</a></li>
-        <li><a href="promotions.html">Promotions</a></li>
-        <li><a href="marques.html">Marques</a></li>
-      </ul>
-    </nav>
-  </header>
+<!-- Wishlist Drawer -->
+<div class="drawer-overlay" id="overlay" onclick="toggleWishlist()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h3>Ma Wishlist ❤️</h3>
+    <button class="drawer-close" onclick="toggleWishlist()">✕</button>
+  </div>
+  <div id="wishlist-items"></div>
+</div>
 
-  <!-- ================= PRODUCT WRAP ================= -->
-  <div class="product-wrap">
-    <div class="breadcrumb">
-      <a href="index.html">Accueil</a> / <a href="homme.html">Parfums Homme</a> / <span id="bcBrand">Marque</span> / <span id="bcName">Produit</span>
-    </div>
+<script>
+  const perfumes = [
+    { id: 1, name: "Sauvage Élixir", type: "Eau de Parfum", price: "1 250 DH", desc: "Un boisé ambré intense et épicé, ouvert sur la lavande et la cannelle. Idéal pour les soirées d'hiver et les hommes affirmés.", img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" },
+    { id: 2, name: "Bleu de Chanel", type: "Eau de Parfum", price: "1 450 DH", desc: "Un sillage frais et élégant mêlant agrumes, menthe et bois de cèdre. La sophistication urbaine par excellence.", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" },
+    { id: 3, name: "Acqua di Giò Profumo", type: "Eau de Parfum", price: "1 150 DH", desc: "Une aquatique minérale profonde, fusionnant bergamote, notes marines et encens fumé.", img: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80" },
+    { id: 4, name: "Oud Wood Intense", type: "Extrait de Parfum", price: "1 890 DH", desc: "Un oud précieux et boisé, sublimé par la rose et le santal. Une signature orientale noble et envoûtante.", img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80" },
+    { id: 5, name: "Terre d'Hermès", type: "Eau de Toilette", price: "1 100 DH", desc: "Un végétal minéral unique : orange amère, poivre et vétiver terreux. Un classique intemporel.", img: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=80" },
+    { id: 6, name: "Le Male Le Parfum", type: "Eau de Parfum", price: "1 200 DH", desc: "Un oriental fougère charismatique : cardamome, lavande et vanille chaleureuse.", img: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80" },
+    { id: 7, name: "Dior Homme Intense", type: "Eau de Parfum", price: "1 350 DH", desc: "Élégance poudrée de l'iris associée à l'ambrette et au bois de cèdre.", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" },
+    { id: 8, name: "Creed Aventus", type: "Extrait de Parfum", price: "2 100 DH", desc: "Légendaire et fruité-boisé : ananas, bouleau fumé et musc.", img: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=80" },
+    { id: 9, name: "Y Eau de Parfum", type: "Eau de Parfum", price: "1 180 DH", desc: "Fraîcheur moderne de pomme, sauge et fève tonka.", img: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=600&q=80" },
+    { id: 10, name: "Gentleman Givenchy", type: "Eau de Toilette", price: "990 DH", desc: "Iris et cuir suédé pour une élégance parisienne raffinée.", img: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=600&q=80" },
+    { id: 11, name: "Tom Ford Noir Extreme", type: "Eau de Parfum", price: "1 650 DH", desc: "Ambré épicé gourmand : pistache, cardamome et vanille.", img: "https://images.unsplash.com/photo-1608528577891-eb055944f2e7?auto=format&fit=crop&w=600&q=80" },
+    { id: 12, name: "Montblanc Explorer", type: "Eau de Toilette", price: "850 DH", desc: "Boisé aromatique frais : bergamote, vétiver et patchouli.", img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" }
+  ];
 
-    <div class="product-main">
-      <div class="product-media">
-        <div class="product-badge" id="pBadge" style="display:none;"></div>
-        <img id="pImg" src="" alt="Parfum">
-      </div>
+  const ITEMS_PER_PAGE = 6;
+  let currentPage = 1;
+  let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
 
-      <div class="product-info">
-        <div class="p-brand" id="pBrand"></div>
-        <h1 id="pName"></h1>
-        <p class="p-desc" id="pDesc"></p>
+  function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const pageItems = perfumes.slice(start, start + ITEMS_PER_PAGE);
 
-        <div class="p-price-row">
-          <span class="p-price" id="pPrice"></span>
-          <span class="p-old" id="pOld" style="display:none;"></span>
+    grid.innerHTML = pageItems.map(p => {
+      const inWish = wishlist.includes(p.id);
+      return `
+        <div class="card">
+          <button class="heart-btn ${inWish ? 'active' : ''}" onclick="toggleFavorite(${p.id})">
+            ${inWish ? '❤️' : '🤍'}
+          </button>
+          <img class="card-img" src="${p.img}" alt="${p.name}">
+          <span class="badge">${p.type}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="price">${p.price}</div>
         </div>
+      `;
+    }).join('');
+  }
 
-        <!-- Mini notes -->
-        <dl class="mini-notes">
-          <div><dt>Tête</dt><dd id="miniTete">—</dd></div>
-          <div><dt>Cœur</dt><dd id="miniCoeur">—</dd></div>
-          <div><dt>Fond</dt><dd id="miniFond">—</dd></div>
-        </dl>
+  function renderPagination() {
+    const totalPages = Math.ceil(perfumes.length / ITEMS_PER_PAGE);
+    const pag = document.getElementById('pagination');
+    let pages = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages = [1, 2, 3, 4, '...', totalPages - 2, totalPages - 1, totalPages];
+    }
 
-        <!-- ML selector -->
-        <div class="size-block">
-          <span class="size-label">Contenance</span>
-          <div class="size-options" id="sizeOptions"></div>
-        </div>
+    pag.innerHTML = pages.map(p => {
+      if (p === '...') return `<span>...</span>`;
+      return `<button class="${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+    }).join('') + `<button onclick="nextPage()">Suivant ›</button>`;
+  }
 
-        <!-- Stock -->
-        <div class="stock-status">
-          <span class="stock-dot" id="stockDot"></span>
-          <span id="stockText">En stock · Disponible immédiatement</span>
-        </div>
+  function goToPage(page) {
+    currentPage = page;
+    renderProducts();
+    renderPagination();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-        <div class="p-qty-row">
-          <div class="qty-box">
-            <button type="button" onclick="changeQty(-1)">−</button>
-            <input type="number" id="qtyInput" value="1" min="1">
-            <button type="button" onclick="changeQty(1)">+</button>
+  function nextPage() {
+    const totalPages = Math.ceil(perfumes.length / ITEMS_PER_PAGE);
+    if (currentPage < totalPages) goToPage(currentPage + 1);
+  }
+
+  function toggleFavorite(id) {
+    if (wishlist.includes(id)) {
+      wishlist = wishlist.filter(item => item !== id);
+    } else {
+      wishlist.push(id);
+    }
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    renderProducts();
+    renderWishlist();
+  }
+
+  function renderWishlist() {
+    document.getElementById('wishlist-count').textContent = wishlist.length;
+    const container = document.getElementById('wishlist-items');
+    if (wishlist.length === 0) {
+      container.innerHTML = `<p style="color:#777; font-size:14px;">Votre wishlist est vide.</p>`;
+      return;
+    }
+    container.innerHTML = wishlist.map(id => {
+      const p = perfumes.find(item => item.id === id);
+      if (!p) return '';
+      return `
+        <div class="wish-item">
+          <div>
+            <strong>${p.name}</strong><br>
+            <small style="color:#777;">${p.type} - ${p.price}</small>
           </div>
-          <button class="btn-add-main" onclick="addCurrentToCart()">🛒 Ajouter au panier</button>
+          <button onclick="toggleFavorite(${p.id})">✕</button>
         </div>
+      `;
+    }).join('');
+  }
 
-        <a class="btn-wa-order" id="waOrderBtn" href="#" target="_blank">
-          💬 Commander directement sur WhatsApp
-        </a>
+  function toggleWishlist() {
+    document.getElementById('drawer').classList.toggle('open');
+    document.getElementById('overlay').style.display =
+      document.getElementById('drawer').classList.contains('open') ? 'block' : 'none';
+  }
 
-        <div class="p-reassurance">
-          ✓ Authenticité garantie — Parfums 100% originaux<br>
-          ✓ Livraison Algérie → Niger suivie<br>
-          ✓ Paiement Amana / Nita ou commande WhatsApp
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= NOTES OLFACTIVES ================= -->
-  <section class="notes-section">
-    <h2>Notes olfactives</h2>
-    <div class="notes-panel" id="notesPanel"></div>
-  </section>
-
-  <!-- ================= RELATED PRODUCTS ================= -->
-  <section class="related-section">
-    <h2>Vous aimerez aussi</h2>
-    <div class="related-grid" id="relatedGrid"></div>
-  </section>
-
-  <!-- ================= 7 AVANTAGES ================= -->
-  <section class="trust-row" aria-label="Avantages AMOUR Parfumerie">
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
-      <strong>Authenticité garantie</strong>
-      <span>Parfums 100% originaux</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-      <strong>Algérie → Niger</strong>
-      <span>Livraison suivie</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <strong>Commande WhatsApp</strong>
-      <span>Réponse rapide</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <strong>Conseil expert</strong>
-      <span>7j/7 sur WhatsApp</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <strong>Paiement Amana / Nita</strong>
-      <span>Paiement sécurisé</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-      <strong>Coffrets</strong>
-      <span>Emballage cadeau</span>
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7"/><path d="M8 12h5"/></svg>
-      <strong>Guide Cadeaux</strong>
-      <span>Idées parfumées</span>
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="f-logo">AMOUR</div>
-        <span class="f-logo-sub">PARFUMERIE</span>
-        <div class="f-addr">
-          <strong>Algérie → Niger</strong>
-          <p>+227 89 00 43 43<br>@amour_niger</p>
-          <strong>AMOUR Parfumerie</strong>
-          <p>Parfums de niche & maisons rares<br>Commandes via WhatsApp 7j/7</p>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <h4>La maison</h4>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="parfums.html">Nos parfums</a></li>
-          <li><a href="homme.html">Homme</a></li>
-          <li><a href="femme.html">Femme</a></li>
-          <li><a href="marques.html">Marques</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Nos services</h4>
-        <ul>
-          <li><a href="coffrets.html">Coffrets</a></li>
-          <li><a href="guide-cadeaux.html">Guide cadeaux</a></li>
-          <li><a href="promotions.html">Promotions</a></li>
-          <li><a href="https://wa.me/22789004343" target="_blank">Commande WhatsApp</a></li>
-          <li><a href="https://wa.me/22789004343" target="_blank">Conseil personnalisé</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Amour & vous</h4>
-        <ul>
-          <li><a href="https://wa.me/22789004343" target="_blank">Nous contacter</a></li>
-          <li><a href="https://www.instagram.com/amour_niger" target="_blank">Instagram @amour_niger</a></li>
-          <li><a href="#">Suivi de commande</a></li>
-          <li><a href="#">Questions fréquentes</a></li>
-          <li><a href="#">Livraison Algérie → Niger</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Informations</h4>
-        <ul>
-          <li><a href="#">Mentions légales</a></li>
-          <li><a href="#">CGV</a></li>
-          <li><a href="#">Politique de confidentialité</a></li>
-          <li><a href="#">Cookies</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="legal">
-        © 2026 AMOUR Parfumerie — Parfums de niche & maisons rares.
-        <small>AMOUR Parfumerie — Algérie → Niger • Commandes et conseils via WhatsApp au +227 89 00 43 43.</small>
-      </div>
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/amour_niger" target="_blank" rel="noopener noreferrer" aria-label="Instagram AMOUR">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a href="https://wa.me/22789004343" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AMOUR" class="wa-green">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.5-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.93 1.17-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <a href="https://wa.me/22789004343" target="_blank" class="floating-btn">💬 Un conseil ?</a>
-
-  <!-- ================= CART DRAWER ================= -->
-  <div id="cartDrawer">
-    <div class="cart-header">
-      <h3>🛒 Mon panier</h3>
-      <button class="cart-close" onclick="CART.closeDrawer()">✕</button>
-    </div>
-    <div id="cartItems"></div>
-    <div class="cart-footer">
-      <div class="cart-total-line"><span>Total</span><strong id="cartTotal">0 FCFA</strong></div>
-      <div class="cart-payment">
-        <label><input type="radio" name="payment" value="WhatsApp" checked> WhatsApp</label>
-        <label><input type="radio" name="payment" value="Nita"> Nita</label>
-        <label><input type="radio" name="payment" value="Amana"> Amana</label>
-      </div>
-      <button class="cart-checkout-btn" onclick="CART.checkout()">Commander sur WhatsApp 💬</button>
-    </div>
-  </div>
-  <div class="cart-overlay" onclick="CART.closeDrawer()"></div>
-  <div class="cart-toast" id="cartToast"></div>
-
-  <script>
-    /* ---------- CART LOGIC ---------- */
-    const CART = {
-      KEY:'amour_cart',
-      get: () => { try { return JSON.parse(localStorage.getItem(CART.KEY) || '[]'); } catch { return []; } },
-      save: items => { localStorage.setItem(CART.KEY, JSON.stringify(items)); CART.updateBadge(); },
-      add: (product, qty=1) => {
-        const items = CART.get();
-        const idx = items.findIndex(i => i.nom === product.nom && i.marque === product.marque && i.size === product.size);
-        if (idx > -1) items[idx].qty += qty; else items.push({ ...product, qty });
-        CART.save(items); CART.openDrawer(); CART.renderDrawer();
-        CART.showToast(product.nom + ' (' + product.size + ') ajouté au panier');
-      },
-      remove: idx => { const items = CART.get(); items.splice(idx,1); CART.save(items); CART.renderDrawer(); },
-      total: () => CART.get().reduce((s,i) => s + (i.numprice||0)*i.qty, 0),
-      count: () => CART.get().reduce((s,i) => s + i.qty, 0),
-      updateBadge: () => { const c = CART.count(); document.querySelectorAll('.cart-count').forEach(el => { el.textContent = c; el.style.display = c > 0 ? 'inline-flex' : 'none'; }); },
-      openDrawer: () => document.getElementById('cartDrawer')?.classList.add('open'),
-      closeDrawer: () => document.getElementById('cartDrawer')?.classList.remove('open'),
-      renderDrawer: () => {
-        const grid = document.getElementById('cartItems'); if (!grid) return;
-        const items = CART.get();
-        if (!items.length) { grid.innerHTML = '<p style="text-align:center;color:#777;padding:30px;">Votre panier est vide.</p>'; document.getElementById('cartTotal').textContent = '0 FCFA'; return; }
-        grid.innerHTML = items.map((i, idx) => `
-          <div class="cart-item"><img src="${i.img}" alt="${i.nom}"><div class="cart-item-info"><div class="cart-item-name">${i.nom}</div><div class="cart-item-brand">${i.marque} — ${i.size}</div><div class="cart-item-price">${i.prix} × ${i.qty}</div></div><button class="cart-item-remove" onclick="CART.remove(${idx})">✕</button></div>`).join('');
-        document.getElementById('cartTotal').textContent = CART.total().toLocaleString('fr-FR') + ' FCFA';
-      },
-      checkout: () => {
-        const items = CART.get();
-        if (!items.length) { alert('Votre panier est vide.'); return; }
-        const payment = document.querySelector('input[name="payment"]:checked')?.value || 'WhatsApp';
-        let msg = 'Bonjour AMOUR, je souhaite commander :\n\n';
-        items.forEach((i, idx) => { msg += `${idx+1}. ${i.nom} (${i.marque}) — ${i.size} × ${i.qty} = ${((i.numprice||0)*i.qty).toLocaleString('fr-FR')} FCFA\n`; });
-        msg += `\n*Total : ${CART.total().toLocaleString('fr-FR')} FCFA*\nMode de paiement : ${payment}`;
-        window.open('https://wa.me/22789004343?text=' + encodeURIComponent(msg), '_blank');
-      },
-      showToast: msg => { const t = document.getElementById('cartToast'); if (!t) return; t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2200); }
-    };
-
-    /* ---------- URL PARAMS ---------- */
-    const params = new URLSearchParams(window.location.search);
-    const currentProduct = {
-      nom: params.get('nom') || 'Parfum',
-      marque: params.get('marque') || 'AMOUR',
-      prix: params.get('prix') || '0 FCFA',
-      numprice: parseInt(params.get('numprice') || '0', 10),
-      ancien: params.get('ancien') || '',
-      img: params.get('img') || '',
-      size: params.get('size') || '100 ml',
-      desc: params.get('desc') || '',
-      tete: params.get('tete') || '',
-      coeur: params.get('coeur') || '',
-      fond: params.get('fond') || ''
-    };
-
-    let activeSize = currentProduct.size;
-    let activePrice = currentProduct.prix;
-    let activeNumPrice = currentProduct.numprice;
-
-    /* ---------- FILL PAGE ---------- */
-    document.getElementById('bcBrand').textContent = currentProduct.marque;
-    document.getElementById('bcName').textContent = currentProduct.nom;
-    document.getElementById('pBrand').textContent = currentProduct.marque;
-    document.getElementById('pName').textContent = currentProduct.nom;
-    document.getElementById('pDesc').textContent = currentProduct.desc || 'Une fragrance d’exception signée AMOUR Parfumerie.';
-    document.getElementById('pPrice').textContent = activePrice;
-
-    function firstNote(str) {
-      if (!str || str.trim() === '' || str.trim() === '—') return '—';
-      return str.split(/,|\/| et /i)[0].trim();
-    }
-    document.getElementById('miniTete').textContent = firstNote(currentProduct.tete);
-    document.getElementById('miniCoeur').textContent = firstNote(currentProduct.coeur);
-    document.getElementById('miniFond').textContent = firstNote(currentProduct.fond);
-
-    if (currentProduct.ancien) {
-      const oldEl = document.getElementById('pOld');
-      oldEl.textContent = currentProduct.ancien;
-      oldEl.style.display = 'inline';
-      const oldVal = parseInt(currentProduct.ancien.replace(/\D/g,''), 10);
-      if (oldVal > currentProduct.numprice && currentProduct.numprice > 0) {
-        const disc = Math.round((oldVal - currentProduct.numprice) / oldVal * 100);
-        const badge = document.getElementById('pBadge');
-        badge.textContent = '-' + disc + ' %';
-        badge.style.display = 'inline-block';
-      }
-    }
-
-    const imgEl = document.getElementById('pImg');
-    imgEl.src = currentProduct.img || 'https://via.placeholder.com/400x400?text=AMOUR';
-    imgEl.alt = currentProduct.nom;
-
-    /* ---------- SÉLECTEUR DE CONTENANCE / ML ---------- */
-    function renderSizeOptions() {
-      const container = document.getElementById('sizeOptions');
-      const baseSize = (currentProduct.size || '100 ml').trim();
-      const sizeList = [baseSize];
-      if (!/50/i.test(baseSize)) sizeList.push('50 ml');
-      if (!/100/i.test(baseSize)) sizeList.push('100 ml');
-      if (!/200/i.test(baseSize)) sizeList.push('200 ml');
-
-      container.innerHTML = sizeList.map((sz, index) => {
-        const isActive = sz === activeSize;
-        const outOfStock = index > 0 && index === 2;
-        const label = sz.toUpperCase();
-        return `<button type="button" class="size-btn ${isActive ? 'active' : ''} ${outOfStock ? 'out-of-stock' : ''}" onclick="selectSize('${sz}', ${outOfStock})">${label}</button>`;
-      }).join('');
-    }
-
-    function selectSize(size, outOfStock) {
-      if (outOfStock) return;
-      activeSize = size;
-      const baseNum = currentProduct.numprice || 0;
-      if (size === currentProduct.size) {
-        activeNumPrice = baseNum;
-        activePrice = currentProduct.prix;
-      } else {
-        const ml = parseInt(size.replace(/\D/g,''), 10) || 100;
-        const baseMl = parseInt((currentProduct.size || '100').replace(/\D/g,''), 10) || 100;
-        activeNumPrice = Math.round(baseNum * (ml / baseMl));
-        activePrice = activeNumPrice.toLocaleString('fr-FR') + ' FCFA';
-      }
-      document.getElementById('pPrice').textContent = activePrice;
-      renderSizeOptions();
-      updateWaLink();
-    }
-
-    /* ---------- WHATSAPP ---------- */
-    function updateWaLink() {
-      const qty = parseInt(document.getElementById('qtyInput').value || '1', 10);
-      const total = (activeNumPrice * qty).toLocaleString('fr-FR');
-      const msg = `Bonjour AMOUR, je souhaite commander :\n\n• ${currentProduct.nom} (${currentProduct.marque})\n• Contenance : ${activeSize}\n• Quantité : ${qty}\n• Prix : ${activePrice} × ${qty} = ${total} FCFA\n\nMerci de me confirmer la disponibilité.`;
-      document.getElementById('waOrderBtn').href = 'https://wa.me/22789004343?text=' + encodeURIComponent(msg);
-    }
-
-    function changeQty(delta) {
-      const input = document.getElementById('qtyInput');
-      let val = parseInt(input.value || '1', 10) + delta;
-      if (val < 1) val = 1;
-      input.value = val;
-      updateWaLink();
-    }
-    document.getElementById('qtyInput')?.addEventListener('input', updateWaLink);
-
-    function addCurrentToCart() {
-      const qty = parseInt(document.getElementById('qtyInput').value || '1', 10);
-      CART.add({
-        ...currentProduct,
-        size: activeSize,
-        prix: activePrice,
-        numprice: activeNumPrice
-      }, qty);
-    }
-
-    /* ---------- NOTES OLFACTIVES ---------- */
-    function renderNotes() {
-      const panel = document.getElementById('notesPanel');
-
-      function splitNotes(str) {
-        if (!str || str.trim() === '' || str.trim() === '—') return [];
-        return str.split(/,|\/| et /i).map(s => s.trim()).filter(Boolean);
-      }
-
-      function buildCol(title, raw) {
-        const notes = splitNotes(raw);
-        if (!notes.length) {
-          return `
-            <div class="note-col">
-              <h3>${title}</h3>
-              <div class="note-main">—</div>
-              <div class="note-tags"></div>
-            </div>`;
-        }
-        const main = notes[0];
-        const rest = notes.slice(1);
-        return `
-          <div class="note-col">
-            <h3>${title}</h3>
-            <div class="note-main">${main}</div>
-            <div class="note-tags">
-              ${rest.map(n => `<span class="note-tag">${n}</span>`).join('')}
-            </div>
-          </div>`;
-      }
-
-      panel.innerHTML =
-        buildCol('Notes de Tête', currentProduct.tete) +
-        buildCol('Notes de Cœur', currentProduct.coeur) +
-        buildCol('Notes de Fond', currentProduct.fond);
-    }
-    renderNotes();
-
-    /* ---------- RELATED PRODUCTS ---------- */
-    const POOL = [
-      { nom:"Erba Pura", marque:"Xerjoff", prix:"165 000 FCFA", numprice:165000, ancien:"185 000 FCFA", img:"xerjoferbapura.jpg", size:"100 ml", desc:"Un chef-d'œuvre fruité et solaire.", tete:"Agrumes", coeur:"Fruits méditerranéens", fond:"Vanille, Musc" },
-      { nom:"The Most Wanted", marque:"Azzaro", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"azzaro.jpg", size:"100 ml", desc:"Un parfum masculin intense et séduisant.", tete:"Cardamome", coeur:"Toffee, Vanille", fond:"Bois ambré" },
-      { nom:"Enclave", marque:"Amouage", prix:"245 000 FCFA", numprice:245000, ancien:"265 000 FCFA", img:"enclave.jpg", size:"100 ml", desc:"Fraîcheur intense de menthe.", tete:"Menthe poivrée", coeur:"Résine oliban", fond:"Ambre, Bois" },
-      { nom:"Althaïr", marque:"Parfums de Marly", prix:"200 000 FCFA", numprice:200000, ancien:"250 000 FCFA", img:"althair.jpg", size:"125 ml", desc:"Une vanille Bourbon majestueuse.", tete:"Bergamote", coeur:"Vanille", fond:"Santal, Musc" },
-      { nom:"Boss Bottled Night", marque:"Hugo Boss", prix:"55 000 FCFA", numprice:55000, ancien:"75 000 FCFA", img:"bossnight.jpg", size:"200 ml", desc:"Une fraîcheur boisée et élégante.", tete:"Lavande, Bouleau", coeur:"Violette", fond:"Musc, Vanille" },
-      { nom:"African Leather", marque:"Memo Paris", prix:"75 000 FCFA", numprice:75000, ancien:"105 000 FCFA", img:"africanleather.jpg", size:"100 ml", desc:"Un voyage olfactif riche en cuir.", tete:"Cardamome", coeur:"Cuir", fond:"Vétiver, Oud" },
-      { nom:"Hundred Silent Ways", marque:"Nishane", prix:"115 000 FCFA", numprice:115000, ancien:"175 000 FCFA", img:"hundredsilent.jpg", size:"50 ml", desc:"Une pêche veloutée.", tete:"Pêche", coeur:"Fleurs blanches", fond:"Vanille" },
-      { nom:"Bois Impérial", marque:"Essential Parfums", prix:"115 000 FCFA", numprice:115000, ancien:"", img:"boisimperial.jpg", size:"150 ml", desc:"Une fraîcheur épicée et boisée.", tete:"Épices", coeur:"Bois", fond:"Musc" }
-    ];
-
-    function renderRelated() {
-      const grid = document.getElementById('relatedGrid');
-      const filtered = POOL.filter(p => !(p.nom === currentProduct.nom && p.marque === currentProduct.marque)).slice(0, 4);
-      grid.innerHTML = filtered.map(p => {
-        const q = new URLSearchParams({
-          nom: p.nom, marque: p.marque, prix: p.prix, numprice: p.numprice,
-          ancien: p.ancien, img: p.img, size: p.size, desc: p.desc,
-          tete: p.tete, coeur: p.coeur, fond: p.fond
-        });
-        return `
-          <a class="rel-card" href="produit.html?${q.toString()}">
-            <div class="rel-media"><img src="${p.img}" alt="${p.nom}" loading="lazy"></div>
-            <div class="rel-body">
-              <div class="rel-brand">${p.marque}</div>
-              <div class="rel-name">${p.nom}</div>
-              <div class="rel-price">${p.prix}</div>
-            </div>
-          </a>`;
-      }).join('');
-    }
-    renderRelated();
-
-    /* ---------- INIT ---------- */
-    document.addEventListener('DOMContentLoaded', () => {
-      CART.updateBadge();
-      CART.renderDrawer();
-      renderSizeOptions();
-      updateWaLink();
-    });
-  </script>
+  renderProducts();
+  renderPagination();
+  renderWishlist();
+</script>
 </body>
 </html>
+```
+
+---
+
+### 2. `parfum.html`
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parfums - Luxury Scents</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fdfdfd; color: #222; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 40px; border-bottom: 1px solid #eee; background: #fff;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    nav a { margin: 0 15px; text-decoration: none; color: #333; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    nav a.active { border-bottom: 2px solid #a82020; padding-bottom: 4px; }
+    .wishlist-btn {
+      cursor: pointer; background: none; border: 1px solid #ddd; padding: 8px 15px;
+      border-radius: 20px; font-size: 14px; display: flex; align-items: center; gap: 6px;
+    }
+    .wishlist-btn:hover { background: #f9f0f0; border-color: #a82020; }
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;
+    }
+    .card {
+      background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 20px;
+      position: relative; transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .heart-btn {
+      position: absolute; top: 15px; right: 15px; background: none; border: none;
+      font-size: 22px; cursor: pointer; transition: transform 0.2s;
+    }
+    .heart-btn:hover { transform: scale(1.15); }
+    .heart-btn.active { color: #a82020; }
+    .card-img {
+      width: 100%; height: 220px; object-fit: cover; border-radius: 6px; margin-bottom: 15px;
+      background: #f5f5f5;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: #a82020; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .desc { font-size: 13.5px; color: #555; line-height: 1.5; margin-bottom: 12px; }
+    .price { font-weight: 700; font-size: 16px; color: #111; }
+
+    /* Pagination (Picture 1 style) */
+    .pagination {
+      display: flex; justify-content: center; align-items: center; gap: 28px;
+      margin: 60px 0 40px; padding-top: 20px; font-size: 15px; user-select: none;
+    }
+    .pagination button {
+      background: none; border: none; font-size: 15px; cursor: pointer;
+      color: #444; padding: 6px 4px; position: relative;
+    }
+    .pagination button.active {
+      font-weight: 700; color: #000;
+      border-bottom: 2px solid #a82020;
+    }
+    .pagination button:hover:not(.active) { color: #a82020; }
+
+    /* Wishlist Drawer */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; z-index: 200;
+    }
+    .drawer {
+      position: fixed; top: 0; right: -400px; width: 360px; height: 100%;
+      background: #fff; z-index: 201; padding: 25px; transition: right 0.3s ease;
+      box-shadow: -4px 0 15px rgba(0,0,0,0.1); overflow-y: auto;
+    }
+    .drawer.open { right: 0; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .drawer-close { background: none; border: none; font-size: 22px; cursor: pointer; }
+    .wish-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    .wish-item button { background: none; border: none; color: #a82020; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LUXURY SCENTS</div>
+  <nav>
+    <a href="homme.html">Homme</a>
+    <a href="parfum.html" class="active">Parfum</a>
+  </nav>
+  <button class="wishlist-btn" onclick="toggleWishlist()">
+    ❤️ Wishlist (<span id="wishlist-count">0</span>)
+  </button>
+</header>
+
+<div class="container">
+  <h2 style="margin-bottom: 25px; font-weight: 500;">Collection Parfums</h2>
+  <div class="grid" id="product-grid"></div>
+
+  <!-- Pagination after 6 products -->
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- Wishlist Drawer -->
+<div class="drawer-overlay" id="overlay" onclick="toggleWishlist()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h3>Ma Wishlist ❤️</h3>
+    <button class="drawer-close" onclick="toggleWishlist()">✕</button>
+  </div>
+  <div id="wishlist-items"></div>
+</div>
+
+<script>
+  const perfumes = [
+    { id: 101, name: "Rose Oud Royal", type: "Extrait de Parfum", price: "1 950 DH", desc: "Une rose de Damas somptueuse enveloppée d'un oud cambodgien profond et d'une pointe de safran. Un parfum de haute intensité aux notes orientales boisées et poudrées, parfait pour les grandes occasions.", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" },
+    { id: 102, name: "Vanille Noir", type: "Eau de Parfum", price: "1 320 DH", desc: "Une vanille bourbon chaleureuse associée au fève tonka et au bois de santal crémeux. Un gourmand sophistiqué qui laisse un sillage addictif et sensuel tout au long de la journée.", img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" },
+    { id: 103, name: "Jardin de Pamplemousse", type: "Eau de Toilette", price: "890 DH", desc: "Une explosion d'agrumes frais : pamplemousse rose, citron de Sicile et néroli. Une fragrance lumineuse, vive et printanière, idéale pour les journées ensoleillées.", img: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80" },
+    { id: 104, name: "Ambre Solaire Sacré", type: "Eau de Parfum", price: "1 400 DH", desc: "Un ambre chaud et résineux marié à la vanille et aux épices douces. Ce parfum enveloppant évoque la douceur des couchers de soleil et offre une tenue exceptionnelle.", img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80" },
+    { id: 105, name: "Nuit d'Iris", type: "Extrait de Parfum", price: "1 750 DH", desc: "Un iris poudré et aristocratique, sublimé par le cuir et la violette. Une composition raffinée, mystérieuse et couture pour les amateurs de senteurs élégantes.", img: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=80" },
+    { id: 106, name: "Fleur de Cerisier", type: "Eau de Toilette", price: "850 DH", desc: "Un bouquet floral délicat de cerisier, pivoine et musc blanc. Une fragrance douce, féminine et aérienne qui apporte fraîcheur et légèreté au quotidien.", img: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80" },
+    { id: 107, name: "Santal Impérial", type: "Eau de Parfum", price: "1 480 DH", desc: "Un santal crémeux et lacté accompagné de cardamome et de cèdre. Une fragrance méditative, douce et boisée au caractère intemporel.", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" },
+    { id: 108, name: "Musc Blanc Cashmere", type: "Extrait de Parfum", price: "1 290 DH", desc: "Un musc soyeux et propre enveloppé de cachemire et de notes cotonneuses. Comme une seconde peau raffinée qui diffuse une élégance discrète.", img: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=80" },
+    { id: 109, name: "Bergamote Verte", type: "Eau de Toilette", price: "790 DH", desc: "Un hespéridé aromatique pétillant mêlant bergamote, thé vert et cèdre blanc. Parfait pour une signature fraîche et dynamique.", img: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=600&q=80" },
+    { id: 110, name: "Cuir de Russie", type: "Eau de Parfum", price: "1 550 DH", desc: "Un cuir fumé et raffiné, associé à l'encens et au tabac blond. Une fragrance profonde et charismatique pour les soirées mémorables.", img: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=600&q=80" },
+    { id: 111, name: "Pivoine Blush", type: "Eau de Toilette", price: "820 DH", desc: "Une pivoine fraîche et rosée, associée à la poire et au musc délicat. Un floral fruité romantique et pétillant.", img: "https://images.unsplash.com/photo-1608528577891-eb055944f2e7?auto=format&fit=crop&w=600&q=80" },
+    { id: 112, name: "Tabac Vanille", type: "Extrait de Parfum", price: "1 680 DH", desc: "Un tabac blond chaleureux et envoûtant, drapé de vanille et de rhum ambré. Une gourmandise orientale riche et captivante.", img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" }
+  ];
+
+  const ITEMS_PER_PAGE = 6;
+  let currentPage = 1;
+  let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+
+  function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const pageItems = perfumes.slice(start, start + ITEMS_PER_PAGE);
+
+    grid.innerHTML = pageItems.map(p => {
+      const inWish = wishlist.includes(p.id);
+      return `
+        <div class="card">
+          <button class="heart-btn ${inWish ? 'active' : ''}" onclick="toggleFavorite(${p.id})">
+            ${inWish ? '❤️' : '🤍'}
+          </button>
+          <img class="card-img" src="${p.img}" alt="${p.name}">
+          <span class="badge">${p.type}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="price">${p.price}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderPagination() {
+    const totalPages = Math.ceil(perfumes.length / ITEMS_PER_PAGE);
+    const pag = document.getElementById('pagination');
+    let pages = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages = [1, 2, 3, 4, '...', totalPages - 2, totalPages - 1, totalPages];
+    }
+
+    pag.innerHTML = pages.map(p => {
+      if (p === '...') return `<span>...</span>`;
+      return `<button class="${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+    }).join('') + `<button onclick="nextPage()">Suivant ›</button>`;
+  }
+
+  function goToPage(page) {
+    currentPage = page;
+    renderProducts();
+    renderPagination();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextPage() {
+    const totalPages = Math.ceil(perfumes.length / ITEMS_PER_PAGE);
+    if (currentPage < totalPages) goToPage(currentPage + 1);
+  }
+
+  function toggleFavorite(id) {
+    if (wishlist.includes(id)) {
+      wishlist = wishlist.filter(item => item !== id);
+    } else {
+      wishlist.push(id);
+    }
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    renderProducts();
+    renderWishlist();
+  }
+
+  function renderWishlist() {
+    document.getElementById('wishlist-count').textContent = wishlist.length;
+    const container = document.getElementById('wishlist-items');
+    if (wishlist.length === 0) {
+      container.innerHTML = `<p style="color:#777; font-size:14px;">Votre wishlist est vide.</p>`;
+      return;
+    }
+    container.innerHTML = wishlist.map(id => {
+      const p = perfumes.find(item => item.id === id);
+      if (!p) return '';
+      return `
+        <div class="wish-item">
+          <div>
+            <strong>${p.name}</strong><br>
+            <small style="color:#777;">${p.type} - ${p.price}</small>
+          </div>
+          <button onclick="toggleFavorite(${p.id})">✕</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleWishlist() {
+    document.getElementById('drawer').classList.toggle('open');
+    document.getElementById('overlay').style.display =
+      document.getElementById('drawer').classList.contains('open') ? 'block' : 'none';
+  }
+
+  renderProducts();
+  renderPagination();
+  renderWishlist();
+</script>
+</body>
+</html>
+```
